@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres_eBikes_db:
+    image: postgres:17.2-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: 'eVALeBike'
+      POSTGRES_USER: 'Team14'
+      POSTGRES_PASSWORD: 'ebike123'
+    ports:
+      - '6060:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  db-data:
+
