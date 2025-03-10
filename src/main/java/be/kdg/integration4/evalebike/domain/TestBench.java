@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 public class TestBench {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "TestBench")
+    @Column(name = "testbench_id")
     private int id;
 
     public int getId() {

@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 public class SystemLog {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="SystemLog")
+    @Column(name="systemlog_id")
     private int id;
 
     public int getId() {

@@ -9,7 +9,7 @@ public class Vehicle {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Vehicle_id")
+    @Column(name = "vehicle_id")
     private int id;
 
     public int getId() {

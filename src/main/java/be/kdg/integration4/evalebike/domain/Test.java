@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 public class Test {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column (name = "Test")
+    @Column (name = "test_id")
     private int id;
 
     public int getId() {
