@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebike.domain;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "testreport")
 public class TestReport {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
