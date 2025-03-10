@@ -2,8 +2,6 @@ package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
 
-import java.sql.Timestamp;
-
 @Entity
 @Table(name = "testdata")
 public class TestData {
@@ -11,9 +9,81 @@ public class TestData {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "testdata_id")
     private int id;
-    private Timestamp timestamp;
+    private double batteryVoltage;
+    private double batteryCurrent;
+    private double batteryCapacity;
+    private double batteryTemperature;
+    private double bikeWheelSpeed;
+    private double enginePower;
+    private double rollTorque;
+    private int loadPower;
 
     public TestData() {
+
+    }
+
+    public double getBatteryVoltage() {
+        return batteryVoltage;
+    }
+
+    public void setBatteryVoltage(double batteryVoltage) {
+        this.batteryVoltage = batteryVoltage;
+    }
+
+    public double getBatteryCurrent() {
+        return batteryCurrent;
+    }
+
+    public void setBatteryCurrent(double batteryCurrent) {
+        this.batteryCurrent = batteryCurrent;
+    }
+
+    public double getBatteryCapacity() {
+        return batteryCapacity;
+    }
+
+    public void setBatteryCapacity(double batteryCapacity) {
+        this.batteryCapacity = batteryCapacity;
+    }
+
+    public double getBatteryTemperature() {
+        return batteryTemperature;
+    }
+
+    public void setBatteryTemperature(double batteryTemperature) {
+        this.batteryTemperature = batteryTemperature;
+    }
+
+    public double getBikeWheelSpeed() {
+        return bikeWheelSpeed;
+    }
+
+    public void setBikeWheelSpeed(double bikeWheelSpeed) {
+        this.bikeWheelSpeed = bikeWheelSpeed;
+    }
+
+    public double getEnginePower() {
+        return enginePower;
+    }
+
+    public void setEnginePower(double enginePower) {
+        this.enginePower = enginePower;
+    }
+
+    public double getRollTorque() {
+        return rollTorque;
+    }
+
+    public void setRollTorque(double rollTorque) {
+        this.rollTorque = rollTorque;
+    }
+
+    public int getLoadPower() {
+        return loadPower;
+    }
+
+    public void setLoadPower(int loadPower) {
+        this.loadPower = loadPower;
     }
 
     public int getId() {
@@ -23,13 +93,5 @@ public class TestData {
     public void setId(int id) {
         this.id = id;
     }
-
-    public Timestamp getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(Timestamp timestamp) {
-        this.timestamp = timestamp;
-    }
-
 }
+
