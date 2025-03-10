@@ -13,6 +13,15 @@ public class Vehicle {
     @Column(name = "vehicle_id")
     private int id;
 
+    private String brand;
+    private String model;
+    private String ChassisNumber;
+    private VehicleType vehicleType;
+    private String motorType;
+
+    public Vehicle() {
+    }
+
     public int getId() {
         return id;
     }
@@ -20,11 +29,44 @@ public class Vehicle {
     public void setId(int id) {
         this.id = id;
     }
-    //attribute
-    private String brand;
-    private String model;
-    private String ChassisNumber;
-    private LocalDate date;
-    private VehicleType vehicleType;
 
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getChassisNumber() {
+        return ChassisNumber;
+    }
+
+    public void setChassisNumber(String chassisNumber) {
+        ChassisNumber = chassisNumber;
+    }
+
+    public VehicleType getVehicleType() {
+        return vehicleType;
+    }
+
+    public void setVehicleType(VehicleType vehicleType) {
+        this.vehicleType = vehicleType;
+    }
+
+    public String getMotorType() {
+        return motorType;
+    }
+
+    public void setMotorType(String motorType) {
+        this.motorType = motorType;
+    }
 }

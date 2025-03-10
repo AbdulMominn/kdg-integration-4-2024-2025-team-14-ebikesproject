@@ -10,6 +10,9 @@ public class TestReport {
     @Column(name = "testreport_id")
     private int id;
 
+    public TestReport() {
+    }
+
     public int getId() {
         return id;
     }
@@ -17,4 +20,6 @@ public class TestReport {
     public void setId(int id) {
         this.id = id;
     }
+
+
 }

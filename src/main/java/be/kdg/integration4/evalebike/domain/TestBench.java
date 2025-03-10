@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
-import org.springframework.stereotype.Component;
 
 @Entity
 @Table(name = "testbench")
@@ -11,6 +10,14 @@ public class TestBench {
     @Column(name = "testbench_id")
     private int id;
 
+    private String location;
+    private Status status;
+
+    public TestBench() {
+    }
+
+    //    private User user;
+    //test becnch
     public int getId() {
         return id;
     }
@@ -18,4 +25,7 @@ public class TestBench {
     public void setId(int id) {
         this.id = id;
     }
+
+
+
 }

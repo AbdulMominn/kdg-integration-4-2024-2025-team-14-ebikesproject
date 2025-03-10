@@ -2,6 +2,8 @@ package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
 
+import java.sql.Timestamp;
+
 @Entity
 @Table(name = "alert")
 public class Alert {
@@ -9,6 +11,11 @@ public class Alert {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "alert_id")
     private int id;
+    private String message;
+    private Timestamp timestamp;
+
+    public Alert() {
+    }
 
     public int getId() {
         return id;
@@ -16,5 +23,21 @@ public class Alert {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public Timestamp getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Timestamp timestamp) {
+        this.timestamp = timestamp;
     }
 }
