@@ -1,6 +1,8 @@
 package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDate;
 
@@ -11,6 +13,17 @@ public class UserVehicle {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "uservehicle_id")
     private int id;
+
+
+    @ManyToOne(optional = false,fetch = FetchType.LAZY)
+    @JoinColumn(name="user_id",nullable=false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private User user;
+
+    @ManyToOne(optional = false,fetch = FetchType.LAZY)
+    @JoinColumn(name="vehicle_id",nullable=false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Vehicle vehicle;
 
     public UserVehicle() {
     }

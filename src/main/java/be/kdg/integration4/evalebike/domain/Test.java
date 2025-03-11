@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebike.domain;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
+import be.kdg.integration4.evalebike.domain.TestBench;
 
 @Entity
 @Table(name = "test")
@@ -20,6 +21,11 @@ public class Test {
     private double rollTorque;
     private int loadPower;
     private Timestamp timestamp;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "testbench_id", nullable = false)
+    private TestBench testbench; // Ensure this field exists in `Test`
+
 
     public int getId() {
         return id;

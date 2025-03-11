@@ -3,6 +3,8 @@ package be.kdg.integration4.evalebike.domain;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "vehicle")
@@ -16,8 +18,15 @@ public class Vehicle {
     private String brand;
     private String model;
     private String ChassisNumber;
+    @Enumerated(EnumType.STRING)
     private VehicleType vehicleType;
     private String motorType;
+
+    @OneToOne(mappedBy = "vehicle")
+    private TestBench testBench;
+
+    @OneToMany(mappedBy = "vehicle",orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
 
     public Vehicle() {
     }

@@ -2,6 +2,9 @@ package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Entity
 @Table(name = "user")
@@ -16,7 +19,15 @@ public class User {
     private int  phoneNumber;
     private String address;
     private String password;
+
+    @Enumerated(EnumType.STRING)
     private Roles role;
+
+    @OneToOne(mappedBy = "user", orphanRemoval = true)
+    private TestBench testBench;
+
+    @OneToMany(mappedBy = "user",orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
 
     public User() {
     }
