@@ -17,6 +17,12 @@ public class Alert {
     public Alert() {
     }
 
+    public Alert(int id, String message, Timestamp timestamp) {
+        this.id = id;
+        this.message = message;
+        this.timestamp = timestamp;
+    }
+
     public int getId() {
         return id;
     }

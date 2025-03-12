@@ -28,6 +28,30 @@ public class UserVehicle {
     public UserVehicle() {
     }
 
+    public UserVehicle(int id, User user, Vehicle vehicle, LocalDate purchaseDate, int mileage) {
+        this.id = id;
+        this.user = user;
+        this.vehicle = vehicle;
+        this.purchaseDate = purchaseDate;
+        this.mileage = mileage;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
+    }
+
     public int getId() {
         return id;
     }

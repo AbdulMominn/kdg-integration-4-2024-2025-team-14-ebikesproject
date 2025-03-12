@@ -31,6 +31,33 @@ public class Vehicle {
     public Vehicle() {
     }
 
+    public Vehicle(int id, String brand, String model, String chassisNumber, VehicleType vehicleType, String motorType, TestBench testBench, List<UserVehicle> userVehicles) {
+        this.id = id;
+        this.brand = brand;
+        this.model = model;
+        ChassisNumber = chassisNumber;
+        this.vehicleType = vehicleType;
+        this.motorType = motorType;
+        this.testBench = testBench;
+        this.userVehicles = userVehicles;
+    }
+
+    public TestBench getTestBench() {
+        return testBench;
+    }
+
+    public void setTestBench(TestBench testBench) {
+        this.testBench = testBench;
+    }
+
+    public List<UserVehicle> getUserVehicles() {
+        return userVehicles;
+    }
+
+    public void setUserVehicles(List<UserVehicle> userVehicles) {
+        this.userVehicles = userVehicles;
+    }
+
     public int getId() {
         return id;
     }

@@ -32,7 +32,54 @@ public class TestBench {
     public TestBench() {
     }
 
+    public TestBench(int id, String location, Status status, List<Test> test, User user, Vehicle vehicle) {
+        this.id = id;
+        this.location = location;
+        this.status = status;
+        this.test = test;
+        this.user = user;
+        this.vehicle = vehicle;
+    }
 
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public List<Test> getTest() {
+        return test;
+    }
+
+    public void setTest(List<Test> test) {
+        this.test = test;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
+    }
 
     //    private User user;
     //test becnch

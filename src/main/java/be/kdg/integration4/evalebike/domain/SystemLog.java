@@ -16,6 +16,12 @@ public class SystemLog {
     public SystemLog() {
     }
 
+
+    public SystemLog(int id, Timestamp timestamp) {
+        this.id = id;
+        this.timestamp = timestamp;
+    }
+
     public int getId() {
         return id;
     }
