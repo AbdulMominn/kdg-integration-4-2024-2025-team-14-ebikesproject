@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.sql.Timestamp;
 
 @Entity
-@Table(name = "systemlog")
+@Table(name = "systemlogs")
 public class SystemLog {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

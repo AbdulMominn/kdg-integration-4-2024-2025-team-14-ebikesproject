@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "testbench")
+@Table(name = "testbenchs")
 public class TestBench {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

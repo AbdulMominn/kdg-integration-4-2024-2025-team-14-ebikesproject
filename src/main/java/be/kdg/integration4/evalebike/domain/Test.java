@@ -6,7 +6,7 @@ import java.sql.Timestamp;
 import be.kdg.integration4.evalebike.domain.TestBench;
 
 @Entity
-@Table(name = "test")
+@Table(name = "tests")
 public class Test {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
