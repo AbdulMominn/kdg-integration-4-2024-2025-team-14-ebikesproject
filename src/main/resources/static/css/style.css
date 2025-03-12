@@ -10,28 +10,14 @@ body{
 
 }
 
-.Main_Login_Container{
-    border: #00ff00 3px solid;
-}
-.Login_Info{
-    border: #00ff00 3px solid;
-}
-.Login_Image{
-    border: #00ff00 3px solid;
-}
-.Signup_Info{
-    border: #00ff00 3px solid;
-}
-.Signup_Image{
-    border: #00ff00 3px solid;
-}
+
 .Login_subContainer{
     background-color: black;
-    border: #003dff 3px solid;
+    width: 65%;
 }
 .Signup_subContainer{
     background-color: black;
-    border: crimson 3px solid;
+    width: 65%;
 }
 .Main_Login_Container{
     height: 100vh;
