@@ -1,0 +1,19 @@
+POST /api/test
+Accept: application/json
+Content-Type: application/json
+
+{
+  "type": "STRESS",
+  "batteryCapacity": 500,
+  "maxSupport": 340,
+  "enginePowerMax": 600,
+  "enginePowerNominal": 250,
+  "engineTorque": 85
+}
+
+###
+GET /api/test/444f226c-a58f-4230-ad8e-e89cdb6a34ff
+Accept: application/json
+
+###
+GET https://google.com

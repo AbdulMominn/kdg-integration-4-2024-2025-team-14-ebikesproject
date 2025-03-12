@@ -1,0 +1,106 @@
+body{
+    font-family: "Unbounded", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    background-image: url("bikeMainSectionTechImage2.jpg");
+    background-size: cover;
+    background-position: center;
+    color:white;
+
+}
+
+.Main, .MainTest{
+    background-color: rgba(0,0,0,0.5);
+}
+
+input.form-control {
+    background-color: #1e1e1e;
+    border: none;
+}
+input.form-control:focus {
+    border-color: #788454 !important;
+    box-shadow: 0 0 20px #788454; /* Optional: glowing effect */
+    background-color: #1e1e1e ;
+}
+input::placeholder{
+    color: #4d4d51 !important;
+}
+select.form-select{
+    background-color: #1e1e1e;
+    border: none;
+}
+label{
+    font-weight: bold;
+}
+
+
+.btn-check:checked + .CheckListButtonsDOWN, .btn-check:checked + .CheckListButtonsUP {
+    color: #74b116 !important;
+    transition: color ease-in 0.5s;
+}
+.CheckListButtonsUP, .CheckListButtonsDOWN{
+    overflow: hidden;
+}
+.CheckListButtonsDOWN {
+    transform: translateY(250%);
+    opacity: 0;
+    animation: revealDOWN 2s ease-out forwards;
+}
+.CheckListButtonsUP{
+    transform: translateY(-250%);
+    opacity: 0;
+    animation: revealUP 2s ease-out forwards;
+}
+@keyframes revealUP {
+    0%{
+        transform: translateY(-250%);
+        opacity: 0;
+    }
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+}
+@keyframes revealDOWN  {
+    0%{
+        transform: translateY(250%);
+        opacity: 0;
+    }
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.fadeBtn{
+    animation: FadeIn 2s ease-out forwards;
+}
+@keyframes FadeIn {
+    0%{
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+
+}
+
+
+.CheckListContainer{
+    width: 100%;
+}
+
+
+
+.logo_sidebar{
+    transition: color 1s ease;
+}
+.logo_sidebar:hover{
+    color: #74b116;
+}
+
+.nav-item > a:hover{
+    background-color: #74b116;
+}
+
