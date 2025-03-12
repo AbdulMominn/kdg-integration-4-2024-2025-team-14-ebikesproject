@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebike.domain;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import be.kdg.integration4.evalebike.domain.TestBench;
 
 @Entity
@@ -11,18 +12,18 @@ public class Test {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "test_id")
-    private int id;
+    private Integer id;
     private Timestamp timestamp;
     private double batteryVoltage;
-    private int batteryCurrent;
+    private Integer batteryCurrent;
     private double batteryCapacity;
     private double batteryTemperatureCelsius;
     private double chargeStatus;
     private double assistanceLevel;
     private double torqueCrankNm;
     private double bikeWheelSpeedKmh;
-    private int cadanceRpm;
-    private int engineRpm;
+    private Integer cadanceRpm;
+    private Integer engineRpm;
     private double enginePowerWatt;
     private double  wheelPowerWattt;
     private double rollTorque;
@@ -30,18 +31,19 @@ public class Test {
     private double rollHz;
     private double horizontalInclination;
     private double verticlalInclination;
-    private int loadPower;
-    private String statusPlug;
+    private Integer loadPower;
+//    private String statusPlug;
+    @Column(name = "statusPlug")
+    private Boolean statusPlug;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "testbench_id", nullable = false)
     private TestBench testbench;
 
-
     public Test() {
     }
 
-    public Test(int id, Timestamp timestamp, double batteryVoltage, int batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, int cadanceRpm, int engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, int loadPower, String statusPlug, TestBench testbench) {
+    public Test(Integer id, Timestamp timestamp, double batteryVoltage, Integer batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, Integer cadanceRpm, Integer engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, Integer loadPower, Boolean statusPlug, TestBench testbench) {
         this.id = id;
         this.timestamp = timestamp;
         this.batteryVoltage = batteryVoltage;
@@ -66,13 +68,11 @@ public class Test {
         this.testbench = testbench;
     }
 
-
-
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -92,11 +92,11 @@ public class Test {
         this.batteryVoltage = batteryVoltage;
     }
 
-    public int getBatteryCurrent() {
+    public Integer getBatteryCurrent() {
         return batteryCurrent;
     }
 
-    public void setBatteryCurrent(int batteryCurrent) {
+    public void setBatteryCurrent(Integer batteryCurrent) {
         this.batteryCurrent = batteryCurrent;
     }
 
@@ -148,19 +148,19 @@ public class Test {
         this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
     }
 
-    public int getCadanceRpm() {
+    public Integer getCadanceRpm() {
         return cadanceRpm;
     }
 
-    public void setCadanceRpm(int cadanceRpm) {
+    public void setCadanceRpm(Integer cadanceRpm) {
         this.cadanceRpm = cadanceRpm;
     }
 
-    public int getEngineRpm() {
+    public Integer getEngineRpm() {
         return engineRpm;
     }
 
-    public void setEngineRpm(int engineRpm) {
+    public void setEngineRpm(Integer engineRpm) {
         this.engineRpm = engineRpm;
     }
 
@@ -220,19 +220,19 @@ public class Test {
         this.verticlalInclination = verticlalInclination;
     }
 
-    public int getLoadPower() {
+    public Integer getLoadPower() {
         return loadPower;
     }
 
-    public void setLoadPower(int loadPower) {
+    public void setLoadPower(Integer loadPower) {
         this.loadPower = loadPower;
     }
 
-    public String getStatusPlug() {
+    public Boolean getStatusPlug() {
         return statusPlug;
     }
 
-    public void setStatusPlug(String statusPlug) {
+    public void setStatusPlug(Boolean statusPlug) {
         this.statusPlug = statusPlug;
     }
 
