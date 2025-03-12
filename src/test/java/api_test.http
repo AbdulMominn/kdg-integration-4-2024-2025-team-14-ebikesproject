@@ -1,0 +1,24 @@
+POST https://testbench.raoul.dev/api/test
+Accept: application/json
+Content-Type: application/json
+X-Api-Key: 0ca5f607-8c40-4259-b033-2fd61aa05c0b
+
+{
+  "type": "STRESS",
+  "batteryCapacity": 500,
+  "maxSupport": 340,
+  "enginePowerMax": 600,
+  "enginePowerNominal": 250,
+  "engineTorque": 85
+}
+
+###
+GET https://testbench.raoul.dev/api/test/dcf3bd9f-92be-4db0-a34b-2b83110c5cdc
+Accept: application/json
+X-Api-Key: 0ca5f607-8c40-4259-b033-2fd61aa05c0b
+
+###
+GET https://testbench.raoul.dev/api/test/dcf3bd9f-92be-4db0-a34b-2b83110c5cdc/report
+Accept: application/json
+X-Api-Key: 0ca5f607-8c40-4259-b033-2fd61aa05c0b
+

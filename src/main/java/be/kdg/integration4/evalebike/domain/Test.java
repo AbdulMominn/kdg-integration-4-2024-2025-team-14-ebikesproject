@@ -3,36 +3,85 @@ package be.kdg.integration4.evalebike.domain;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import be.kdg.integration4.evalebike.domain.TestBench;
 
 @Entity
-@Table(name = "test")
+@Table(name = "tests")
 public class Test {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column (name = "test_id")
-    private int id;
-    private double batteryVoltage;
-    private double batteryCurrent;
-    private double batteryCapacity;
-    private double batteryTemperature;
-    private double bikeWheelSpeed;
-    private double enginePower;
-    private double rollTorque;
-    private int loadPower;
+    @Column(name = "test_id")
+    private Integer id;
     private Timestamp timestamp;
+    private double batteryVoltage;
+    private Integer batteryCurrent;
+    private double batteryCapacity;
+    private double batteryTemperatureCelsius;
+    private double chargeStatus;
+    private double assistanceLevel;
+    private double torqueCrankNm;
+    private double bikeWheelSpeedKmh;
+    private Integer cadanceRpm;
+    private Integer engineRpm;
+    private double enginePowerWatt;
+    private double  wheelPowerWattt;
+    private double rollTorque;
+    private double loadcellN;
+    private double rollHz;
+    private double horizontalInclination;
+    private double verticlalInclination;
+    private Integer loadPower;
+//    private String statusPlug;
+    @Column(name = "statusPlug")
+    private Boolean statusPlug;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "testbench_id", nullable = false)
-    private TestBench testbench; // Ensure this field exists in `Test`
+    private TestBench testbench;
 
+    public Test() {
+    }
 
-    public int getId() {
+    public Test(Integer id, Timestamp timestamp, double batteryVoltage, Integer batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, Integer cadanceRpm, Integer engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, Integer loadPower, Boolean statusPlug, TestBench testbench) {
+        this.id = id;
+        this.timestamp = timestamp;
+        this.batteryVoltage = batteryVoltage;
+        this.batteryCurrent = batteryCurrent;
+        this.batteryCapacity = batteryCapacity;
+        this.batteryTemperatureCelsius = batteryTemperatureCelsius;
+        this.chargeStatus = chargeStatus;
+        this.assistanceLevel = assistanceLevel;
+        this.torqueCrankNm = torqueCrankNm;
+        this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
+        this.cadanceRpm = cadanceRpm;
+        this.engineRpm = engineRpm;
+        this.enginePowerWatt = enginePowerWatt;
+        this.wheelPowerWattt = wheelPowerWattt;
+        this.rollTorque = rollTorque;
+        this.loadcellN = loadcellN;
+        this.rollHz = rollHz;
+        this.horizontalInclination = horizontalInclination;
+        this.verticlalInclination = verticlalInclination;
+        this.loadPower = loadPower;
+        this.statusPlug = statusPlug;
+        this.testbench = testbench;
+    }
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
+    }
+
+    public Timestamp getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Timestamp timestamp) {
+        this.timestamp = timestamp;
     }
 
     public double getBatteryVoltage() {
@@ -43,11 +92,11 @@ public class Test {
         this.batteryVoltage = batteryVoltage;
     }
 
-    public double getBatteryCurrent() {
+    public Integer getBatteryCurrent() {
         return batteryCurrent;
     }
 
-    public void setBatteryCurrent(double batteryCurrent) {
+    public void setBatteryCurrent(Integer batteryCurrent) {
         this.batteryCurrent = batteryCurrent;
     }
 
@@ -59,28 +108,76 @@ public class Test {
         this.batteryCapacity = batteryCapacity;
     }
 
-    public double getBatteryTemperature() {
-        return batteryTemperature;
+    public double getBatteryTemperatureCelsius() {
+        return batteryTemperatureCelsius;
     }
 
-    public void setBatteryTemperature(double batteryTemperature) {
-        this.batteryTemperature = batteryTemperature;
+    public void setBatteryTemperatureCelsius(double batteryTemperatureCelsius) {
+        this.batteryTemperatureCelsius = batteryTemperatureCelsius;
     }
 
-    public double getBikeWheelSpeed() {
-        return bikeWheelSpeed;
+    public double getChargeStatus() {
+        return chargeStatus;
     }
 
-    public void setBikeWheelSpeed(double bikeWheelSpeed) {
-        this.bikeWheelSpeed = bikeWheelSpeed;
+    public void setChargeStatus(double chargeStatus) {
+        this.chargeStatus = chargeStatus;
     }
 
-    public double getEnginePower() {
-        return enginePower;
+    public double getAssistanceLevel() {
+        return assistanceLevel;
     }
 
-    public void setEnginePower(double enginePower) {
-        this.enginePower = enginePower;
+    public void setAssistanceLevel(double assistanceLevel) {
+        this.assistanceLevel = assistanceLevel;
+    }
+
+    public double getTorqueCrankNm() {
+        return torqueCrankNm;
+    }
+
+    public void setTorqueCrankNm(double torqueCrankNm) {
+        this.torqueCrankNm = torqueCrankNm;
+    }
+
+    public double getBikeWheelSpeedKmh() {
+        return bikeWheelSpeedKmh;
+    }
+
+    public void setBikeWheelSpeedKmh(double bikeWheelSpeedKmh) {
+        this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
+    }
+
+    public Integer getCadanceRpm() {
+        return cadanceRpm;
+    }
+
+    public void setCadanceRpm(Integer cadanceRpm) {
+        this.cadanceRpm = cadanceRpm;
+    }
+
+    public Integer getEngineRpm() {
+        return engineRpm;
+    }
+
+    public void setEngineRpm(Integer engineRpm) {
+        this.engineRpm = engineRpm;
+    }
+
+    public double getEnginePowerWatt() {
+        return enginePowerWatt;
+    }
+
+    public void setEnginePowerWatt(double enginePowerWatt) {
+        this.enginePowerWatt = enginePowerWatt;
+    }
+
+    public double getWheelPowerWattt() {
+        return wheelPowerWattt;
+    }
+
+    public void setWheelPowerWattt(double wheelPowerWattt) {
+        this.wheelPowerWattt = wheelPowerWattt;
     }
 
     public double getRollTorque() {
@@ -91,19 +188,59 @@ public class Test {
         this.rollTorque = rollTorque;
     }
 
-    public int getLoadPower() {
+    public double getLoadcellN() {
+        return loadcellN;
+    }
+
+    public void setLoadcellN(double loadcellN) {
+        this.loadcellN = loadcellN;
+    }
+
+    public double getRollHz() {
+        return rollHz;
+    }
+
+    public void setRollHz(double rollHz) {
+        this.rollHz = rollHz;
+    }
+
+    public double getHorizontalInclination() {
+        return horizontalInclination;
+    }
+
+    public void setHorizontalInclination(double horizontalInclination) {
+        this.horizontalInclination = horizontalInclination;
+    }
+
+    public double getVerticlalInclination() {
+        return verticlalInclination;
+    }
+
+    public void setVerticlalInclination(double verticlalInclination) {
+        this.verticlalInclination = verticlalInclination;
+    }
+
+    public Integer getLoadPower() {
         return loadPower;
     }
 
-    public void setLoadPower(int loadPower) {
+    public void setLoadPower(Integer loadPower) {
         this.loadPower = loadPower;
     }
 
-    public Timestamp getTimestamp() {
-        return timestamp;
+    public Boolean getStatusPlug() {
+        return statusPlug;
     }
 
-    public void setTimestamp(Timestamp timestamp) {
-        this.timestamp = timestamp;
+    public void setStatusPlug(Boolean statusPlug) {
+        this.statusPlug = statusPlug;
+    }
+
+    public TestBench getTestbench() {
+        return testbench;
+    }
+
+    public void setTestbench(TestBench testbench) {
+        this.testbench = testbench;
     }
 }

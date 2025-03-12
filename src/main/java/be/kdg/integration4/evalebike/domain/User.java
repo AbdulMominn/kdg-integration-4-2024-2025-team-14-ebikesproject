@@ -7,7 +7,7 @@ import java.util.List;
 
 
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,7 +32,35 @@ public class User {
     public User() {
     }
 
-        public int getId() {
+    public User(int id, String name, String email, int phoneNumber, String address, String password, Roles role, TestBench testBench, List<UserVehicle> userVehicles) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
+        this.password = password;
+        this.role = role;
+        this.testBench = testBench;
+        this.userVehicles = userVehicles;
+    }
+
+    public TestBench getTestBench() {
+        return testBench;
+    }
+
+    public void setTestBench(TestBench testBench) {
+        this.testBench = testBench;
+    }
+
+    public List<UserVehicle> getUserVehicles() {
+        return userVehicles;
+    }
+
+    public void setUserVehicles(List<UserVehicle> userVehicles) {
+        this.userVehicles = userVehicles;
+    }
+
+    public int getId() {
         return id;
     }
 
