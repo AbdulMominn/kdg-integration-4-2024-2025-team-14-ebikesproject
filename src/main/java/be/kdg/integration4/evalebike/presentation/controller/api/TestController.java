@@ -7,12 +7,15 @@ import be.kdg.integration4.evalebike.service.TestService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/tests")
 public class TestController {
+    private static final Logger logger = LoggerFactory.getLogger(TestController.class);
     private final TestService testService;
 
     public TestController(TestService testService) {
@@ -37,6 +40,7 @@ public class TestController {
     @GetMapping("/test/{id}")
     public String getTest(@PathVariable UUID id, Model model) {
         TestDto testDto = testService.getTestById(id);
+        logger.info("TestDto object: {}", testDto);
         model.addAttribute("testDto", testDto);
         return "test";
     }
