@@ -1,0 +1,64 @@
+body{
+    font-family: "Unbounded", serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    background-image: url("SignUp_Background.jpg");
+    background-size: cover;
+    background-position: center;
+    color:white;
+
+}
+
+.Main_Login_Container{
+    border: #00ff00 3px solid;
+}
+.Login_Info{
+    border: #00ff00 3px solid;
+}
+.Login_Image{
+    border: #00ff00 3px solid;
+}
+.Signup_Info{
+    border: #00ff00 3px solid;
+}
+.Signup_Image{
+    border: #00ff00 3px solid;
+}
+.Login_subContainer{
+    background-color: black;
+    border: #003dff 3px solid;
+}
+.Signup_subContainer{
+    background-color: black;
+    border: crimson 3px solid;
+}
+.Main_Login_Container{
+    height: 100vh;
+}
+.Main_Signup_Container{
+    height: 100vh;
+}
+.Main, .MainTest{
+    background-color: rgba(0,0,0,0.5);
+}
+
+input.form-control {
+    background-color: #1e1e1e;
+    border: none;
+}
+input.form-control:focus {
+    border-color: #788454 !important;
+    box-shadow: 0 0 20px #788454; /* Optional: glowing effect */
+    background-color: #1e1e1e ;
+}
+input::placeholder{
+    color: #4d4d51 !important;
+}
+select.form-select{
+    background-color: #1e1e1e;
+    border: none;
+}
+label{
+    font-weight: bold;
+}

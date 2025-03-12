@@ -8,7 +8,7 @@ public class Home {
 
     @GetMapping("/dashboard")
     public String showDashboard() {
-        return "Home";
+        return "CustomerBikeInfo";
     }
     @GetMapping("/Login")
     public String showLogin() {
