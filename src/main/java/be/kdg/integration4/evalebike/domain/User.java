@@ -23,7 +23,7 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Roles role;
 
-    @OneToOne(mappedBy = "user", orphanRemoval = true)
+    @OneToOne(mappedBy = "user", orphanRemoval = true, fetch = FetchType.LAZY)
     private TestBench testBench;
 
     @OneToMany(mappedBy = "user",orphanRemoval = true, fetch = FetchType.LAZY)

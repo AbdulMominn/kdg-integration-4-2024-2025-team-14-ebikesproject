@@ -31,63 +31,16 @@
             function updateContent() {
                 categoryTitle.textContent = currentCategory;
 
-                // Update table header and rows based on selected category
-                if (currentCategory === 'Users') {
-                    userFilters.style.display = 'block';
-                    bikeFilters.style.display = 'none';
-                    tableHeaders.innerHTML = `
-                        <tr>
-                            <th>ID</th>
-                            <th>Email</th>
-                            <th>Name</th>
-                            <th>Role</th>
-                            <th>Details</th>
-                        </tr>
-                    `;
-                    tableBody.innerHTML = `
-                        <!-- Add rows for Users here -->
-                        <tr>
-                            <td>1</td>
-                            <td>user1@example.com</td>
-                            <td>John Doe</td>
-                            <td>Admin</td>
-                            <td><button class="btn btn-info">View</button></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>user2@example.com</td>
-                            <td>Jane Smith</td>
-                            <td>Editor</td>
-                            <td><button class="btn btn-info">View</button></td>
-                        </tr>
-                    `;
-                } else if (currentCategory === 'Bikes') {
-                    bikeFilters.style.display = 'block';
-                    userFilters.style.display = 'none';
-                    tableHeaders.innerHTML = `
-                        <tr>
-                            <th>ID</th>
-                            <th>Model</th>
-                            <th>Owner</th>
-                            <th>Details</th>
-                        </tr>
-                    `;
-                    tableBody.innerHTML = `
-                        <!-- Add rows for Bikes here -->
-                        <tr>
-                            <td>1</td>
-                            <td>Mountain Bike</td>
-                            <td>John Doe</td>
-                            <td><button class="btn btn-info">View</button></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Road Bike</td>
-                            <td>Jane Smith</td>
-                            <td><button class="btn btn-info">View</button></td>
-                        </tr>
-                    `;
-                }
+                // Toggle filter visibility
+                userFilters.style.display = currentCategory === 'Users' ? 'block' : 'none';
+                bikeFilters.style.display = currentCategory === 'Bikes' ? 'block' : 'none';
+
+                // Toggle table parts
+                document.getElementById('userTableHead').style.display = currentCategory === 'Users' ? 'table-header-group' : 'none';
+                document.getElementById('userTableBody').style.display = currentCategory === 'Users' ? 'table-row-group' : 'none';
+
+                document.getElementById('bikeTableHead').style.display = currentCategory === 'Bikes' ? 'table-header-group' : 'none';
+                document.getElementById('bikeTableBody').style.display = currentCategory === 'Bikes' ? 'table-row-group' : 'none';
             }
 
             // Click event to toggle between Users and Bikes
@@ -210,16 +163,48 @@
 
     <!-- Table for displaying data -->
     <table class="table table-striped mt-4">
-        <thead>
+        <thead id="userTableHead">
         <tr>
             <th>ID</th>
-            <th>E-Mail</th>
+            <th>Email</th>
+            <th>Name</th>
             <th>Role</th>
             <th>Details</th>
         </tr>
         </thead>
-        <tbody>
+        <tbody id="userTableBody">
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}">1</td>
+            <td th:text="${user.email}">user@example.com</td>
+            <td th:text="${user.name}">John Doe</td>
+            <td th:text="${user.role}">Admin</td>
+            <td>
+                <a th:href="@{/superAdmin/userDetails/{id}(id=${user.id})}" class="btn btn-info">View</a>
+            </td>
+        </tr>
+        </tbody>
 
+        <thead id="bikeTableHead" style="display:none;">
+        <tr>
+            <th>ID</th>
+            <th>Model</th>
+            <th>Owner</th>
+            <th>Details</th>
+        </tr>
+        </thead>
+        <tbody id="bikeTableBody" style="display:none;">
+        <tr>
+            <td>1</td>
+            <td>Mountain Bike</td>
+            <td>John Doe</td>
+            <td><button class="btn btn-info">View</button></td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Road Bike</td>
+            <td>Jane Smith</td>
+            <td><button class="btn btn-info">View</button></td>
+        </tr>
         </tbody>
     </table>
 </div>
