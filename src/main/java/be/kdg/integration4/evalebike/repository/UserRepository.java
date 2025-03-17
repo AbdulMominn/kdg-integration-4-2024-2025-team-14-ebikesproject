@@ -13,7 +13,6 @@ import java.util.List;
 public interface UserRepository extends JpaRepository<User, Integer> {
 
     User findByName(String name);
-
     User findByEmail(String email);
 
     @Query("SELECT u FROM User u WHERE LOWER(u.name) LIKE LOWER(CONCAT('%', :name, '%'))")

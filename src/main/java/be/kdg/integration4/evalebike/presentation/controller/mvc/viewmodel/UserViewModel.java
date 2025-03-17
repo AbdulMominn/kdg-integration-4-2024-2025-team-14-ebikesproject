@@ -1,16 +1,24 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel;
 
 import be.kdg.integration4.evalebike.domain.Roles;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.validation.constraints.*;
 
 public class UserViewModel {
 
+    @NotBlank(message = "name is mandatory!")
+    @Size(min=2,max = 100, message = "name should between 3-100 characters!.")
     private String name;
+    @NotBlank(message = "Email is mandatory!")
+    @Email(message = "Invalid email format!")
     private String email;
+    @Pattern(regexp = "^(\\+\\d{2})?\\d{10}$", message = "Invalid phone number! Must be between 10-15 digits.")
     private String  phoneNumber;
+    @NotBlank(message = "address should be manadatory")
     private String address;
+    @NotBlank(message = "Password is mandatory!")
+    @Size(min = 8, message = "Password must be at least 8 characters long!")
     private String password;
+
     private Roles role;
 
     public String getName() {
