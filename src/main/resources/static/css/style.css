@@ -25,9 +25,14 @@ body{
 .Main_Signup_Container{
     height: 100vh;
 }
-.Main, .MainTest{
+
+
+.Main, .MainTest, .MainLive{
     background-color: rgba(0,0,0,0.5);
 }
+
+
+
 
 input.form-control {
     background-color: #1e1e1e;

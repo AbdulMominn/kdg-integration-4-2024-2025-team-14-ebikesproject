@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TestCheck</title>
+    <!--        <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >-->
+    <!--        <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>-->
+    <!--        <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>-->
+    <!--        <link rel="stylesheet" th:href="@{/css/style.css}">-->
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="../static/css/styleTechnician.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+</head>
+<body class="LivePageBody">
+<div class="MainLive d-flex flex-row">
+
+    <!--    going to be replaced by fragments-->
+    <div class="Sidebar_section ">
+        <header th:fragment="navbar">
+            <div class="d-none d-md-flex flex-column flex-shrink-0 p-3 text-white bg-black rounded-end-5" style="width: 280px ; height: 100vh">
+                <h4 class="logo_sidebar">EVALeBike</h4>
+                <hr>
+                <ul class="nav nav-pills flex-column  mb-auto">
+                    <li class="nav-item pb-4 pt-5">
+                        <a href="#" class="nav-link text-white" aria-current="page">Home</a>
+                    </li>
+                    <li class="nav-item pb-4 ">
+                        <a href="CustomerBikeInfo.html" class="nav-link text-white ">Customer & Bike</a>
+                    </li>
+                    <li class="nav-item pb-4 ">
+                        <a href="TestCheckPage.html" class="nav-link text-white">Pre-Test</a>
+                    </li>
+                    <li class="nav-item ">
+                        <a href="LiveData.html" class="nav-link text-white">Live data</a>
+                    </li>
+                </ul>
+                <hr>
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="" width="40" height="40" class="rounded-circle me-2">
+                        <div class="row">
+                            <div>
+                                <strong class="small">FirstName</strong>
+                            </div>
+                            <div>
+                                <small style="font-size: 12px; color: #74b116">Admin</small>
+                            </div>
+                        </div>
+
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark " aria-labelledby="dropdownUser1">
+                        <li><a class="dropdown-item" href="#">New project...</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Sign out</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Compact Sidebar (Visible on small screens) -->
+            <div class="d-flex d-md-none flex-column flex-shrink-0 bg-black text-center" style="width: 4.5rem; height: 100vh;">
+                <a href="/" class="d-block p-3 link-dark text-decoration-none" data-bs-toggle="tooltip" data-bs-placement="right" title="Icon-only">
+
+                    <strong class="" style="color: #74b116; font-size: x-large">EB</strong>
+                </a>
+                <ul class="nav nav-pills nav-flush flex-column mb-auto text-center">
+                    <li class="nav-item pt-5 pb-4 ">
+                        <a href="#" class="nav-link py-3 text-white " aria-current="page" data-bs-toggle="tooltip" title="Home">
+                            HM
+                        </a>
+                    </li>
+                    <li class="nav-item pb-4">
+                        <a href="#" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Dashboard">
+                            H!
+                        </a>
+                    </li>
+                    <li class="nav-item pb-4">
+                        <a href="#" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Orders">
+                            H@
+                        </a>
+                    </li>
+                    <li class="nav-item pb-4 ">
+                        <a href="#" class="nav-link py-3  text-white" data-bs-toggle="tooltip" title="Products">
+                            H#
+                        </a>
+                    </li>
+                    <li class="nav-item pb-4">
+                        <a href="#" class="nav-link py-3  text-white" data-bs-toggle="tooltip" title="Customers">
+                            H%
+                        </a>
+                    </li>
+                </ul>
+                <div class="dropdown border-top">
+                    <a href="#" class="d-flex align-items-center justify-content-center p-3 link-dark text-decoration-none dropdown-toggle" id="dropdownUser3" data-bs-toggle="dropdown">
+                        <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="userProfilePicture" width="24" height="24" class="rounded-circle">
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownUser3">
+                        <li><a class="dropdown-item" href="#">New project...</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Sign out</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+        </header>
+    </div>
+    <!--    till here-->
+
+    <div class="LiveParentContainer p-4" style="width: 100%;">
+        <h2> <span style="color: #74b116">Data Visualization</span> & Graphs</h2>
+        <div class="GraphsContainer mt-4  container-fluid " style="height: 96% ">
+
+            <div class="GraphSection1 row ">
+
+                    <div class="GraphItem col-lg-4 col-sm-12">Box1</div>
+                    <div class="GraphItem  col-lg-4 col-sm-12">Box1</div>
+                    <div class="GraphItem  col-lg-4 col-sm-12">Box1</div>
+
+            </div>
+
+
+            <div class="GraphSection2 row ">
+                <div class="GraphItem  col-lg-4 col-sm-12">Box1</div>
+                <div class="GraphItem  col-lg-4 col-sm-12">Box1</div>
+                <div class="GraphItem  col-lg-4 col-sm-12">Box1</div>
+            </div>
+
+            <div class="GraphSection3 row ">
+                <div class="GraphItem  col-lg-4 col-sm-12">Box1</div>
+                <div class="GraphItem col-lg-4 col-sm-12">Box1</div>
+                <div class="GraphItem  col-lg-4 col-sm-12">Box1</div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

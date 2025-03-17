@@ -4,13 +4,29 @@ body{
     font-weight: 300;
     font-style: normal;
     background-image: url("bikeMainSectionTechImage2.jpg");
-    background-size: cover;
-    background-position: center;
+        background-size: cover;
+        background-position: center;
+
     color:white;
 
 }
+/*.customerPageBody{*/
+/*    background-image: url("bikeMainSectionTechImage.jpg");*/
 
-.Main, .MainTest{
+/*}*/
+/*.testPageBody{*/
+/*    background-image: url("bikeMainSectionTechImage2.jpg");*/
+/*    background-size: cover;*/
+/*    background-position: center;*/
+
+/*}*/
+/*.LivePageBody{*/
+/*    background-image: url("bg4.jpg");*/
+/*    background-size: cover;*/
+/*    background-position: center;*/
+/*}*/
+
+.MainTest, .MainCustomer{
     background-color: rgba(0,0,0,0.5);
 }
 
@@ -102,4 +118,27 @@ label{
 .nav-item > a:hover{
     background-color: #74b116;
 }
+
+
+
+
+.LiveParentContainer{
+    overflow: hidden;
+}
+.GraphSection1, .GraphSection2, .GraphSection3{
+    height: 33.2%;
+
+}
+.GraphItem{
+    border-radius: 40px;
+    background-color: rgba(0, 0, 0, 0.8); /* Black with 50% opacity */
+    padding: 20px;
+    border: white 3px dashed;
+    transition: transform 1s ease;
+}
+.GraphItem:hover{
+    transform: scale(1.01);
+}
+
+
 
