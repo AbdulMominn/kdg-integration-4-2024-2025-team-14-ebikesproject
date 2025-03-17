@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Sign Up</title>
-<!--    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >-->
-<!--    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>-->
-<!--    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>-->
-<!--    <link rel="stylesheet" th:href="@{/css/style.css}">-->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    &lt;!&ndash; Bootstrap JavaScript &ndash;&gt;-->
+<!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
 
     <link rel="stylesheet" href="../static/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
             <div class="Signup_Info col-lg-12 col-md-12 col-sm-12 col-12 col-xxl-6 col-xl-6 d-flex flex-column justify-content-center align-items-center">
                 <h1 class="text-white ">SIGN UP</h1>
                 <div class="Form_container_Signup w-75 text-center">
-                    <form th:action="" method="post">
+                    <form th:action="@{/SignupUser}" method="post">
                         <!-- Full Name (Username) -->
                         <div class="form-group pt-4">
                             <label for="fullName" class="text-white">Full Name</label>
@@ -49,8 +49,18 @@
                             <input type="password" class="form-control text-white border-0 rounded-3" id="password"  name="password" placeholder="Enter Password" required>
                         </div>
 
+                        <div class="form-group pt-4 pb-4">
+                            <label for="UserAddress" class="text-white">Address</label>
+                            <input type="text" class="form-control text-white border-0 rounded-3" id="UserAddress"  name="userAddress" placeholder="Enter Address e.g MainStraat 123" required>
+                        </div>
+
+                        <div class="form-group pt-4 pb-4">
+                            <label for="PhoneNumber" class="text-white">Phone Number</label>
+                            <input type="text" class="form-control text-white border-0 rounded-3" id="PhoneNumber"  name="phoneNumber" placeholder="e.g 04xxxxxxxx" required>
+                        </div>
+
                         <button type="submit" class="btn mt-3 btn-outline-light w-50" >Sign Up</button>
-                        <p class="text-white pt-4">Already Have an Account? <a href="Login.html" style="color: #788454">Login</a></p>
+                        <p class="text-white pt-4">Already Have an Account? <a href="/Login.html" style="color: #788454">Login</a></p>
 
 
                     </form>

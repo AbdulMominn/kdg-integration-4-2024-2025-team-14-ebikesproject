@@ -9,13 +9,14 @@ public class HomeController {
     public String showDashboard() {
         return "CustomerBikeInfo";
     }
-    @GetMapping("/Login")
-    public String showLogin() {
-        return "Login";
+
+    @GetMapping("/pretest")
+    public String showTestPage() {
+        return "TestCheckPage";
     }
-    @GetMapping("/Signup")
-    public String showSignUp() {
-        return "Signup";
+    @GetMapping("/liveData")
+    public String showLiveData() {
+        return "LiveData";
     }
 
 
