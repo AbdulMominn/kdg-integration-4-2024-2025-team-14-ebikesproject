@@ -2,7 +2,9 @@ package be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel;
 
 import be.kdg.integration4.evalebike.domain.Roles;
 import jakarta.validation.constraints.*;
+import org.springframework.stereotype.Component;
 
+@Component
 public class UserViewModel {
 
     @NotBlank(message = "name is mandatory!")
@@ -19,7 +21,8 @@ public class UserViewModel {
     @Size(min = 8, message = "Password must be at least 8 characters long!")
     private String password;
 
-    private Roles role;
+    public UserViewModel() {
+    }
 
     public String getName() {
         return name;
@@ -61,11 +64,5 @@ public class UserViewModel {
         this.password = password;
     }
 
-    public Roles getRole() {
-        return role;
-    }
-
-    public void setRole(Roles role) {
-        this.role = role;
-    }
 }
+
