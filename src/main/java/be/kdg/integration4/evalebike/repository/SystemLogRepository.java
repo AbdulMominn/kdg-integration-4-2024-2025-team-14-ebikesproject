@@ -1,7 +1,9 @@
 package be.kdg.integration4.evalebike.repository;
 
+import be.kdg.integration4.evalebike.domain.SystemLog;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface SystemLogRepository {
+public interface SystemLogRepository extends JpaRepository<SystemLog, Integer> {
 }
