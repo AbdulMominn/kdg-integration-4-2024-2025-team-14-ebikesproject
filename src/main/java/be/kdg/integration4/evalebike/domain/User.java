@@ -16,7 +16,7 @@ public class User {
 
     private String name;
     private String email;
-    private int  phoneNumber;
+    private String  phoneNumber;
     private String address;
     private String password;
 
@@ -32,7 +32,7 @@ public class User {
     public User() {
     }
 
-    public User(int id, String name, String email, int phoneNumber, String address, String password, Roles role, TestBench testBench, List<UserVehicle> userVehicles) {
+    public User(int id, String name, String email, String phoneNumber, String address, String password, Roles role, TestBench testBench, List<UserVehicle> userVehicles) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -84,11 +84,11 @@ public class User {
         this.email = email;
     }
 
-    public int getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(int phoneNumber) {
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 

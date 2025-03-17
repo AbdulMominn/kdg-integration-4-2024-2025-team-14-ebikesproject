@@ -8,7 +8,7 @@ public class UserViewModel {
 
     private String name;
     private String email;
-    private int  phoneNumber;
+    private String  phoneNumber;
     private String address;
     private String password;
     private Roles role;
@@ -29,11 +29,11 @@ public class UserViewModel {
         this.email = email;
     }
 
-    public int getPhoneNumber() {
+    public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    public void setPhoneNumber(int phoneNumber) {
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 
