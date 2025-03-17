@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebike.service;
 
 import be.kdg.integration4.evalebike.domain.User;
-import be.kdg.integration4.evalebike.repository.TestRepository;
 import be.kdg.integration4.evalebike.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
