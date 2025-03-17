@@ -16,29 +16,23 @@ import java.util.UUID;
 public class TestService {
     private final RestTemplate restTemplate;
     private final String API_URL = "https://testbench.raoul.dev/api/test";
-    private final String API_KEY = "0ca5f607-8c40-4259-b033-2fd61aa05c0b"; // Store securely!
+    private final String API_KEY = "0ca5f607-8c40-4259-b033-2fd61aa05c0b";
 
     public TestService(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
     }
 
     public TestDto startTest(StartTestDto startTestDto) {
-        // Create the headers
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.set("X-Api-Key", API_KEY); // Set the API Key here
-
-        // Create the HttpEntity with the body (startTestDto) and headers
+        headers.set("X-Api-Key", API_KEY);
         HttpEntity<StartTestDto> requestEntity = new HttpEntity<>(startTestDto, headers);
-
-        // Perform the request and get the response
         ResponseEntity<TestDto> response = restTemplate.exchange(
                 API_URL,
                 HttpMethod.POST,
                 requestEntity,
                 TestDto.class
         );
-
         return response.getBody();
     }
 
@@ -46,17 +40,13 @@ public class TestService {
     public TestDto getTestById(UUID testId) {
         HttpHeaders headers = new HttpHeaders();
         headers.set("X-Api-Key", API_KEY);
-
         HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
-
         ResponseEntity<TestDto> response = restTemplate.exchange(
                 API_URL + "/" + testId,
                 HttpMethod.GET,
                 requestEntity,
                 TestDto.class
         );
-
         return response.getBody();
     }
-
 }
