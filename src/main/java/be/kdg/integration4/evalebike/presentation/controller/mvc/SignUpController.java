@@ -4,33 +4,41 @@ import be.kdg.integration4.evalebike.domain.Roles;
 import be.kdg.integration4.evalebike.domain.User;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
 import be.kdg.integration4.evalebike.service.UserService;
+import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class SignUpController {
 
-    private final UserViewModel userViewModel;
     private final UserService userService;
 
-    public SignUpController(UserService userService, UserViewModel userViewModel) {
+    public SignUpController(UserService userService) {
         this.userService = userService;
-        this.userViewModel = userViewModel;
     }
 
     @GetMapping("/Signup")
-    public String signUp(){
+    public String signUp(Model model){
+        model.addAttribute("user", new UserViewModel());
         return "Signup";
     }
 
-    @PostMapping("/SignupUser")
-    public String signUpUser(UserViewModel userViewModel) {
+    @PostMapping("/Signup")
+    public String signUpUser(@Valid @ModelAttribute("user") UserViewModel userViewModel) {
+        System.out.println("🔴 SIGNUP METHOD CALLED");  // Debugging
         User user = new User();
+        user.setName(userViewModel.getName());
         user.setAddress(userViewModel.getAddress());
         user.setEmail(userViewModel.getEmail());
         user.setPassword(userViewModel.getPassword());
         user.setPhoneNumber(userViewModel.getPhoneNumber());
+        user.setRole(Roles.CUSTOMER);
+        System.out.println("✅ User to Save: " + user); // Debugging
         userService.createUser(user);
         return "redirect:/Login";
     }

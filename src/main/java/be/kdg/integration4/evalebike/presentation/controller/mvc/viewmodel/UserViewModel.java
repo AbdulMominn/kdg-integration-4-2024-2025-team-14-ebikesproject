@@ -24,6 +24,8 @@ public class UserViewModel {
     public UserViewModel() {
     }
 
+
+
     public String getName() {
         return name;
     }

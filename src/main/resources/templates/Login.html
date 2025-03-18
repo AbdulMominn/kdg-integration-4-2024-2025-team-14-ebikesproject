@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Sign Up</title>
+    <title>Login</title>
 
-        <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >
-        <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" >
+        <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
         <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
         <link rel="stylesheet" th:href="@{/css/style.css}">
 
@@ -25,11 +25,11 @@
 
 <div class="Main_Login_Container d-flex justify-content-center align-items-center ">
 
-    <div class="Login_subContainer  rounded-5">
+    <div class="Login_subContainer rounded-5">
         <div class="row">
-            <div class="Login_Info  col-lg-12 col-md-12 col-sm-12 col-12 col-xxl-6 col-xl-6  d-flex flex-column justify-content-center align-items-center">
+            <div class="Login_Info p-4 col-lg-12 col-xl-6  d-flex flex-column justify-content-center align-items-center">
                 <h1 class="text-white">Login</h1>
-                <div class="Form_container_Login w-75 text-center">
+                <div class="Form_container_Login text-center">
                     <form th:action="@{/Login}" method="post">
 
                         <!-- Email -->
@@ -52,8 +52,8 @@
                     </form>
                 </div>
             </div>
-            <div class="Login_Image pt-3 px-4 pb-3 col-lg-12 col-md-12 col-xxl-6 col-sm-12 col-xl-6 col-12 d-none d-xl-flex d-flex justify-content-end ">
-                <img   src="/static/css/Bike.jpg" class="rounded-5" style="height: 760px; width: 760px" alt="bikeImage">
+            <div class="Login_Image pt-3 pb-3 px-4   col-xl-6 d-none d-xl-flex justify-content-end ">
+                <img   src="/css/Bike.jpg" class="rounded-5" style="height: 100%; width: 100%;" alt="bikeImage">
             </div>
         </div>
     </div>

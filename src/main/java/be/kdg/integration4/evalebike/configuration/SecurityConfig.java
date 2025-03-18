@@ -12,10 +12,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/addArduino", "/editSensor", "/deleteSensor", "/api/**", "/admin/**", "/webjars/**", "/css/**", "/javascript/**", "/images/**"))
+                .csrf().disable()
                 .authorizeHttpRequests(auth -> auth
                         // Allow static resources and webjars without authentication
-                        .requestMatchers("/Login", "/Signup", "js", "/webjars/**", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/Login", "/Signup", "/webjars/**", "/css/**", "/js/**").permitAll()
 
                         // Protected endpoints
                         .requestMatchers("/admin/**").hasRole("ADMIN")

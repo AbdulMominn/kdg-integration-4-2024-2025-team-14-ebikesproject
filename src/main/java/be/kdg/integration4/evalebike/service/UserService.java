@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
-import java.util.UUID;
 
 @Service
 public class UserService {
@@ -38,8 +37,9 @@ public class UserService {
         return userRepository.findByName(name);
     }
 
-    public User createUser(User user) {
-        return userRepository.save(user);
+    public void createUser(User user) {
+        System.out.println(user+"creating user");
+        userRepository.save(user);
     }
 
 

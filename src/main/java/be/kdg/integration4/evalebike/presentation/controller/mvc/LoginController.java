@@ -11,6 +11,11 @@ public class LoginController {
         return "Login";
     }
 
+    @PostMapping("/LoginNew")
+    public String loginNew() {
+        return "LoginNew";
+    }
+
 
 
 }
