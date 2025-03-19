@@ -49,8 +49,10 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/Login", "/Signup", "/webjars/**", "/css/**", "/js/**").permitAll()
+
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
+                        // ADD OTHER ROLES OVER HERE LIKE SUPER_ADMIN, FOLLOW THE PATTERN ABOVE SO THAT /superadmin/**. hasRole("SUPERADMIN")
                         .anyRequest().authenticated()
                 )
                 .logout(logout -> logout.
@@ -61,7 +63,7 @@ public class SecurityConfig {
                 )
                 .formLogin(formLogin -> formLogin
                         .loginPage("/Login")
-                        .defaultSuccessUrl("/technician/dashboard", true)
+                        .defaultSuccessUrl("/technician/dashboard", true) // should make a custom handler
                         .failureUrl("/Login?error")
                         .permitAll()
                 );
