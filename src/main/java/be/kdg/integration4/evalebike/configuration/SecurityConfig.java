@@ -1,29 +1,67 @@
 package be.kdg.integration4.evalebike.configuration;
 
+import be.kdg.integration4.evalebike.configuration.security.CustomUserDetailsService;
+import be.kdg.integration4.evalebike.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+    private final CustomUserDetailsService customUserDetailsService;
+
+    public SecurityConfig(CustomUserDetailsService customUserDetailsService) {
+        this.customUserDetailsService = customUserDetailsService;
+    }
+
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
+        AuthenticationManagerBuilder authBuilder =
+                http.getSharedObject(AuthenticationManagerBuilder.class);
+        authBuilder
+                .userDetailsService(customUserDetailsService) // Ensure database authentication
+                .passwordEncoder(passwordEncoder());
+        return authBuilder.build();
+    }
+
+    @Bean
+    public UserDetailsService userDetailsService() {
+        return customUserDetailsService; // Ensure that authentication is database-based
+    }
+
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf().disable()
+                .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        // Allow static resources and webjars without authentication
                         .requestMatchers("/Login", "/Signup", "/webjars/**", "/css/**", "/js/**").permitAll()
-
-                        // Protected endpoints
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/dashboard", "/liveData", "/pretest").authenticated()
+                        .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
+                        .anyRequest().authenticated()
+                )
+                .logout(logout -> logout.
+                        logoutUrl("/logout")
+                        .logoutSuccessUrl("/Login")
+                        .deleteCookies("JSESSIONID")
+                        .permitAll()
                 )
                 .formLogin(formLogin -> formLogin
                         .loginPage("/Login")
-                        .defaultSuccessUrl("/dashboard", true)
+                        .defaultSuccessUrl("/technician/dashboard", true)
                         .failureUrl("/Login?error")
                         .permitAll()
                 );

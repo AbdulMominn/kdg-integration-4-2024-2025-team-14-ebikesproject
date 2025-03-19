@@ -32,6 +32,7 @@ public class User {
     public User() {
     }
 
+
     public User(int id, String name, String email, String phoneNumber, String address, String password, Roles role, TestBench testBench, List<UserVehicle> userVehicles) {
         this.id = id;
         this.name = name;

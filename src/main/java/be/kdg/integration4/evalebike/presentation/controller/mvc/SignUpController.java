@@ -4,8 +4,12 @@ import be.kdg.integration4.evalebike.domain.Roles;
 import be.kdg.integration4.evalebike.domain.User;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
 import be.kdg.integration4.evalebike.service.UserService;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,8 +21,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class SignUpController {
 
     private final UserService userService;
+    private final BCryptPasswordEncoder passwordEncoder;
 
-    public SignUpController(UserService userService) {
+
+    public SignUpController(BCryptPasswordEncoder passwordEncoder, UserService userService) {
+        this.passwordEncoder = passwordEncoder;
         this.userService = userService;
     }
 
@@ -35,9 +42,9 @@ public class SignUpController {
         user.setName(userViewModel.getName());
         user.setAddress(userViewModel.getAddress());
         user.setEmail(userViewModel.getEmail());
-        user.setPassword(userViewModel.getPassword());
+        user.setPassword(passwordEncoder.encode(userViewModel.getPassword()));
         user.setPhoneNumber(userViewModel.getPhoneNumber());
-        user.setRole(Roles.CUSTOMER);
+        user.setRole(Roles.TECHNICIAN);
         System.out.println("✅ User to Save: " + user); // Debugging
         userService.createUser(user);
         return "redirect:/Login";

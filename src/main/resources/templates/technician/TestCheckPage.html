@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>TestCheck</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" >
+    <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
+    <link rel="stylesheet" th:href="@{/css/styleTechnician.css}">
+
+    <!-- Bootstrap CSS -->
+    <!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+    <!--    &lt;!&ndash; Bootstrap JavaScript &ndash;&gt;-->
+    <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
+
+    <link rel="stylesheet" href="/static/css/styleTechnician.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+</head>
+<body class="testPageBody">
+<div class="MainTest d-flex flex-row">
+
+    <div th:replace="fragments/navbar:: navbar"></div>
+
+    <div class=" ParentCheckListContainer d-flex flex-column " style="width: 100%;">
+        <div class="ChildCheckListContainer p-4 d-flex flex-column " >
+            <h2><span style="color: #74b116 ">Pre-Test</span> CheckList</h2>
+            <p class="p-4">Please Go through this <strong style="color: #74b116">Pre Test Checklist</strong>, before doing the automated test.
+                <br> Every Field is required to be filled to proceed to the next step. <br>
+            Click on these tests when verified.
+            </p>
+        </div>
+        <form action="" method="post" style="height: 100%">
+            <div class="ChildCheckListContainer2  align-content-center" style="height: 100%" >
+                <div class="CheckListContainer px-5  " style="height: 250px;">
+                    <div class="row h-100" >
+                        <div class="col align-self-start" >
+                            <input type="checkbox" class="btn-check" id="RollerTorqueCheck" autocomplete="off">
+                            <label class="CheckListButtonsUP fs-2 fw-medium text-white" for="RollerTorqueCheck">Roller Torque</label> <!--can add btn if you want-->
+                        </div>
+                        <div class="col align-self-end">
+                            <input type="checkbox" class="btn-check" id="BeltConnectionCheck" autocomplete="off" required>
+                            <label class="CheckListButtonsDOWN fs-2 fw-medium text-white" for="BeltConnectionCheck">Belt Connection</label > <!--can add btn if you want-->
+                        </div>
+                        <div class="col align-self-baseline">
+                            <input type="checkbox" class="btn-check" id="BikeDataConnection" autocomplete="off" required>
+                            <label class="CheckListButtonsUP fs-2 fw-medium text-white" for="BikeDataConnection">Bike's Data Connection</label> <!--can add btn if you want-->
+                        </div>
+                        <div class="col align-self-end">
+                            <input type="checkbox" class="btn-check" id="WheelsCheck" autocomplete="off" required>
+                            <label class="CheckListButtonsDOWN fs-2 fw-medium text-white" for="WheelsCheck">Wheels Attached</label> <!--can add btn if you want-->
+                        </div>
+                        <div class="col align-self-baseline">
+                            <input type="checkbox" class="btn-check" id="TyrePressureCheck" autocomplete="off" required>
+                            <label class="CheckListButtonsUP fs-2 fw-medium text-white" for="TyrePressureCheck">Tyre Pressure</label> <!--can add btn if you want-->
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5 pt-5 d-flex justify-content-center align-content-center " >
+                    <button type="submit" class="fadeBtn btn btn-outline-light " >Automatic Test Activation</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+
+
+</div>
+</body>
+</html>
