@@ -107,4 +107,14 @@ public class UserService {
         });
         return users;
     }
+
+    @Transactional
+    public List<User> findUserByEverything(int id, String name, String email, String phoneNumber, String address, Roles role){
+        List<User> users = userRepository.findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(id, name, email, phoneNumber, address, role);
+        users.forEach( u -> {
+            u.getUserVehicles().size();
+            u.getTestBench().getId();
+        });
+        return users;
+    }
 }

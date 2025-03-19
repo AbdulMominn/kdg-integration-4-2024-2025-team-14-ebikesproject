@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebike.configuration;
 
 import be.kdg.integration4.evalebike.configuration.security.CustomUserDetailsService;
-import be.kdg.integration4.evalebike.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -53,6 +52,7 @@ public class SecurityConfig {
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
                         // ADD OTHER ROLES OVER HERE LIKE SUPER_ADMIN, FOLLOW THE PATTERN ABOVE SO THAT /superadmin/**. hasRole("SUPERADMIN")
+                        .requestMatchers("/superAdmin/**").hasRole("SUPERADMIN")
                         .anyRequest().authenticated()
                 )
                 .logout(logout -> logout.
