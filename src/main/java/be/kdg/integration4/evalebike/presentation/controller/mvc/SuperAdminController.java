@@ -18,12 +18,12 @@ import java.util.stream.Collectors;
 @Controller
 @RequestMapping("/superAdmin")
 @PreAuthorize("hasRole('SUPERADMIN')")
-public class AdminController {
-    private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
+public class SuperAdminController {
+    private static final Logger logger = LoggerFactory.getLogger(SuperAdminController.class);
 
     private final UserService userService;
 
-    public AdminController(UserService userService) {
+    public SuperAdminController(UserService userService) {
         this.userService = userService;
     }
 
@@ -41,7 +41,7 @@ public class AdminController {
                                           @RequestParam(required = false) String bikeUserId,
                                           Model model){
 
-        //userService.findUserByEverything(Integer.parseInt(userId), userName, email, phone, address, Roles.valueOf(role));
+        //List <User> users = userService.findUserByEverything(Integer.parseInt(userId), userName, email, phone, address, Roles.valueOf(role));
         // For testing
         List<User> users = new ArrayList<>();
         List<UserVehicle> vehicles = new ArrayList<>();
