@@ -28,7 +28,7 @@ public class UserService {
 
         assert user != null;
         user.getUserVehicles().size();
-        user.getTestBench().getId();
+        user.getTestBench();
 
         return user;
     }
@@ -53,7 +53,7 @@ public class UserService {
         List<User> users = userRepository.findAll();
         users.forEach(u -> {
             u.getUserVehicles().size();
-            u.getTestBench().getId();
+            u.getTestBench();
         });
         return users;
     }
@@ -93,7 +93,7 @@ public class UserService {
         List<User> users = userRepository.findUsersByNameContaining(name);
         users.forEach( u -> {
             u.getUserVehicles().size();
-            u.getTestBench().getId();
+            u.getTestBench();
         });
         return users;
     }
@@ -103,17 +103,17 @@ public class UserService {
         List<User> users = userRepository.findUsersByRole(role);
         users.forEach( u -> {
             u.getUserVehicles().size();
-            u.getTestBench().getId();
+            u.getTestBench();
         });
         return users;
     }
 
     @Transactional
-    public List<User> findUserByEverything(int id, String name, String email, String phoneNumber, String address, Roles role){
+    public List<User> findUserByEverything(Integer id, String name, String email, String phoneNumber, String address, Roles role){
         List<User> users = userRepository.findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(id, name, email, phoneNumber, address, role);
         users.forEach( u -> {
             u.getUserVehicles().size();
-            u.getTestBench().getId();
+            u.getTestBench();
         });
         return users;
     }

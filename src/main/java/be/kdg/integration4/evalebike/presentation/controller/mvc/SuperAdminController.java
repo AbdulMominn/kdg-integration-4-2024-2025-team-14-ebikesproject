@@ -41,9 +41,7 @@ public class SuperAdminController {
                                           @RequestParam(required = false) String bikeUserId,
                                           Model model){
 
-        //List <User> users = userService.findUserByEverything(Integer.parseInt(userId), userName, email, phone, address, Roles.valueOf(role));
-        // For testing
-        List<User> users = new ArrayList<>();
+        List <User> users = userService.findUserByEverything(userId == null || userId.isEmpty() ? null : Integer.parseInt(userId), userName, email, phone, address, role == null || role.isEmpty() ? null : Roles.valueOf(role));
         List<UserVehicle> vehicles = new ArrayList<>();
 
         User user1 = new User();
@@ -63,9 +61,6 @@ public class SuperAdminController {
         user2.setAddress("456 Elm St, Metropolis");
         user2.setPassword("securePass!");
         user2.setRole(Roles.CUSTOMER);
-
-        users.add(user1);
-        users.add(user2);
 
         Vehicle vehicle1 = new Vehicle();
         vehicle1.setBrand("Brand A");

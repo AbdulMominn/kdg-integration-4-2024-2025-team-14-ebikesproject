@@ -23,10 +23,10 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
     @Query("SELECT u FROM User u WHERE " +
             "(:id IS NULL OR u.id = :id) AND " +
-            "(:name IS NULL OR LOWER(u.name) LIKE LOWER(CONCAT('%', :name, '%'))) AND " +
-            "(:email IS NULL OR LOWER(u.email) LIKE LOWER(CONCAT('%', :email, '%'))) AND " +
-            "(:phoneNumber IS NULL OR LOWER(u.phoneNumber) LIKE LOWER(CONCAT('%', :phoneNumber, '%'))) AND " +
-            "(:address IS NULL OR LOWER(u.address) LIKE LOWER(CONCAT('%', :address, '%'))) AND " +
+            "(:name IS NULL OR LOWER(u.name) LIKE LOWER(CAST(CONCAT('%', :name, '%') AS string))) AND " +
+            "(:email IS NULL OR LOWER(u.email) LIKE LOWER(CAST(CONCAT('%', :email, '%') AS string))) AND " +
+            "(:phoneNumber IS NULL OR LOWER(u.phoneNumber) LIKE LOWER(CAST(CONCAT('%', :phoneNumber, '%') AS string))) AND " +
+            "(:address IS NULL OR LOWER(u.address) LIKE LOWER(CAST(CONCAT('%', :address, '%') AS string))) AND " +
             "(:role IS NULL OR u.role = :role)")
-    List<User> findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(int id, String name, String email, String phoneNumber, String address, Roles role);
+    List<User> findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(Integer id, String name, String email, String phoneNumber, String address, Roles role);
 }
