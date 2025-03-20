@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Vehicle Details</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+</head>
+<body class="container mt-4">
+<div class="container mt-4 second-container">
+    <h2 class="mb-4 text-center">Vehicle Information</h2>
+    <div class="card shadow p-4">
+        <div class="mb-3">
+            <strong>ID:</strong> <span th:text="${userVeh.id}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Vehicle Type:</strong> <span th:text="${userVeh.vehicle.vehicleType}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Brand:</strong> <span th:text="${userVeh.vehicle.brand}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Model:</strong> <span th:text="${userVeh.vehicle.model}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Purchase date:</strong> <span th:text="${userVeh.purchaseDate}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Mileage:</strong> <span th:text="${userVeh.mileage}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Chassis Number:</strong> <span th:text="${userVeh.vehicle.chassisNumber}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Motor Type:</strong> <span th:text="${userVeh.vehicle.motorType}"></span>
+        </div>
+
+        <div class="mb-3">
+            <strong>Test Bench ID:</strong>
+            <span th:if="${userVeh.vehicle.testBench != null}" th:href="@{'/superAdmin/testBench/' + ${userVeh.vehicle.testBench.id}}" th:text="${userVeh.vehicle.testBench.location}"></span>
+            <span th:if="${userVeh.vehicle.testBench == null}">No Test Bench Assigned</span>
+        </div>
+
+        <div class="mb-3">
+            <strong>Owner(s):</strong>
+            <ul th:if="${!#lists.isEmpty(userVeh.vehicle.userVehicles)}">
+                <li th:each="uv : ${userVeh.vehicle.userVehicles}">
+                    <a th:href="@{'/superAdmin/users/' + ${uv.user.id}}"
+                       th:text="${uv.user.name}"></a>
+                </li>
+            </ul>
+            <span th:if="${#lists.isEmpty(userVeh.vehicle.userVehicles)}">No Owner Assigned</span>
+        </div>
+    </div>
+    <div class="mt-4 text-center">
+        <a th:href="@{/superAdmin/dashboard}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,63 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>User Details</title>
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap CSS & JS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- font -->
+    <!-- Font -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+
 </head>
 <body class="container mt-4">
 <div class="container mt-4 second-container">
     <h2 class="mb-4 text-center">User Information</h2>
-    <div class="card shadow p-4">
-        <div class="mb-3">
-            <strong>ID:</strong> <span th:text="${user.id}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Name:</strong> <span th:text="${user.name}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Email:</strong> <span th:text="${user.email}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Phone Number:</strong> <span th:text="${user.phoneNumber}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Address:</strong> <span th:text="${user.address}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Role:</strong> <span th:text="${user.role}"></span>
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-center mb-3">
+        <!-- Edit Button -->
+        <button class="btn btn-warning me-3" th:if="${(user.role.name() != 'SUPERADMIN')}" onclick="toggleEdit()" style="width: 150px;">Edit</button>
+
+        <!-- Delete Button -->
+        <form th:action="@{'/superAdmin/users/' + *{id} + '/delete'}" class="d-inline">
+            <button type="submit" class="btn btn-danger" style="width: 150px;">Delete</button>
+        </form>
+    </div>
+
+    <form th:action="@{'/superAdmin/users/' + *{id}}" th:object="${user}" method="post" class="card shadow p-4">
+        <input type="hidden" th:field="*{id}"/>
+
+        <!-- Id -->
+        <div class="mb-3 view-mode">
+            <strong>Id:</strong>
+            <span class="view-mode" th:text="*{id}"></span>
         </div>
 
+        <!-- Name -->
         <div class="mb-3">
-            <strong>Test Bench ID:</strong>
-            <span th:if="${user.testBench != null}" th:text="${user.testBench.id}"></span>
-            <span th:if="${user.testBench == null}">No Test Bench Assigned</span>
+            <strong>Name:</strong>
+            <span class="view-mode" th:text="*{name}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{name}"/>
         </div>
 
+        <!-- Role -->
+        <div class="mb-3">
+            <strong>Role:</strong>
+            <span class="view-mode" th:text="*{role}"></span>
+            <select class="form-control edit-mode d-none" th:field="*{role}">
+                <option th:value="'ADMINISTRATOR'" th:text="'ADMINISTRATOR'"></option>
+                <option th:value="'TECHNICIAN'" th:text="'TECHNICIAN'"></option>
+            </select>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <strong>Email:</strong>
+            <span class="view-mode" th:text="*{email}"></span>
+            <input type="email" class="form-control edit-mode d-none" th:field="*{email}"/>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="mb-3">
+            <strong>Phone Number:</strong>
+            <span class="view-mode" th:text="*{phoneNumber}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{phoneNumber}"/>
+        </div>
+
+        <!-- Address -->
+        <div class="mb-3">
+            <strong>Address:</strong>
+            <span class="view-mode" th:text="*{address}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{address}"/>
+        </div>
+
+        <!-- Password (only in edit mode) -->
+        <div class="mb-3 edit-mode d-none">
+            <strong>Password:</strong>
+            <input type="password" class="form-control" name="newPassword"/>
+            <small class="text-muted">Leave blank to keep current password.</small>
+        </div>
+
+        <!-- Test Bench -->
+        <div class="mb-3">
+            <strong>Test Bench:</strong>
+            <span th:if="*{testBench != null}" class="view-mode">
+                <a th:href="@{'/superAdmin/testBenches/' + *{testBench.id}}" th:text="*{testBench.location}"></a>
+            </span>
+            <span th:if="*{testBench == null}" class="view-mode">No Test Bench Assigned</span>
+        </div>
+
+        <!-- User Vehicles -->
         <div class="mb-3">
             <strong>User Vehicles:</strong>
-            <ul th:if="${!#lists.isEmpty(user.userVehicles)}">
-                <li th:each="vehicle : ${user.userVehicles}">
-                    <a th:href="@{'/superAdmin/vehicles/' + ${vehicle.id}}"
-                       th:text="${vehicle.model}"></a>
+            <ul th:if="${!(#lists.isEmpty(user.userVehicles))}" class="view-mode">
+                <li th:each="userVeh : ${user.userVehicles}">
+                    <a th:href="@{'/superAdmin/vehicles/' + ${userVeh.vehicle.id}}" th:text="${userVeh.vehicle.model}"></a>
                 </li>
             </ul>
-            <span th:if="${#lists.isEmpty(user.userVehicles)}">No Vehicles Assigned</span>
+            <span th:if="${#lists.isEmpty(user.userVehicles)}" class="view-mode">No Vehicles Assigned</span>
         </div>
-    </div>
+
+        <!-- Submit Button -->
+        <div class="mt-4 text-center edit-mode d-none">
+            <button type="submit" class="btn btn-success">Save Changes</button>
+        </div>
+    </form>
+
     <div class="mt-4 text-center">
         <a th:href="@{/superAdmin/dashboard}" class="btn btn-primary">Back to Home</a>
     </div>
 </div>
+
+<!-- Toggle JS -->
+<script>
+    function toggleEdit() {
+        document.querySelectorAll('.view-mode').forEach(e => e.classList.toggle('d-none'));
+        document.querySelectorAll('.edit-mode').forEach(e => e.classList.toggle('d-none'));
+    }
+</script>
 </body>
 </html>

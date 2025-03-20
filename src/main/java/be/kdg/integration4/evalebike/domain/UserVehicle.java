@@ -25,6 +25,9 @@ public class UserVehicle {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Vehicle vehicle;
 
+    private LocalDate purchaseDate;
+    private int mileage;
+
     public UserVehicle() {
     }
 
@@ -59,10 +62,6 @@ public class UserVehicle {
     public void setId(int id) {
         this.id = id;
     }
-
-
-    private LocalDate purchaseDate;
-    private int mileage;
 
     public LocalDate getPurchaseDate() {
         return purchaseDate;

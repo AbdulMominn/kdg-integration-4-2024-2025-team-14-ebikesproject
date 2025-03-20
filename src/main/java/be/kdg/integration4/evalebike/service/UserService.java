@@ -42,6 +42,10 @@ public class UserService {
         userRepository.save(user);
     }
 
+    public void save(User user){
+        userRepository.save(user);
+    }
+
 
     public void saveAll(List<User> userList) {
         userRepository.saveAll(userList);
