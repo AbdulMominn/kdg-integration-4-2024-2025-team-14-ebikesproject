@@ -1,0 +1,57 @@
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+}
+
+h2 {
+    text-decoration: underline;
+}
+
+body {
+    font-family: "Unbounded", serif;
+    background: url('../../static/css/topographic-back.jpg') no-repeat center fixed;
+    background-size: cover;
+    color: lightgrey;
+}
+
+.container {
+    max-width: 700px;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+
+}
+
+.second-container {
+    background-color: rgba(70, 70, 70, 0.7);
+    overflow: hidden;
+    font-size: 1.1rem;
+}
+
+.btn {
+    font-weight: 500;
+    color: lightgrey;
+    background-color: #5f8c12;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+}
+
+.btn:hover{
+    background-color: #788454;
+    color: black;
+}
+
+.card {
+    background-color: #A9A9A9;
+    border: 2px solid dimgray;;
+}
+
+span {
+    margin-left: 10px;
+}

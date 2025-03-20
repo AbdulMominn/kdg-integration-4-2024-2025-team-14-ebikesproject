@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>User Details</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+</head>
+<body class="container mt-4">
+<div class="container mt-4 second-container">
+    <h2 class="mb-4 text-center">User Information</h2>
+    <div class="card shadow p-4">
+        <div class="mb-3">
+            <strong>ID:</strong> <span th:text="${user.id}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Name:</strong> <span th:text="${user.name}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Email:</strong> <span th:text="${user.email}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Phone Number:</strong> <span th:text="${user.phoneNumber}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Address:</strong> <span th:text="${user.address}"></span>
+        </div>
+        <div class="mb-3">
+            <strong>Role:</strong> <span th:text="${user.role}"></span>
+        </div>
+
+        <div class="mb-3">
+            <strong>Test Bench ID:</strong>
+            <span th:if="${user.testBench != null}" th:text="${user.testBench.id}"></span>
+            <span th:if="${user.testBench == null}">No Test Bench Assigned</span>
+        </div>
+
+        <div class="mb-3">
+            <strong>User Vehicles:</strong>
+            <ul th:if="${!#lists.isEmpty(user.userVehicles)}">
+                <li th:each="vehicle : ${user.userVehicles}">
+                    <a th:href="@{'/superAdmin/vehicles/' + ${vehicle.id}}"
+                       th:text="${vehicle.model}"></a>
+                </li>
+            </ul>
+            <span th:if="${#lists.isEmpty(user.userVehicles)}">No Vehicles Assigned</span>
+        </div>
+    </div>
+    <div class="mt-4 text-center">
+        <a th:href="@{/superAdmin/dashboard}" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>
+</body>
+</html>
