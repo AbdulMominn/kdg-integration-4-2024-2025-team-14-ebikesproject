@@ -27,7 +27,10 @@ public class UserService {
                 .orElse(null);
 
         assert user != null;
-        user.getUserVehicles().size();
+        user.getUserVehicles()
+                .forEach( v -> {
+                    v.getVehicle().getModel();
+                });
         user.getTestBench();
 
         return user;
@@ -56,7 +59,10 @@ public class UserService {
     public List<User> getAllUsers() {
         List<User> users = userRepository.findAll();
         users.forEach(u -> {
-            u.getUserVehicles().size();
+            u.getUserVehicles()
+                    .forEach( v -> {
+                        v.getVehicle().getModel();
+                    });
             u.getTestBench();
         });
         return users;
@@ -76,27 +82,13 @@ public class UserService {
     }
 
     @Transactional
-    public User updateUser(@RequestBody User user) {
-        return userRepository.findById(user.getId())
-                .map(u -> {
-                    u.setName(user.getName());
-                    u.setEmail(user.getEmail());
-                    u.setPhoneNumber(user.getPhoneNumber());
-                    u.setAddress(user.getAddress());
-                    u.setPassword(user.getPassword());
-                    u.setRole(user.getRole());
-                    u.setTestBench(user.getTestBench());
-                    u.setUserVehicles(user.getUserVehicles());
-                    return userRepository.save(u);
-                })
-                .orElseThrow(() -> new EntityNotFoundException("User not found!"));
-    }
-
-    @Transactional
     public List<User> findUsersByNameContaining(String name){
         List<User> users = userRepository.findUsersByNameContaining(name);
         users.forEach( u -> {
-            u.getUserVehicles().size();
+            u.getUserVehicles()
+                    .forEach( v -> {
+                        v.getVehicle().getModel();
+                    });
             u.getTestBench();
         });
         return users;
@@ -106,7 +98,10 @@ public class UserService {
     public List<User> findUsersByRole(Roles role){
         List<User> users = userRepository.findUsersByRole(role);
         users.forEach( u -> {
-            u.getUserVehicles().size();
+            u.getUserVehicles()
+                    .forEach( v -> {
+                        v.getVehicle().getModel();
+                    });
             u.getTestBench();
         });
         return users;
@@ -116,7 +111,10 @@ public class UserService {
     public List<User> findUserByEverything(Integer id, String name, String email, String phoneNumber, String address, Roles role){
         List<User> users = userRepository.findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(id, name, email, phoneNumber, address, role);
         users.forEach( u -> {
-            u.getUserVehicles().size();
+            u.getUserVehicles()
+                    .forEach( v -> {
+                        v.getVehicle().getModel();
+                    });
             u.getTestBench();
         });
         return users;
