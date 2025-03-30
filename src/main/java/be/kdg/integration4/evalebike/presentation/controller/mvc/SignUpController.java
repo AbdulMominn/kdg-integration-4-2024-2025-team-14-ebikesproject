@@ -39,12 +39,20 @@ public class SignUpController {
     public String signUpUser(@Valid @ModelAttribute("user") UserViewModel userViewModel) {
         System.out.println("🔴 SIGNUP METHOD CALLED");  // Debugging
         User user = new User();
+        //TEMPORARY IF STATEMENT
+        //=============================================
+        if(userViewModel.getName().equals("Admin")){
+            user.setRole(Roles.ADMINISTRATOR);
+        }else {
+            user.setRole(Roles.TECHNICIAN); // changed it to  ADMIN FOR TESTING ONLY
+        }
+        //==============================================
         user.setName(userViewModel.getName());
         user.setAddress(userViewModel.getAddress());
         user.setEmail(userViewModel.getEmail());
         user.setPassword(passwordEncoder.encode(userViewModel.getPassword()));
         user.setPhoneNumber(userViewModel.getPhoneNumber());
-        user.setRole(Roles.TECHNICIAN);
+
         System.out.println("✅ User to Save: " + user); // Debugging
         userService.createUser(user);
         return "redirect:/Login";

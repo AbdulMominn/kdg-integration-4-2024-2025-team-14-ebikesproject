@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/technician")
 public class TechnicianController {
 
+
     @GetMapping("/dashboard")
     public String showDashboard(Model model) {
         return "technician/CustomerBikeInfo";

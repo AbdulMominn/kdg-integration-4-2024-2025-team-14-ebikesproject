@@ -25,21 +25,29 @@
 </head>
 <body>
 <header th:fragment="navbar">
+
+
     <div class="d-none d-md-flex flex-column flex-shrink-0 p-3 text-white bg-black rounded-end-5" style="width: 280px ; height: 100vh">
-        <a class="link-underline-opacity-0 link-light" href="/technician/home"> <h4 class="logo_sidebar">EVALeBike</h4></a>
+        <a class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_TECHNICIAN')" href="/technician/home"> <h4 class="logo_sidebar">EVALeBike</h4></a>
+        <a class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_ADMINISTRATOR')"  href="/admin/dashboard"> <h4 class="logo_sidebar">EVALeBike</h4></a>
         <hr>
         <ul class="nav nav-pills flex-column  mb-auto">
             <li class="nav-item pb-4 pt-5">
-                <a href="/technician/home" class="nav-link text-white" aria-current="page">Home</a>
+
+                <a href="/technician/home" class="nav-link text-white" sec:authorize="hasRole('ROLE_TECHNICIAN')" aria-current="page">Home</a>
+                <a href="/admin/dashboard" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white" aria-current="page">Home</a>
             </li>
             <li class="nav-item pb-4 ">
-                <a href="/technician/dashboard" class="nav-link text-white ">Customer & Bike</a>
+                <a href="/technician/dashboard"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Customer & Bike</a>
+                <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white ">TestBench-Users</a>
             </li>
             <li class="nav-item pb-4 ">
-                <a href="/technician/PreTest" class="nav-link text-white">Pre-Test</a>
+                <a href="/technician/PreTest" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white">Pre-Test</a>
+                <a href="/admin/logsinfo" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white">Error-Logs</a>
             </li>
             <li class="nav-item ">
-                <a href="/technician/LiveData" class="nav-link text-white">Live data</a>
+                <a href="/technician/LiveData" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white">Live data</a>
+                <a href="/admin/updatepage" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white">Update & Software</a>
             </li>
         </ul>
         <hr>
@@ -52,12 +60,11 @@
                     </div>
                     <div>
                         <small style="font-size: 12px; color: #74b116" sec:authorize="hasRole('ROLE_ SUPERADMIN')">Super Admin</small>
-                        <small style="font-size: 12px; color: #74b116" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">Admin</small>
+                        <small style="font-size: 12px; color: #4c6de1" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">Admin</small>
                         <small style="font-size: 12px; color: #74b116" sec:authorize="hasRole('ROLE_TECHNICIAN')">Technician</small>
                         <small style="font-size: 12px; color: #74b116" sec:authorize="hasRole('ROLE_CUSTOMER')">Customer</small>
                     </div>
                 </div>
-
             </a>
             <ul class="dropdown-menu dropdown-menu-dark " aria-labelledby="dropdownUser1">
                 <li><a class="dropdown-item" href="#">New project...</a></li>
@@ -72,30 +79,45 @@
             </ul>
         </div>
     </div>
+
+
     <!-- Compact Sidebar (Visible on small screens) -->
     <div class="d-flex d-md-none flex-column flex-shrink-0 bg-black text-center" style="width: 4.5rem; height: 100vh;">
         <a href="/technician/home" class="d-block p-3 link-dark text-decoration-none" data-bs-toggle="tooltip" data-bs-placement="right" title="Icon-only">
-           <strong style="color: #74b116; font-size: x-large">EB</strong>
+           <strong style="color: #74b116; font-size: x-large" sec:authorize="hasRole('ROLE_TECHNICIAN')">EB</strong>
+            <strong style="color: #1c2c59;  font-size: x-large" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">EB</strong>
         </a>
         <ul class="nav nav-pills nav-flush flex-column mb-auto text-center">
             <li class="nav-item pt-5 pb-3 ">
-                <a href="/technician/home" class="nav-link link-light py-3 " aria-current="page" data-bs-toggle="tooltip" title="Home">
+                <a href="/technician/home" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link link-light py-3 " aria-current="page" data-bs-toggle="tooltip" title="Home">
                     <h2 class="bi bi-house "></h2>
                 </a>
-            </li>
-            <li class="nav-item pb-3">
-                <a href="/technician/dashboard" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Customer&Bike">
-                    <h2 class="bi bi-person-fill-gear"></h2>
+                <a href="/admin/dashboard" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link link-light py-3 " aria-current="page" data-bs-toggle="tooltip" title="Home">
+                    <h2 class="bi bi-house-up-fill "></h2>
                 </a>
             </li>
             <li class="nav-item pb-3">
-                <a href="/technician/PreTest" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="PreTest">
+                <a href="/technician/dashboard" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Customer&Bike">
+                    <h2 class="bi bi-person-fill-gear"></h2>
+                </a>
+                <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="TestBench-Users">
+                    <h2 class="bi bi-bicycle"></h2>
+                </a>
+            </li>
+            <li class="nav-item pb-3">
+                <a href="/technician/PreTest" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="PreTest">
                     <h2 class="bi bi-activity"></h2>
+                </a>
+                <a href="/admin/logsinfo" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="ErrorLogs">
+                    <h2 class="bi bi-envelope-x"></h2>
                 </a>
             </li>
             <li class="nav-item pb-3 ">
-                <a href="/technician/LiveData" class="nav-link py-3  text-white" data-bs-toggle="tooltip" title="LiveData">
+                <a href="/technician/LiveData" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3  text-white" data-bs-toggle="tooltip" title="LiveData">
                     <h2 class="bi bi-graph-up"></h2>
+                </a>
+                <a href="/admin/updatepage" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3  text-white" data-bs-toggle="tooltip" title="Update & Software">
+                    <h2 class="bi bi-gear-fill"></h2>
                 </a>
             </li>
         </ul>
