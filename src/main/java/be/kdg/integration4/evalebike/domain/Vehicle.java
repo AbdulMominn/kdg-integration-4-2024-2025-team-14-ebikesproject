@@ -2,7 +2,6 @@ package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,10 +16,15 @@ public class Vehicle {
 
     private String brand;
     private String model;
-    private String ChassisNumber;
+    private String chassisNumber;
+    private int productionYear;
     @Enumerated(EnumType.STRING)
     private VehicleType vehicleType;
     private String motorType;
+    @Enumerated(EnumType.STRING)
+    private BikeSize bikeSize;
+    private int mileage;
+    private String gearType;
     private int batteryCapacity;
     private int maxSupport;
     private int enginePowerMax;
@@ -36,17 +40,56 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(int id, String brand, String model, String chassisNumber, VehicleType vehicleType, String motorType, TestBench testBench, List<UserVehicle> userVehicles,
-                   int batteryCapacity) {
+    public Vehicle(int id, String brand, String model, String chassisNumber, int productionYear, VehicleType vehicleType, String motorType, BikeSize bikeSize, int mileage, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, TestBench testBench, List<UserVehicle> userVehicles) {
         this.id = id;
         this.brand = brand;
         this.model = model;
-        ChassisNumber = chassisNumber;
+        this.chassisNumber = chassisNumber;
+        this.productionYear = productionYear;
         this.vehicleType = vehicleType;
         this.motorType = motorType;
+        this.bikeSize = bikeSize;
+        this.mileage = mileage;
+        this.gearType = gearType;
+        this.batteryCapacity = batteryCapacity;
+        this.maxSupport = maxSupport;
+        this.enginePowerMax = enginePowerMax;
+        this.enginePowerNominal = enginePowerNominal;
+        this.engineTorque = engineTorque;
         this.testBench = testBench;
         this.userVehicles = userVehicles;
-        this.batteryCapacity = batteryCapacity;
+    }
+
+    public int getProductionYear() {
+        return productionYear;
+    }
+
+    public void setProductionYear(int productionYear) {
+        this.productionYear = productionYear;
+    }
+
+    public BikeSize getBikeSize() {
+        return bikeSize;
+    }
+
+    public void setBikeSize(BikeSize bikeSize) {
+        this.bikeSize = bikeSize;
+    }
+
+    public int getMileage() {
+        return mileage;
+    }
+
+    public void setMileage(int mileage) {
+        this.mileage = mileage;
+    }
+
+    public String getGearType() {
+        return gearType;
+    }
+
+    public void setGearType(String gearType) {
+        this.gearType = gearType;
     }
 
     public TestBench getTestBench() {
@@ -90,11 +133,11 @@ public class Vehicle {
     }
 
     public String getChassisNumber() {
-        return ChassisNumber;
+        return chassisNumber;
     }
 
     public void setChassisNumber(String chassisNumber) {
-        ChassisNumber = chassisNumber;
+        this.chassisNumber = chassisNumber;
     }
 
     public VehicleType getVehicleType() {
