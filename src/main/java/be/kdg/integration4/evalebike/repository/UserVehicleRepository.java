@@ -21,7 +21,7 @@ public interface UserVehicleRepository extends JpaRepository<UserVehicle, Long> 
             "AND (:mileage IS NULL OR uv.mileage = :mileage) " +
             "AND (:vehBrand IS NULL OR LOWER(v.brand) LIKE LOWER(CAST(CONCAT('%', :vehBrand, '%') AS string))) " +
             "AND (:vehModel IS NULL OR LOWER(v.model) LIKE LOWER(CAST(CONCAT('%', :vehModel, '%') AS string))) " +
-            "AND (:chassisNum IS NULL OR LOWER(v.ChassisNumber) LIKE LOWER(CAST(CONCAT('%', :chassisNum, '%') AS string))) " +
+            "AND (:chassisNum IS NULL OR LOWER(v.chassisNumber) LIKE LOWER(CAST(CONCAT('%', :chassisNum, '%') AS string))) " +
             "AND (:vehType IS NULL OR v.vehicleType = :vehType) " +
             "AND (:motorType IS NULL OR LOWER(v.motorType) LIKE LOWER(CAST(CONCAT('%', :motorType, '%') AS string))) " +
             "AND (:testBenchId IS NULL OR tb.id = :testBenchId) " +

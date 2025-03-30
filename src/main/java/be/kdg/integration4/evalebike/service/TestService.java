@@ -18,9 +18,14 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpMethod;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class TestService {
+
+    private static final Logger logger = LoggerFactory.getLogger(TestService.class);
+
     private final RestTemplate restTemplate;
     private final TestRepository testRepository;
     private final VehicleRepository vehicleRepository;
@@ -45,13 +50,27 @@ public class TestService {
                 .orElseThrow(() -> new RuntimeException("Vehicle not found"));
 
         User customer = userRepository.findById(customerId).orElseThrow(() -> new RuntimeException("Customer not found"));
-        TestDto test = new TestDto(
+        StartTestDto test = new StartTestDto(
                 startTestDto.type(),
-                vehicle.getBatteryCapacity();
-                vehicle.get
+                vehicle.getBatteryCapacity(),
+                vehicle.getMaxSupport(),
+                vehicle.getEnginePowerMax(),
+                vehicle.getEnginePowerNominal(),
+                vehicle.getEngineTorque()
         );
 
+        logger.debug("Starting test: {}", test);
 
+        HttpHeaders headers = new HttpHeaders();
+        headers.set("X-API-KEY", apiKey);
+        ResponseEntity<TestDto> response = restTemplate.exchange(
+                API_URL,
+                HttpMethod.POST,
+                new HttpEntity<>(test,headers),
+                TestDto.class
+        );
+
+        return null;
     }
 
 }
