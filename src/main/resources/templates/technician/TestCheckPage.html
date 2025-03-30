@@ -7,7 +7,7 @@
     <title>TestCheck</title>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" >
     <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
     <link rel="stylesheet" th:href="@{/css/styleTechnician.css}">
 
     <!-- Bootstrap CSS -->
@@ -15,7 +15,8 @@
     <!--    &lt;!&ndash; Bootstrap JavaScript &ndash;&gt;-->
     <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
 
-    <link rel="stylesheet" href="/static/css/styleTechnician.css">
+    <link rel="stylesheet" href="/css/styleTechnician.css">
+    <script src="/js/index.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@
 <body class="testPageBody">
 <div class="MainTest d-flex flex-row">
 
-    <div th:replace="fragments/navbar:: navbar"></div>
+    <div th:replace="~{fragments/navbar:: navbar}"></div>
 
     <div class=" ParentCheckListContainer d-flex flex-column " style="width: 100%;">
         <div class="ChildCheckListContainer p-4 d-flex flex-column " >

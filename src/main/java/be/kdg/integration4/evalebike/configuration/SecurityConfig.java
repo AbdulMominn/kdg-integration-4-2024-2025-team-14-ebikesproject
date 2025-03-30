@@ -63,7 +63,7 @@ public class SecurityConfig {
                 )
                 .formLogin(formLogin -> formLogin
                         .loginPage("/Login")
-                        .defaultSuccessUrl("/technician/dashboard", true) // should make a custom handler
+                        .defaultSuccessUrl("/technician/home", true) // should make a custom handler
                         .failureUrl("/Login?error")
                         .permitAll()
                 );
