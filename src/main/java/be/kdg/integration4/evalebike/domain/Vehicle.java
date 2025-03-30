@@ -21,6 +21,11 @@ public class Vehicle {
     @Enumerated(EnumType.STRING)
     private VehicleType vehicleType;
     private String motorType;
+    private int batteryCapacity;
+    private int maxSupport;
+    private int enginePowerMax;
+    private int enginePowerNominal;
+    private int engineTorque;
 
     @OneToOne(mappedBy = "vehicle")
     private TestBench testBench;
@@ -31,7 +36,8 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(int id, String brand, String model, String chassisNumber, VehicleType vehicleType, String motorType, TestBench testBench, List<UserVehicle> userVehicles) {
+    public Vehicle(int id, String brand, String model, String chassisNumber, VehicleType vehicleType, String motorType, TestBench testBench, List<UserVehicle> userVehicles,
+                   int batteryCapacity) {
         this.id = id;
         this.brand = brand;
         this.model = model;
@@ -40,6 +46,7 @@ public class Vehicle {
         this.motorType = motorType;
         this.testBench = testBench;
         this.userVehicles = userVehicles;
+        this.batteryCapacity = batteryCapacity;
     }
 
     public TestBench getTestBench() {
@@ -104,5 +111,45 @@ public class Vehicle {
 
     public void setMotorType(String motorType) {
         this.motorType = motorType;
+    }
+
+    public int getBatteryCapacity() {
+        return batteryCapacity;
+    }
+
+    public void setBatteryCapacity(int batteryCapacity) {
+        this.batteryCapacity = batteryCapacity;
+    }
+
+    public int getMaxSupport() {
+        return maxSupport;
+    }
+
+    public void setMaxSupport(int maxSupport) {
+        this.maxSupport = maxSupport;
+    }
+
+    public int getEnginePowerMax() {
+        return enginePowerMax;
+    }
+
+    public void setEnginePowerMax(int enginePowerMax) {
+        this.enginePowerMax = enginePowerMax;
+    }
+
+    public int getEnginePowerNominal() {
+        return enginePowerNominal;
+    }
+
+    public void setEnginePowerNominal(int enginePowerNominal) {
+        this.enginePowerNominal = enginePowerNominal;
+    }
+
+    public int getEngineTorque() {
+        return engineTorque;
+    }
+
+    public void setEngineTorque(int engineTorque) {
+        this.engineTorque = engineTorque;
     }
 }

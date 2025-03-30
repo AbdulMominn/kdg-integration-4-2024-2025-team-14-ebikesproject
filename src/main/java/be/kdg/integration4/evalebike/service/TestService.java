@@ -1,11 +1,17 @@
 package be.kdg.integration4.evalebike.service;
 
 
+import be.kdg.integration4.evalebike.domain.User;
+import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.presentation.controller.api.dtos.StartTestDto;
 import be.kdg.integration4.evalebike.presentation.controller.api.dtos.TestDto;
 import be.kdg.integration4.evalebike.repository.TestRepository;
+import be.kdg.integration4.evalebike.repository.UserRepository;
+import be.kdg.integration4.evalebike.repository.VehicleRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -16,41 +22,36 @@ import java.util.UUID;
 @Service
 public class TestService {
     private final RestTemplate restTemplate;
-    private final String API_URL = "https://testbench.raoul.dev/api/test";
-    private final String API_KEY = "0ca5f607-8c40-4259-b033-2fd61aa05c0b";
     private final TestRepository testRepository;
+    private final VehicleRepository vehicleRepository;
+    private final UserRepository userRepository;
 
-    public TestService(RestTemplate restTemplate, TestRepository testRepository) {
+    public TestService(RestTemplate restTemplate, TestRepository testRepository, VehicleRepository vehicleRepository, UserRepository userRepository) {
         this.restTemplate = restTemplate;
         this.testRepository = testRepository;
+        this.vehicleRepository = vehicleRepository;
+        this.userRepository = userRepository;
     }
 
-    public TestDto startTest(StartTestDto startTestDto) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.set("X-Api-Key", API_KEY);
-        HttpEntity<StartTestDto> requestEntity = new HttpEntity<>(startTestDto, headers);
-        ResponseEntity<TestDto> response = restTemplate.exchange(
-                API_URL,
-                HttpMethod.POST,
-                requestEntity,
-                TestDto.class
+    @Value("${testbench.api.key}")
+    private String apiKey;
+
+    private final String API_URL="https://testbench.raoul.dev/api/test";
+
+
+    @Transactional
+    public TestDto startTest(int vehicleId, int customerId, StartTestDto startTestDto) {
+        Vehicle vehicle = vehicleRepository.findById(vehicleId)
+                .orElseThrow(() -> new RuntimeException("Vehicle not found"));
+
+        User customer = userRepository.findById(customerId).orElseThrow(() -> new RuntimeException("Customer not found"));
+        TestDto test = new TestDto(
+                startTestDto.type(),
+                vehicle.getBatteryCapacity();
+                vehicle.get
         );
 
-        return response.getBody();
+
     }
 
-
-    public TestDto getTestById(UUID testId) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.set("X-Api-Key", API_KEY);
-        HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
-        ResponseEntity<TestDto> response = restTemplate.exchange(
-                API_URL + "/" + testId,
-                HttpMethod.GET,
-                requestEntity,
-                TestDto.class
-        );
-        return response.getBody();
-    }
 }
