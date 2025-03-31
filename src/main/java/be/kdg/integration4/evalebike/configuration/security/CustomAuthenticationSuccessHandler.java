@@ -27,6 +27,9 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
             } else if (role.equals("ROLE_TECHNICIAN")) {
                 redirectUrl = "/technician/home";
                 break;
+            } else if (role.equals("ROLE_SUPERADMIN")) {
+                redirectUrl = "/superAdmin/dashboard";
+
             }
         }
 
