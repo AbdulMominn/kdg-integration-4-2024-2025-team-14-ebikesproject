@@ -22,7 +22,7 @@
     <!-- Title with Arrows -->
     <h1>
         <span id="leftArrow" style="cursor:pointer; user-select: none;">&lt;</span>
-        <p id="categoryTitle" style="display:inline;">Users</p>
+        <p id="categoryTitle" style="display:inline;" th:text="${currentCategory}">Users</p>
         <span id="rightArrow" style="cursor:pointer; user-select: none;">&gt;</span>
     </h1>
 
@@ -81,6 +81,8 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form method="get" action="/superAdmin/dashboard">
+                <input type="hidden" id="currentCategory" name="currentCategory" th:value="${currentCategory}">
+
                 <div class="modal-header">
                     <h5 class="modal-title" id="filterModalLabel">Apply Filters</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

@@ -141,3 +141,16 @@ input {
 .btn-close {
     filter: invert(1);
 }
+
+#vehicleType option {
+    color: lightgrey;
+}
+
+#role option {
+    color: lightgrey;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+

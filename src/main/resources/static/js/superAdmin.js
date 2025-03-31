@@ -4,11 +4,14 @@ document.addEventListener('DOMContentLoaded', function () {
     const leftArrow = document.getElementById('leftArrow');
     const rightArrow = document.getElementById('rightArrow');
     const filterModal = document.getElementById('filterModal');
+    const currentCategoryInput = document.getElementById('currentCategory');
 
-    let currentCategory = 'Users';
+    let currentCategory = currentCategoryInput.value;
 
     function updateContent() {
         categoryTitle.textContent = currentCategory;
+
+        currentCategoryInput.value = currentCategory;
 
         // Toggle table parts
         document.getElementById('userTableHead').style.display = currentCategory === 'Users' ? 'table-header-group' : 'none';

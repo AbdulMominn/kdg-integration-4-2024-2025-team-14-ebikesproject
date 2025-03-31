@@ -54,6 +54,8 @@ public class SuperAdminController {
                                           @RequestParam(required = false) String motorType,
                                           @RequestParam(required = false) String testBenchId,
 
+                                          @RequestParam(required = false, defaultValue = "Users") String currentCategory,
+
                                           Model model) {
 
         List <User> users = userService.findUserByEverything(
@@ -71,6 +73,7 @@ public class SuperAdminController {
 
         model.addAttribute("users", users);
         model.addAttribute("vehicles", vehicles);
+        model.addAttribute("currentCategory", currentCategory);
         return "superAdmin/dashboard";
     }
 
