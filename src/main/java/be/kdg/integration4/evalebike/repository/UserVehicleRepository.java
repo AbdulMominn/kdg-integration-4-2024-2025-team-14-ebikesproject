@@ -3,6 +3,8 @@ package be.kdg.integration4.evalebike.repository;
 import be.kdg.integration4.evalebike.domain.TestBench;
 import be.kdg.integration4.evalebike.domain.UserVehicle;
 import be.kdg.integration4.evalebike.domain.VehicleType;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -17,7 +19,7 @@ public interface UserVehicleRepository extends JpaRepository<UserVehicle, Long> 
             "JOIN uv.vehicle v " +
             "LEFT JOIN v.testBench tb " +
             "WHERE (:vehId IS NULL OR uv.id = :vehId) " +
-            "AND (:purchaseDate IS NULL OR uv.purchaseDate = :purchaseDate) " +
+            "AND (CAST(:purchaseDate as DATE) IS NULL OR uv.purchaseDate = :purchaseDate) " +
             "AND (:mileage IS NULL OR uv.mileage = :mileage) " +
             "AND (:vehBrand IS NULL OR LOWER(v.brand) LIKE LOWER(CAST(CONCAT('%', :vehBrand, '%') AS string))) " +
             "AND (:vehModel IS NULL OR LOWER(v.model) LIKE LOWER(CAST(CONCAT('%', :vehModel, '%') AS string))) " +

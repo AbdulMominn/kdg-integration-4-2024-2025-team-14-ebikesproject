@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -47,7 +48,7 @@ public class SuperAdminController {
                                           @RequestParam(required = false) String vehicleType,
                                           @RequestParam(required = false) String bikeUserId,
 
-                                          @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate purchaseDate,
+                                          @RequestParam(required = false) LocalDate purchaseDate,
                                           @RequestParam(required = false) Integer mileage,
                                           @RequestParam(required = false) String chassisNumber,
                                           @RequestParam(required = false) String motorType,

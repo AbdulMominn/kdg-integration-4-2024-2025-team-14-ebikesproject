@@ -25,6 +25,7 @@ public class UserVehicle {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Vehicle vehicle;
 
+    @Column(columnDefinition = "DATE")
     private LocalDate purchaseDate;
     private int mileage;
 
