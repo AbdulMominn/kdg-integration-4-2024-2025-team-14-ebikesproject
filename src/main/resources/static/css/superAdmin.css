@@ -10,7 +10,7 @@ body {
     font-family: "Unbounded", serif;
     background: url('topographic-back.jpg') no-repeat center fixed;
     background-size: cover;
-    color: lightgrey;
+    color: lightgray !important;
 }
 
 h1 {
@@ -75,11 +75,14 @@ input {
     color: black;
 }
 
-.btn-secondary.filter-button {
+.btn-secondary.filter-button, .btn-secondary.add-button {
+    margin: 0 5px;
     padding: 12px 24px;
     font-size: 1.5rem;
     border-radius: 50px;
     font-weight: 500;
+    min-width: 100px;
+    text-align: center;
 }
 
 .filters-container h4 {
@@ -154,3 +157,20 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
 }
 
+
+
+.logo_sidebar{
+    transition: color 1s ease;
+    color: lightgray !important;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.nav-item a{
+    color: lightgray !important;
+    font-size: 1.5rem;
+}
+
+.nav-item > a:hover{
+    background-color: #74b116;
+}

@@ -121,4 +121,25 @@ public class SuperAdminController {
         userService.deleteUser(id);
         return "redirect:/superAdmin/dashboard";
     }
+
+    @GetMapping("/users/add")
+    public String addUser(Model model){
+        model.addAttribute("user", new User());
+        return "superAdmin/addUser";
+    }
+
+    @PostMapping("/users/add")
+    public String addUser(@ModelAttribute("user") User user, @RequestParam("password") String newPassword) {
+        // Encode the password
+        if (!newPassword.isEmpty()) {
+            String encodedPassword = passwordEncoder.encode(newPassword);
+            user.setPassword(encodedPassword);
+        }
+
+        userService.save(user);
+
+        return "redirect:/superAdmin/dashboard";
+    }
+
+
 }

@@ -5,13 +5,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const rightArrow = document.getElementById('rightArrow');
     const filterModal = document.getElementById('filterModal');
     const currentCategoryInput = document.getElementById('currentCategory');
+    const categoryAdd = document.getElementById("add-button");
 
     let currentCategory = currentCategoryInput.value;
 
     function updateContent() {
         categoryTitle.textContent = currentCategory;
+        categoryAdd.textContent = "Add " + currentCategory.slice(0, -1);
 
         currentCategoryInput.value = currentCategory;
+
+        categoryAdd.setAttribute('href', (currentCategory === 'Users' ? '/superAdmin/users/add' : '/superAdmin/bikes/add'));
 
         // Toggle table parts
         document.getElementById('userTableHead').style.display = currentCategory === 'Users' ? 'table-header-group' : 'none';

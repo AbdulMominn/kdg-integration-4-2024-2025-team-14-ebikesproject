@@ -66,7 +66,8 @@
         <div class="mb-3">
             <strong>Phone Number:</strong>
             <span class="view-mode" th:text="*{phoneNumber}"></span>
-            <input type="text" class="form-control edit-mode d-none" th:field="*{phoneNumber}"/>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{phoneNumber}"
+                   pattern="[\d+]+" title="Only numbers and '+' are allowed" />
         </div>
 
         <!-- Address -->
