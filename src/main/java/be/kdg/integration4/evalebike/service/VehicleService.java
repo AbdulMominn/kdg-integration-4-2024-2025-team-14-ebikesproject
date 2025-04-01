@@ -1,13 +1,20 @@
 package be.kdg.integration4.evalebike.service;
 
 import be.kdg.integration4.evalebike.domain.Vehicle;
+import be.kdg.integration4.evalebike.domain.VehicleType;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
+import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
 public class VehicleService {
+
+    private static final Logger logger = LoggerFactory.getLogger(VehicleService.class);
 
     private final VehicleRepository vehicleRepository;
 
@@ -15,24 +22,66 @@ public class VehicleService {
         this.vehicleRepository = vehicleRepository;
     }
 
+    @Transactional
     public Vehicle findById(int id) {
-        return vehicleRepository.findById(id).orElse(null);
+        Vehicle vehicle = vehicleRepository.findById(id);
+
+        vehicle.getUserVehicles().size();
+        vehicle.getUserVehicles().forEach(uv ->{
+            uv.getUser().getName();});
+
+        return vehicle;
     }
 
-    public Vehicle createVehicle(Vehicle vehicle) {
-        return vehicleRepository.save(vehicle);
+    @Transactional
+    public void createVehicle(Vehicle vehicle) {
+        vehicleRepository.save(vehicle);
     }
 
-    public void saveAll(List<Vehicle> vehicles) {
-        vehicleRepository.saveAll(vehicles);
+    @Transactional
+    public void save(Vehicle vehicle) {
+        vehicleRepository.save(vehicle);
     }
 
-    public List<Vehicle> findAll() {
-        return vehicleRepository.findAll();
+    @Transactional
+    public List<Vehicle> findAllVehicles() {
+        List<Vehicle> vehicles = vehicleRepository.findAll();
+
+        vehicles.forEach(v ->{
+            v.getUserVehicles().size();
+            v.getUserVehicles().forEach(uv ->{
+                uv.getUser().getName();
+            });});
+
+        return vehicles;
     }
 
-    public void deleteById(int id) {
-        vehicleRepository.deleteById(id);
+    @Transactional
+    public void delete(int id) {
+        if (vehicleRepository.existsById(id)) {
+            vehicleRepository.deleteById(id);
+        } else {
+            throw new RuntimeException("Vehicle not found with id " + id);
+        }
     }
 
+    @Transactional
+    public List<Vehicle> findVehiclesByEverything(Integer vehId, LocalDate purchaseDate,
+                                           Integer mileage, String vehBrand, String vehModel,
+                                           String chassisNum, VehicleType vehType,
+                                           String motorType, Integer testBenchId, Integer ownerId) {
+
+        List<Vehicle> vehicles = vehicleRepository.findVehiclesByFilters(
+                vehId, purchaseDate, mileage, vehBrand, vehModel, chassisNum, vehType, motorType, testBenchId, ownerId);
+
+        vehicles.forEach(v ->{
+            v.getUserVehicles().size();
+            v.getUserVehicles().forEach(uv ->{
+                uv.getUser().getName();
+            });});
+
+        logger.error("Vehicles fetched: " + vehicles.size());
+
+        return vehicles;
+    }
 }

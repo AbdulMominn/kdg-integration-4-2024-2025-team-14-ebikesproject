@@ -19,7 +19,7 @@ VALUES
     (
         (SELECT users.user_id FROM users WHERE email = 'john.doe@example.com'),
         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '123ABC'),
-        '2023-01-15',
+        null,
         1200
     ),
     (

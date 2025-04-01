@@ -62,17 +62,22 @@
         <tr>
             <th>ID</th>
             <th>Model</th>
-            <th>Owner</th>
+            <th>Owner(s)</th>
             <th>Details</th>
         </tr>
         </thead>
         <tbody id="bikeTableBody" style="display:none;">
         <tr th:each="veh : ${vehicles}">
-            <td th:text="${veh.vehicle.id}">1</td>
-            <td th:text="${veh.vehicle.model}">Some Model</td>
-            <td th:text="${veh.user.name}">John Doe</td>
+            <td th:text="${veh.id}">1</td>
+            <td th:text="${veh.model}">Some Model</td>
             <td>
-                <a th:href="@{/superAdmin/vehicles/{id}(id=${veh.vehicle.id})}" class="btn">View</a>
+                <span th:each="userVehicle, iterStat : ${veh.userVehicles}">
+                    <span th:text="${userVehicle.user.name}"></span>
+                    <span th:if="${!iterStat.last}">, </span>
+                </span>
+            </td>
+            <td>
+                <a th:href="@{/superAdmin/vehicles/{id}(id=${veh.id})}" class="btn">View</a>
             </td>
         </tr>
         </tbody>

@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebike.presentation.controller.mvc;
 import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.service.UserService;
 import be.kdg.integration4.evalebike.service.UserVehicleService;
+import be.kdg.integration4.evalebike.service.VehicleService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -26,12 +27,14 @@ public class SuperAdminController {
 
     private final UserService userService;
     private final UserVehicleService userVehicleService;
+    private final VehicleService vehicleService;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public SuperAdminController(UserService userService, UserVehicleService userVehicleService, BCryptPasswordEncoder passwordEncoder) {
+    public SuperAdminController(UserService userService, UserVehicleService userVehicleService, VehicleService vehicleService, BCryptPasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
         this.userVehicleService = userVehicleService;
+        this.vehicleService = vehicleService;
     }
 
     @GetMapping("/dashboard")
@@ -63,7 +66,7 @@ public class SuperAdminController {
                 userName, email, phone, address,
                 role == null || role.isEmpty() ? null : Roles.valueOf(role));
 
-        List<UserVehicle> vehicles = userVehicleService.findUserVehiclesByEverything(
+        List<Vehicle> vehicles = vehicleService.findVehiclesByEverything(
                 vehId == null || vehId.isEmpty() ? null : Integer.parseInt(vehId),
                 purchaseDate, mileage, brand, vehModel, chassisNumber,
                 vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
@@ -87,9 +90,9 @@ public class SuperAdminController {
     @GetMapping("/vehicles/{id}")
     public String showVehicle(@PathVariable int id, Model model){
 
-        UserVehicle userVehicle1 = userVehicleService.findById(id);
+        Vehicle vehicle = vehicleService.findById(id);
 
-        model.addAttribute("userVeh", userVehicle1);
+        model.addAttribute("vehicle", vehicle);
         return "superAdmin/vehicleDetails";
     }
 

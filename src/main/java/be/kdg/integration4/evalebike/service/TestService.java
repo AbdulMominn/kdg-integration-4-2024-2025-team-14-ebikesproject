@@ -46,8 +46,11 @@ public class TestService {
 
     @Transactional
     public TestDto startTest(int vehicleId, int customerId, StartTestDto startTestDto) {
-        Vehicle vehicle = vehicleRepository.findById(vehicleId)
-                .orElseThrow(() -> new RuntimeException("Vehicle not found"));
+        Vehicle vehicle = vehicleRepository.findById(vehicleId);
+
+        if (vehicle == null) {
+            throw new RuntimeException("Vehicle not found");
+        }
 
         User customer = userRepository.findById(customerId).orElseThrow(() -> new RuntimeException("Customer not found"));
         StartTestDto test = new StartTestDto(

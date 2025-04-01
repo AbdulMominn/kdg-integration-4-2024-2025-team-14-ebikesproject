@@ -20,45 +20,56 @@
     <h2 class="mb-4 text-center">Vehicle Information</h2>
     <div class="card shadow p-4">
         <div class="mb-3">
-            <strong>ID:</strong> <span th:text="${userVeh.vehicle.id}"></span>
+            <strong>ID:</strong> <span th:text="${vehicle.id}"></span>
         </div>
         <div class="mb-3">
-            <strong>Vehicle Type:</strong> <span th:text="${userVeh.vehicle.vehicleType}"></span>
+            <strong>Vehicle Type:</strong> <span th:text="${vehicle.vehicleType}"></span>
         </div>
         <div class="mb-3">
-            <strong>Brand:</strong> <span th:text="${userVeh.vehicle.brand}"></span>
+            <strong>Brand:</strong> <span th:text="${vehicle.brand}"></span>
         </div>
         <div class="mb-3">
-            <strong>Model:</strong> <span th:text="${userVeh.vehicle.model}"></span>
+            <strong>Model:</strong> <span th:text="${vehicle.model}"></span>
         </div>
         <div class="mb-3">
-            <strong>Purchase date:</strong> <span th:text="${userVeh.purchaseDate}"></span>
+            <strong>Latest purchase date:</strong>
+            <span th:each="uv, iterStat : ${vehicle.userVehicles}"
+                  th:if="${iterStat.index == 0 or uv.purchaseDate != null and uv.purchaseDate > latestDate}"
+                  th:with="latestDate=${uv.purchaseDate}"
+                  th:text="${latestDate != null ? latestDate : 'None'}">
+            </span>
+        </div>
+
+        <div class="mb-3">
+            <strong>Mileage:</strong>
+            <span th:each="uv, iterStat : ${vehicle.userVehicles}"
+                  th:if="${iterStat.index == 0 or uv.mileage > maxMil}"
+                  th:with="maxMil=${uv.mileage}"
+                  th:text="${maxMil}">
+            </span>
         </div>
         <div class="mb-3">
-            <strong>Mileage:</strong> <span th:text="${userVeh.mileage}"></span>
+            <strong>Chassis Number:</strong> <span th:text="${vehicle.chassisNumber}"></span>
         </div>
         <div class="mb-3">
-            <strong>Chassis Number:</strong> <span th:text="${userVeh.vehicle.chassisNumber}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Motor Type:</strong> <span th:text="${userVeh.vehicle.motorType}"></span>
+            <strong>Motor Type:</strong> <span th:text="${vehicle.motorType}"></span>
         </div>
 
         <div class="mb-3">
             <strong>Test Bench ID:</strong>
-            <span th:if="${userVeh.vehicle.testBench != null}" th:href="@{'/superAdmin/testBench/' + ${userVeh.vehicle.testBench.id}}" th:text="${userVeh.vehicle.testBench.location}"></span>
-            <span th:if="${userVeh.vehicle.testBench == null}">No Test Bench Assigned</span>
+            <span th:if="${vehicle.testBench != null}" th:href="@{'/superAdmin/testBench/' + ${vehicle.testBench.id}}" th:text="${vehicle.testBench.location}"></span>
+            <span th:if="${vehicle.testBench == null}">No Test Bench Assigned</span>
         </div>
 
         <div class="mb-3">
             <strong>Owner(s):</strong>
-            <ul th:if="${!#lists.isEmpty(userVeh.vehicle.userVehicles)}">
-                <li th:each="uv : ${userVeh.vehicle.userVehicles}">
+            <ul th:if="${!#lists.isEmpty(vehicle.userVehicles)}">
+                <li th:each="uv : ${vehicle.userVehicles}">
                     <a th:href="@{'/superAdmin/users/' + ${uv.user.id}}"
                        th:text="${uv.user.name}"></a>
                 </li>
             </ul>
-            <span th:if="${#lists.isEmpty(userVeh.vehicle.userVehicles)}">No Owner Assigned</span>
+            <span th:if="${#lists.isEmpty(vehicle.userVehicles)}">No Owner Assigned</span>
         </div>
     </div>
     <div class="mt-4 text-center">
