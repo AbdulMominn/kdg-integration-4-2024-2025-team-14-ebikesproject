@@ -19,15 +19,15 @@ public class Test {
     private Timestamp startTimestamp;
     private Timestamp endTimestamp;
     private double batteryVoltage;
-    private Integer batteryCurrent;
+    private int batteryCurrent;
     private double batteryCapacity;
     private double batteryTemperatureCelsius;
     private double chargeStatus;
     private double assistanceLevel;
     private double torqueCrankNm;
     private double bikeWheelSpeedKmh;
-    private Integer cadanceRpm;
-    private Integer engineRpm;
+    private int cadanceRpm;
+    private int engineRpm;
     private double enginePowerWatt;
     private double  wheelPowerWattt;
     private double rollTorque;
@@ -35,7 +35,7 @@ public class Test {
     private double rollHz;
     private double horizontalInclination;
     private double verticlalInclination;
-    private Integer loadPower;
+    private int loadPower;
 
     @Enumerated(EnumType.STRING)
     private TestType testType;
@@ -56,8 +56,9 @@ public class Test {
     public Test() {
     }
 
-    public Test(Integer id, Timestamp startTimestamp,Timestamp endTimestamp,double batteryVoltage, Integer batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, Integer cadanceRpm, Integer engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, Integer loadPower, Boolean statusPlug, TestBench testbench, TestType testType, Status status, String externalTestId) {
+    public Test(Integer id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, double batteryVoltage, int batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, int cadanceRpm, int engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, int loadPower, TestType testType, Status status, Boolean statusPlug, TestBench testbench) {
         this.id = id;
+        this.externalTestId = externalTestId;
         this.startTimestamp = startTimestamp;
         this.endTimestamp = endTimestamp;
         this.batteryVoltage = batteryVoltage;
@@ -78,11 +79,10 @@ public class Test {
         this.horizontalInclination = horizontalInclination;
         this.verticlalInclination = verticlalInclination;
         this.loadPower = loadPower;
+        this.testType = testType;
+        this.status = status;
         this.statusPlug = statusPlug;
         this.testbench = testbench;
-        this.testType=testType;
-        this.status=status;
-        this.externalTestId=externalTestId;
     }
 
     public Integer getId() {
@@ -91,6 +91,14 @@ public class Test {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getExternalTestId() {
+        return externalTestId;
+    }
+
+    public void setExternalTestId(String externalTestId) {
+        this.externalTestId = externalTestId;
     }
 
     public Timestamp getStartTimestamp() {
@@ -117,11 +125,11 @@ public class Test {
         this.batteryVoltage = batteryVoltage;
     }
 
-    public Integer getBatteryCurrent() {
+    public int getBatteryCurrent() {
         return batteryCurrent;
     }
 
-    public void setBatteryCurrent(Integer batteryCurrent) {
+    public void setBatteryCurrent(int batteryCurrent) {
         this.batteryCurrent = batteryCurrent;
     }
 
@@ -173,19 +181,19 @@ public class Test {
         this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
     }
 
-    public Integer getCadanceRpm() {
+    public int getCadanceRpm() {
         return cadanceRpm;
     }
 
-    public void setCadanceRpm(Integer cadanceRpm) {
+    public void setCadanceRpm(int cadanceRpm) {
         this.cadanceRpm = cadanceRpm;
     }
 
-    public Integer getEngineRpm() {
+    public int getEngineRpm() {
         return engineRpm;
     }
 
-    public void setEngineRpm(Integer engineRpm) {
+    public void setEngineRpm(int engineRpm) {
         this.engineRpm = engineRpm;
     }
 
@@ -245,28 +253,12 @@ public class Test {
         this.verticlalInclination = verticlalInclination;
     }
 
-    public Integer getLoadPower() {
+    public int getLoadPower() {
         return loadPower;
     }
 
-    public void setLoadPower(Integer loadPower) {
+    public void setLoadPower(int loadPower) {
         this.loadPower = loadPower;
-    }
-
-    public Boolean getStatusPlug() {
-        return statusPlug;
-    }
-
-    public void setStatusPlug(Boolean statusPlug) {
-        this.statusPlug = statusPlug;
-    }
-
-    public TestBench getTestbench() {
-        return testbench;
-    }
-
-    public void setTestbench(TestBench testbench) {
-        this.testbench = testbench;
     }
 
     public TestType getTestType() {
@@ -285,11 +277,19 @@ public class Test {
         this.status = status;
     }
 
-    public String getExternalTestId() {
-        return externalTestId;
+    public Boolean getStatusPlug() {
+        return statusPlug;
     }
 
-    public void setExternalTestId(String externalTestId) {
-        this.externalTestId = externalTestId;
+    public void setStatusPlug(Boolean statusPlug) {
+        this.statusPlug = statusPlug;
+    }
+
+    public TestBench getTestbench() {
+        return testbench;
+    }
+
+    public void setTestbench(TestBench testbench) {
+        this.testbench = testbench;
     }
 }
