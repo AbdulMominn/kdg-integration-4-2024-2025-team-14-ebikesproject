@@ -29,7 +29,6 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
                 break;
             } else if (role.equals("ROLE_SUPERADMIN")) {
                 redirectUrl = "/superAdmin/dashboard";
-
             }
         }
 

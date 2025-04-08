@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
 import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,7 +14,11 @@ public class TechnicianController {
 
     @GetMapping("/dashboard")
     public String showDashboard(Model model) {
-        return "technician/CustomerBikeInfo";
+        return "technician/CustomerInfo";
+    }
+    @GetMapping("/bike_details")
+    public String showBikePage(Model model) {
+        return "technician/registerBike";
     }
     @GetMapping("/home")
     public String showHomePage(@AuthenticationPrincipal CustomUserDetails userDetails ,Model model ) {
