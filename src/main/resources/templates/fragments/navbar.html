@@ -34,15 +34,17 @@
         <hr>
         <ul class="nav nav-pills flex-column  mb-auto">
             <li class="nav-item pb-4 pt-5">
-
                 <a href="/technician/home" class="nav-link text-white" sec:authorize="hasRole('ROLE_TECHNICIAN')" aria-current="page">Home</a>
                 <a href="/admin/dashboard" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white" aria-current="page">Home</a>
                 <a href="/superAdmin/home" class="nav-link text-white" sec:authorize="hasRole('ROLE_SUPERADMIN')" aria-current="page">Home</a>
             </li>
             <li class="nav-item pb-4 ">
-                <a href="/technician/dashboard"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Customer & Bike</a>
+                <a href="/technician/dashboard"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Customers</a>
                 <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white ">TestBench-Users</a>
                 <a href="/superAdmin/dashboard"  sec:authorize="hasRole('ROLE_SUPERADMIN')" class="nav-link text-white ">Database</a>
+            </li>
+            <li class="nav-item pb-4 ">
+                <a href="/technician/bike_details"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Bike</a>
             </li>
             <li class="nav-item pb-4 ">
                 <a href="/technician/PreTest" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white">Pre-Test</a>
@@ -104,13 +106,18 @@
                 </a>
             </li>
             <li class="nav-item pb-3">
-                <a href="/technician/dashboard" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Customer&Bike">
+                <a href="/technician/dashboard" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Customers">
                     <h2 class="bi bi-person-fill-gear"></h2>
                 </a>
                 <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="TestBench-Users">
                     <h2 class="bi bi-bicycle"></h2>
                 </a>
                 <a href="/superAdmin/dashboard" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Database">
+                    <h2 class="bi bi-bicycle"></h2>
+                </a>
+            </li>
+            <li class="nav-item pb-3">
+                <a href="/technician/bike_details" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Bikes">
                     <h2 class="bi bi-bicycle"></h2>
                 </a>
             </li>

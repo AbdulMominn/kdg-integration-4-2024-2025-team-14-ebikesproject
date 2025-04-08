@@ -34,39 +34,38 @@
             Click on these tests when verified.
             </p>
         </div>
-        <form action="" method="post" style="height: 100%">
-            <div class="ChildCheckListContainer2  align-content-center" style="height: 100%" >
-                <div class="CheckListContainer px-5  " style="height: 250px;">
-                    <div class="row h-100" >
-                        <div class="col align-self-start" >
-                            <input type="checkbox" class="btn-check" id="RollerTorqueCheck" autocomplete="off">
-                            <label class="CheckListButtonsUP fs-2 fw-medium text-white" for="RollerTorqueCheck">Roller Torque</label> <!--can add btn if you want-->
-                        </div>
-                        <div class="col align-self-end">
-                            <input type="checkbox" class="btn-check" id="BeltConnectionCheck" autocomplete="off" required>
-                            <label class="CheckListButtonsDOWN fs-2 fw-medium text-white" for="BeltConnectionCheck">Belt Connection</label > <!--can add btn if you want-->
-                        </div>
-                        <div class="col align-self-baseline">
-                            <input type="checkbox" class="btn-check" id="BikeDataConnection" autocomplete="off" required>
-                            <label class="CheckListButtonsUP fs-2 fw-medium text-white" for="BikeDataConnection">Bike's Data Connection</label> <!--can add btn if you want-->
-                        </div>
-                        <div class="col align-self-end">
-                            <input type="checkbox" class="btn-check" id="WheelsCheck" autocomplete="off" required>
-                            <label class="CheckListButtonsDOWN fs-2 fw-medium text-white" for="WheelsCheck">Wheels Attached</label> <!--can add btn if you want-->
-                        </div>
-                        <div class="col align-self-baseline">
-                            <input type="checkbox" class="btn-check" id="TyrePressureCheck" autocomplete="off" required>
-                            <label class="CheckListButtonsUP fs-2 fw-medium text-white" for="TyrePressureCheck">Tyre Pressure</label> <!--can add btn if you want-->
-                        </div>
-                    </div>
-                </div>
-                <div class="mt-5 pt-5 d-flex justify-content-center align-content-center " >
-                    <button type="submit" class="fadeBtn btn btn-outline-light " >Automatic Test Activation</button>
-                </div>
+        <div class="ChildCheckListContainer2  align-content-center p-4" style="height: 100%" >
+            <div class="form-check pb-4">
+                <input type="checkbox" class="form-check-input" id="RollerTorqueCheck" required >
+                <label class="form-check-label fs-2 fw-medium text-white" for="RollerTorqueCheck">Roller Torque</label>
             </div>
-        </form>
-    </div>
 
+            <div class="form-check pb-4">
+                <input type="checkbox" class="form-check-input" id="BeltConnectionCheck"  required>
+                <label class="form-check-label fs-2 fw-medium text-white" for="BeltConnectionCheck">Belt Connection</label >
+            </div>
+
+            <div class="form-check pb-4">
+                <input type="checkbox" class="form-check-input" id="BikeDataConnection"  required>
+                <label class="form-check-label fs-2 fw-medium text-white" for="BikeDataConnection">Bike's Data Connection</label>
+            </div>
+
+            <div class="form-check pb-4">
+            <input type="checkbox" class="form-check-input" id="WheelsCheck" required>
+            <label class="form-check-label fs-2 fw-medium text-white" for="WheelsCheck">Wheels Attached</label>
+            </div>
+
+            <div class="form-check pb-4k ">
+                <input type="checkbox" class="form-check-input" id="TyrePressureCheck"  required>
+                <label class="form-check-label fs-2 fw-medium text-white" for="TyrePressureCheck">Tyre Pressure</label>
+            </div>
+
+            <div class=" pt-5 d-flex justify-content-center align-content-center " >
+                <button type="submit" class="fadeBtn btn btn-outline-light " >Automatic Test Activation</button>
+            </div>
+
+        </div>
+    </div>
 
 </div>
 </body>
