@@ -11,15 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/technician")
 public class TechnicianController {
 
-
-    @GetMapping("/dashboard")
-    public String showDashboard(Model model) {
-        return "technician/CustomerInfo";
-    }
-    @GetMapping("/bike_details")
-    public String showBikePage(Model model) {
-        return "technician/registerBike";
-    }
     @GetMapping("/home")
     public String showHomePage(@AuthenticationPrincipal CustomUserDetails userDetails ,Model model ) {
         model.addAttribute("userDetails", userDetails);

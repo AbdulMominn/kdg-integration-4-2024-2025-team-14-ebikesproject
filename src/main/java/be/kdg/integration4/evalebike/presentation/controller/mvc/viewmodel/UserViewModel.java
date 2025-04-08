@@ -1,6 +1,5 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel;
 
-import be.kdg.integration4.evalebike.domain.Roles;
 import jakarta.validation.constraints.*;
 import org.springframework.stereotype.Component;
 

@@ -39,7 +39,7 @@
                 <a href="/superAdmin/home" class="nav-link text-white" sec:authorize="hasRole('ROLE_SUPERADMIN')" aria-current="page">Home</a>
             </li>
             <li class="nav-item pb-4 ">
-                <a href="/technician/dashboard"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Customers</a>
+                <a href="/technician/registerCustomer"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Customers</a>
                 <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white ">TestBench-Users</a>
                 <a href="/superAdmin/dashboard"  sec:authorize="hasRole('ROLE_SUPERADMIN')" class="nav-link text-white ">Database</a>
             </li>
