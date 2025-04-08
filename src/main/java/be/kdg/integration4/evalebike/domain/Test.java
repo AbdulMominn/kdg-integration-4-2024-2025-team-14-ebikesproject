@@ -13,7 +13,7 @@ public class Test {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "test_id")
-    private Integer id;
+    private int id;
 
     private String  externalTestId;
     private Timestamp startTimestamp;
@@ -57,7 +57,7 @@ public class Test {
     public Test() {
     }
 
-    public Test(Integer id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, double batteryVoltage, int batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, int cadanceRpm, int engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, int loadPower, TestType testType, Status status, Boolean statusPlug, TestBench testbench) {
+    public Test(int id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, double batteryVoltage, int batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, int cadanceRpm, int engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, int loadPower, TestType testType, Status status, Boolean statusPlug, TestBench testbench) {
         this.id = id;
         this.externalTestId = externalTestId;
         this.startTimestamp = startTimestamp;
@@ -86,11 +86,11 @@ public class Test {
         this.testbench = testbench;
     }
 
-    public Integer getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 
