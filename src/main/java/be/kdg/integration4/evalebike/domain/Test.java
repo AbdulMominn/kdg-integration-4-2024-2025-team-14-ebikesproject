@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebike.domain;
 
+import be.kdg.integration4.evalebike.presentation.controller.api.dtos.StartTestDto;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
@@ -13,7 +14,9 @@ public class Test {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "test_id")
     private Integer id;
-    private Timestamp timestamp;
+    private String externalId;
+    private Timestamp startTimestamp;
+    private Timestamp endTimestamp;
     private double batteryVoltage;
     private Integer batteryCurrent;
     private double batteryCapacity;
@@ -32,6 +35,15 @@ public class Test {
     private double horizontalInclination;
     private double verticlalInclination;
     private Integer loadPower;
+
+    @Enumerated(EnumType.STRING)
+    private TestType testType;
+
+    @Enumerated(EnumType.STRING)
+    private Status status;
+
+
+
 //    private String statusPlug;
     @Column(name = "statusPlug")
     private Boolean statusPlug;
@@ -43,9 +55,10 @@ public class Test {
     public Test() {
     }
 
-    public Test(Integer id, Timestamp timestamp, double batteryVoltage, Integer batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, Integer cadanceRpm, Integer engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, Integer loadPower, Boolean statusPlug, TestBench testbench) {
+    public Test(Integer id, Timestamp startTimestamp,Timestamp endTimestamp,double batteryVoltage, Integer batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, Integer cadanceRpm, Integer engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, Integer loadPower, Boolean statusPlug, TestBench testbench, TestType testType, Status status, String externalId) {
         this.id = id;
-        this.timestamp = timestamp;
+        this.startTimestamp = startTimestamp;
+        this.endTimestamp = endTimestamp;
         this.batteryVoltage = batteryVoltage;
         this.batteryCurrent = batteryCurrent;
         this.batteryCapacity = batteryCapacity;
@@ -66,6 +79,9 @@ public class Test {
         this.loadPower = loadPower;
         this.statusPlug = statusPlug;
         this.testbench = testbench;
+        this.testType=testType;
+        this.status=status;
+        this.externalId=externalId;
     }
 
     public Integer getId() {
@@ -76,12 +92,20 @@ public class Test {
         this.id = id;
     }
 
-    public Timestamp getTimestamp() {
-        return timestamp;
+    public Timestamp getStartTimestamp() {
+        return startTimestamp;
     }
 
-    public void setTimestamp(Timestamp timestamp) {
-        this.timestamp = timestamp;
+    public void setStartTimestamp(Timestamp startTimestamp) {
+        this.startTimestamp = startTimestamp;
+    }
+
+    public Timestamp getEndTimestamp() {
+        return endTimestamp;
+    }
+
+    public void setEndTimestamp(Timestamp endTimestamp) {
+        this.endTimestamp = endTimestamp;
     }
 
     public double getBatteryVoltage() {
@@ -242,5 +266,29 @@ public class Test {
 
     public void setTestbench(TestBench testbench) {
         this.testbench = testbench;
+    }
+
+    public TestType getTestType() {
+        return testType;
+    }
+
+    public void setTestType(TestType testType) {
+        this.testType = testType;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public String getExternalId() {
+        return externalId;
+    }
+
+    public void setExternalId(String externalId) {
+        this.externalId = externalId;
     }
 }

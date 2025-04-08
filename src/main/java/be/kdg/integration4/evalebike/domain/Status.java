@@ -1,5 +1,9 @@
 package be.kdg.integration4.evalebike.domain;
 
 public enum Status {
-    ACTIVE, INACTIVE, MAINTENANCE;
+    STARTED,
+    PENDING,
+    IN_PROGRESS,
+    COMPLETED,
+    FAILED
 }
