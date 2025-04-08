@@ -1,0 +1,84 @@
+package be.kdg.integration4.evalebike.presentation.controller.mvc;
+
+import be.kdg.integration4.evalebike.domain.Roles;
+import be.kdg.integration4.evalebike.domain.User;
+import be.kdg.integration4.evalebike.domain.UserVehicle;
+import be.kdg.integration4.evalebike.domain.Vehicle;
+import be.kdg.integration4.evalebike.service.UserService;
+import be.kdg.integration4.evalebike.service.VehicleService;
+import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
+
+@Controller
+public class RegisterController {
+
+    private final UserService userService;
+    private final VehicleService vehicleService;
+
+    public RegisterController(UserService userService, VehicleService vehicleService) {
+        this.userService = userService;
+        this.vehicleService = vehicleService;
+    }
+
+    @GetMapping("/registerCustomer")
+    public String registerCustomer(Model model) {
+        model.addAttribute("user", new User());
+        return"registerCustomer";
+    }
+
+    @PostMapping("/registerCustomer")
+    public String registerCustomer(@ModelAttribute("user") User user, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "registerCustomer";
+        }
+
+        try{
+            user.setRole(Roles.CUSTOMER);
+            userService.save(user);
+        }catch(Exception e){
+            bindingResult.rejectValue("email", "error.user", "Email already exists");
+            return "registerCustomer";
+        }
+        return "redirect:/registerVehicle";
+    }
+
+    @GetMapping("/registerVehicle")
+    public String registerBike(Model model) {
+        model.addAttribute("vehicle", new Vehicle());
+        model.addAttribute("users", userService.getAllUsers());
+        return "registerVehicle";
+    }
+
+    @PostMapping("/registerVehicle")
+    public String registerBike(@ModelAttribute("vehicle") Vehicle vehicle,
+                               @RequestParam ("user_id") int user_id,
+                               BindingResult bindingResult,
+                               Model model)
+    {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("users", userService.getAllUsers());
+            return "registerVehicle";
+        }
+
+        User user = userService.findById(user_id);
+        if (user == null) {
+            bindingResult.rejectValue("user_id", "error.user", "User does not exist");
+            model.addAttribute("users", userService.getAllUsers());
+            return "registerVehicle";
+        }
+
+        UserVehicle userVehicle = new UserVehicle();
+        userVehicle.setUser(user);
+        userVehicle.setVehicle(vehicle);
+        vehicle.setUserVehicles(List.of(userVehicle));
+        vehicleService.save(vehicle);
+        return "redirect:/registerVehicle";
+    }
+}
