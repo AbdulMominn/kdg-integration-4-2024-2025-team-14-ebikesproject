@@ -14,7 +14,8 @@ public class Test {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "test_id")
     private Integer id;
-    private String externalId;
+
+    private String  externalTestId;
     private Timestamp startTimestamp;
     private Timestamp endTimestamp;
     private double batteryVoltage;
@@ -55,7 +56,7 @@ public class Test {
     public Test() {
     }
 
-    public Test(Integer id, Timestamp startTimestamp,Timestamp endTimestamp,double batteryVoltage, Integer batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, Integer cadanceRpm, Integer engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, Integer loadPower, Boolean statusPlug, TestBench testbench, TestType testType, Status status, String externalId) {
+    public Test(Integer id, Timestamp startTimestamp,Timestamp endTimestamp,double batteryVoltage, Integer batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, Integer cadanceRpm, Integer engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, Integer loadPower, Boolean statusPlug, TestBench testbench, TestType testType, Status status, String externalTestId) {
         this.id = id;
         this.startTimestamp = startTimestamp;
         this.endTimestamp = endTimestamp;
@@ -81,7 +82,7 @@ public class Test {
         this.testbench = testbench;
         this.testType=testType;
         this.status=status;
-        this.externalId=externalId;
+        this.externalTestId=externalTestId;
     }
 
     public Integer getId() {
@@ -284,11 +285,11 @@ public class Test {
         this.status = status;
     }
 
-    public String getExternalId() {
-        return externalId;
+    public String getExternalTestId() {
+        return externalTestId;
     }
 
-    public void setExternalId(String externalId) {
-        this.externalId = externalId;
+    public void setExternalTestId(String externalTestId) {
+        this.externalTestId = externalTestId;
     }
 }

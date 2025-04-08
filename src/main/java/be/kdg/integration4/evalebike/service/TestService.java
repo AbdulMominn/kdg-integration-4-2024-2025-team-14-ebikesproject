@@ -61,7 +61,7 @@ public class TestService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         // Find the testbench for this user and vehicle
-        TestBench testBench = testBenchRepository.findByUser_UserIdAndVehicle_VehicleId(customerId,vehicleId)
+        TestBench testBench = testBenchRepository.findByUser_IdAndVehicle_Id(customerId,vehicleId)
                 .orElseThrow(() -> new RuntimeException("TestBench not found"));
 
         StartTestDto requestDTO = new StartTestDto(
@@ -96,7 +96,7 @@ public class TestService {
         test.setStartTimestamp(Timestamp.valueOf(LocalDateTime.now()));
         test.setTestType(TestType.valueOf(startTestDto.type()));
         test.setStatus(Status.PENDING);
-        test.setExternalId(externalId);
+        test.setExternalTestId(externalId);
 
         Test savedTest= testRepository.save(test);
 
@@ -112,18 +112,18 @@ public class TestService {
             try {
                 while (true) {
                     // Get the test status (you can call your external API here)
-                    TestDto testStatus = getTestStatus(test.getExternalId());
+                    TestDto testStatus = getTestStatus(test.getExternalTestId());
 
                     if (testStatus != null && "COMPLETED".equals(testStatus.state())) {
                         // Update test status in the database once it's completed
-                        updateTestStatusInDb(test.getExternalId(), Status.COMPLETED);
-                        logger.info("Test {} completed.", test.getExternalId());
+                        updateTestStatusInDb(test.getExternalTestId(), Status.COMPLETED);
+                        logger.info("Test {} completed.", test.getExternalTestId());
 
                         // Once completed, retrieve the report
-                        downloadTestReport(test.getExternalId());
+                        downloadTestReport(test.getExternalTestId());
                         break;
                     } else {
-                        logger.info("Test {} is still in progress...", test.getExternalId());
+                        logger.info("Test {} is still in progress...", test.getExternalTestId());
                         Thread.sleep(5000); // Poll every 5 seconds
                     }
                 }

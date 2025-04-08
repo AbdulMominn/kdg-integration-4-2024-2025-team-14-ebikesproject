@@ -10,9 +10,11 @@ public class StringtoStatusConverter  implements Converter<String, Status> {
     @Override
     public Status convert(String source) {
         return switch (source.toUpperCase().trim()) {
-            case "ACTIVE" -> Status.ACTIVE;
-            case "INACTIVE" -> Status.INACTIVE;
-            case "MAINTENANCE" -> Status.MAINTENANCE;
+            case "STARTED" -> Status.STARTED;
+            case "PENDING" -> Status.PENDING;
+            case "IN_PROGRESS" -> Status.IN_PROGRESS;
+            case "FAILED" -> Status.FAILED;
+            case "COMPLETED" -> Status.COMPLETED;
             default -> throw new IllegalArgumentException("Invalid status: " + source);
 
         };

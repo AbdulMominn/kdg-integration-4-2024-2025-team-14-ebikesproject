@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-
 public interface TestBenchRepository extends JpaRepository<TestBench, Integer> {
-    Optional<TestBench> findByUser_UserIdAndVehicle_VehicleId(Integer userId, Integer vehicleId);
+    Optional<TestBench> findByUser_IdAndVehicle_Id(Integer userId, Integer vehicleId);
 }
