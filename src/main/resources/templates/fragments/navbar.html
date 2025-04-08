@@ -43,8 +43,8 @@
                 <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white ">TestBench-Users</a>
                 <a href="/superAdmin/dashboard"  sec:authorize="hasRole('ROLE_SUPERADMIN')" class="nav-link text-white ">Database</a>
             </li>
-            <li class="nav-item pb-4 ">
-                <a href="/technician/bike_details"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Bike</a>
+            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/bike_details"   class="nav-link text-white ">Bike</a>
             </li>
             <li class="nav-item pb-4 ">
                 <a href="/technician/PreTest" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white">Pre-Test</a>
@@ -116,8 +116,8 @@
                     <h2 class="bi bi-bicycle"></h2>
                 </a>
             </li>
-            <li class="nav-item pb-3">
-                <a href="/technician/bike_details" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Bikes">
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/bike_details" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Bikes">
                     <h2 class="bi bi-bicycle"></h2>
                 </a>
             </li>
