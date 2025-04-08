@@ -35,6 +35,7 @@ public class Test {
     private double rollHz;
     private double horizontalInclination;
     private double verticlalInclination;
+
     private int loadPower;
 
     @Enumerated(EnumType.STRING)
