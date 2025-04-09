@@ -35,22 +35,9 @@
         <div class="mb-3">
             <strong>Model:</strong> <span th:text="${vehicle.model}"></span>
         </div>
-        <div class="mb-3">
-            <strong>Latest purchase date:</strong>
-            <span th:each="uv, iterStat : ${vehicle.userVehicles}"
-                  th:if="${iterStat.index == 0 or uv.purchaseDate != null and uv.purchaseDate > latestDate}"
-                  th:with="latestDate=${uv.purchaseDate}"
-                  th:text="${latestDate != null ? latestDate : 'None'}">
-            </span>
-        </div>
 
         <div class="mb-3">
-            <strong>Mileage:</strong>
-            <span th:each="uv, iterStat : ${vehicle.userVehicles}"
-                  th:if="${iterStat.index == 0 or uv.mileage > maxMil}"
-                  th:with="maxMil=${uv.mileage}"
-                  th:text="${maxMil}">
-            </span>
+            <strong>Mileage:</strong> <span th:text="${vehicle.mileage}"></span>
         </div>
         <div class="mb-3">
             <strong>Chassis Number:</strong> <span th:text="${vehicle.chassisNumber}"></span>

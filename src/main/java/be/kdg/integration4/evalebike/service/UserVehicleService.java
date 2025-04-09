@@ -8,7 +8,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -64,13 +63,13 @@ public class UserVehicleService {
     }
 
     @Transactional
-    public List<UserVehicle> findUserVehiclesByEverything(Integer vehId, LocalDate purchaseDate,
+    public List<UserVehicle> findUserVehiclesByEverything(Integer vehId,
                                                           Integer mileage, String vehBrand, String vehModel,
                                                           String chassisNum, VehicleType vehType,
                                                           String motorType, Integer testBenchId, Integer ownerId){
 
-        List<UserVehicle> userVehicles = userVehicleRepository.findUserVehiclesByIdAndPurchaseDateAndMileageAndVehicle_BrandAndVehicle_ModelAndVehicle_ChassisNumberAndVehicle_VehicleTypeAndVehicle_MotorTypeAndVehicle_TestBenchAndVehicle_UserVehicles(
-                vehId, purchaseDate, mileage, vehBrand, vehModel, chassisNum, vehType, motorType, testBenchId, ownerId);
+        List<UserVehicle> userVehicles = userVehicleRepository.findUserVehiclesByEverything(
+                vehId, mileage, vehBrand, vehModel, chassisNum, vehType, motorType, testBenchId, ownerId);
 
         userVehicles.forEach( uv -> {
             uv.getUser().getUserVehicles().size();

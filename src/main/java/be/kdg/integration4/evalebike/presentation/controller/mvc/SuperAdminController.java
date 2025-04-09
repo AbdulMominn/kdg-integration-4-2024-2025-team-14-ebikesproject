@@ -6,18 +6,13 @@ import be.kdg.integration4.evalebike.service.UserVehicleService;
 import be.kdg.integration4.evalebike.service.VehicleService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/superAdmin")
@@ -26,14 +21,12 @@ public class SuperAdminController {
     private static final Logger logger = LoggerFactory.getLogger(SuperAdminController.class);
 
     private final UserService userService;
-    private final UserVehicleService userVehicleService;
     private final VehicleService vehicleService;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public SuperAdminController(UserService userService, UserVehicleService userVehicleService, VehicleService vehicleService, BCryptPasswordEncoder passwordEncoder) {
+    public SuperAdminController(UserService userService, VehicleService vehicleService, BCryptPasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
-        this.userVehicleService = userVehicleService;
         this.vehicleService = vehicleService;
     }
 
@@ -51,7 +44,6 @@ public class SuperAdminController {
                                           @RequestParam(required = false) String vehicleType,
                                           @RequestParam(required = false) String bikeUserId,
 
-                                          @RequestParam(required = false) LocalDate purchaseDate,
                                           @RequestParam(required = false) Integer mileage,
                                           @RequestParam(required = false) String chassisNumber,
                                           @RequestParam(required = false) String motorType,
@@ -68,7 +60,7 @@ public class SuperAdminController {
 
         List<Vehicle> vehicles = vehicleService.findVehiclesByEverything(
                 vehId == null || vehId.isEmpty() ? null : Integer.parseInt(vehId),
-                purchaseDate, mileage, brand, vehModel, chassisNumber,
+                mileage, brand, vehModel, chassisNumber,
                 vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
                 motorType,
                 testBenchId == null || testBenchId.isEmpty() ? null : Integer.parseInt(testBenchId),

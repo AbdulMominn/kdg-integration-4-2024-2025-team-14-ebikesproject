@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -21,12 +20,11 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Integer> {
             "AND (:chassisNum IS NULL OR LOWER(v.chassisNumber) LIKE LOWER(CAST(CONCAT('%', :chassisNum, '%') AS string))) " +
             "AND (:vehType IS NULL OR v.vehicleType = :vehType) " +
             "AND (:motorType IS NULL OR LOWER(v.motorType) LIKE LOWER(CAST(CONCAT('%', :motorType, '%') AS string)))" +
-            "AND (CAST(:purchaseDate as DATE) IS NULL OR uv.purchaseDate = :purchaseDate) " +
-            "AND (:mileage IS NULL OR uv.mileage = :mileage) " +
+            "AND (:mileage IS NULL OR v.mileage = :mileage) " +
             "AND (:ownerId IS NULL OR uv.user.id = :ownerId)" +
             "AND (:testBenchId IS NULL OR tb.id = :testBenchId)")
     List<Vehicle> findVehiclesByFilters(
-            Integer vehId, LocalDate purchaseDate, Integer mileage, String vehBrand,
+            Integer vehId, Integer mileage, String vehBrand,
             String vehModel, String chassisNum, VehicleType vehType, String motorType,
             Integer testBenchId, Integer ownerId);
 
