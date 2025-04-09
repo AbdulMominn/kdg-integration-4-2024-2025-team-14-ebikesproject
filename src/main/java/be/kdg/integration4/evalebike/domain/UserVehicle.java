@@ -25,19 +25,14 @@ public class UserVehicle {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Vehicle vehicle;
 
-    @Column(columnDefinition = "DATE")
-    private LocalDate purchaseDate;
-    private int mileage;
 
     public UserVehicle() {
     }
 
-    public UserVehicle(int id, User user, Vehicle vehicle, LocalDate purchaseDate, int mileage) {
+    public UserVehicle(int id, User user, Vehicle vehicle) {
         this.id = id;
         this.user = user;
         this.vehicle = vehicle;
-        this.purchaseDate = purchaseDate;
-        this.mileage = mileage;
     }
 
     public User getUser() {
@@ -64,19 +59,4 @@ public class UserVehicle {
         this.id = id;
     }
 
-    public LocalDate getPurchaseDate() {
-        return purchaseDate;
-    }
-
-    public void setPurchaseDate(LocalDate purchaseDate) {
-        this.purchaseDate = purchaseDate;
-    }
-
-    public int getMileage() {
-        return mileage;
-    }
-
-    public void setMileage(int mileage) {
-        this.mileage = mileage;
-    }
 }

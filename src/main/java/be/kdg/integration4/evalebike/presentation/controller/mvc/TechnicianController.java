@@ -4,6 +4,7 @@ import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
 import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.BikeViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
+import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import be.kdg.integration4.evalebike.service.UserService;
 import be.kdg.integration4.evalebike.service.UserVehicleService;
 import be.kdg.integration4.evalebike.service.VehicleService;
@@ -24,12 +25,14 @@ public class TechnicianController {
     private final VehicleService vehicleService;
     private static final Logger logger = LoggerFactory.getLogger(TechnicianController.class);  // Logger instance
     private final UserVehicleService userVehicleService;
+    private final VehicleRepository vehicleRepository;
 
 
-    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService) {
+    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository) {
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
+        this.vehicleRepository = vehicleRepository;
     }
 
     @GetMapping("/home")
@@ -42,6 +45,11 @@ public class TechnicianController {
     public String showLivePage(Model model) {
 
         return "technician/LiveData";
+    }
+
+    @GetMapping("/testCheckPage")
+    public String showCheckPage(Model model) {
+        return "technician/testCheckPage";
     }
 
     @GetMapping("/registerCustomer")
@@ -87,64 +95,122 @@ public class TechnicianController {
         return "redirect:/technician/registerBike";
     }
 
+//    @PostMapping("/registerBike")
+//    public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
+//                           BindingResult bindingResult,
+//                           Model model) {
+//    // Retrieve userId from the BikeViewModel (similar to how you retrieve watch IDs)
+//    int userId = bikeViewModel.getCustomerId();
+//
+//    logger.debug("Accessed the registerBike POST endpoint with user ID: {}", userId);
+//
+//    if (bindingResult.hasErrors()) {
+//        logger.error("Validation errors occurred: {}", bindingResult.getAllErrors());
+//        model.addAttribute("users", userService.getAllCustomers());
+//        return "technician/registerBike";
+//    }
+//
+//    User user = userService.findById(userId);
+//    if (user == null) {
+//        logger.error("User with ID {} does not exist", userId);
+//        bindingResult.rejectValue("customerId", "error.user", "Customer does not exist");
+//        model.addAttribute("users", userService.getAllCustomers());
+//        return "technician/registerBike";
+//    }
+//
+//
+//    // Create the new vehicle (bike)
+//    Vehicle bike = new Vehicle();
+//    bike.setBrand(bikeViewModel.geteBikeBrand());
+//    bike.setModel(bikeViewModel.getModel());
+//    bike.setChassisNumber(bikeViewModel.getChassisNumber());
+//    bike.setProductionYear(bikeViewModel.getProductionYear());
+//    bike.setVehicleType(bikeViewModel.getVehicleType());
+//    bike.setMotorType(bikeViewModel.getMotorType());
+//    bike.setBikeSize(bikeViewModel.getBikeSize());
+//    bike.setMileage(bikeViewModel.getMileage());
+//    bike.setGearType(bikeViewModel.getGearType());
+//    bike.setBatteryCapacity(bikeViewModel.getBatteryCapacity());
+//    bike.setMaxSupport(bikeViewModel.getMaxSupport());
+//    bike.setEnginePowerMax(bikeViewModel.getEngineMaxPower());
+//    bike.setEnginePowerNominal(bikeViewModel.getEnginePowerNominal());
+//    bike.setEngineTorque(bikeViewModel.getEngineTorque());
+//    logger.debug("Created new vehicle: {}", bike);
+//// Save the vehicle (bike) entity first
+//    vehicleRepository.save(bike);  // Assuming vehicleRepository is your JPA repository for the Vehicle entity
+//    // Now, create the UserVehicle entity and set the relationship
+//    UserVehicle userVehicle = new UserVehicle();
+//    userVehicle.setUser(user);
+//    userVehicle.setVehicle(bike);  // The bike is now a persisted entity
+//    userVehicleService.save(userVehicle);
+//
+//    logger.info("UserVehicle saved successfully for user ID: {}", userId);
+//
+//    return "redirect:/technician/testCheckPage";
+//}
+@PostMapping("/registerBike")
+public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
+                           BindingResult bindingResult,
+                           Model model) {
+    // Retrieve userId from the BikeViewModel (similar to how you retrieve watch IDs)
+    int userId = bikeViewModel.getCustomerId();
 
-    @GetMapping("/registerBike")
-    public String registerBike(Model model) {
-        logger.debug("Accessed the registerBike GET endpoint");
-        model.addAttribute("bike", new BikeViewModel());
-        model.addAttribute("users", userService.getAllUsers());
-        model.addAttribute("vehicleType", VehicleType.values());
-        model.addAttribute("bikeSize", BikeSize.values());
+    logger.debug("Accessed the registerBike POST endpoint with user ID: {}", userId);
 
-        logger.debug("Added attributes to the model for bike registration");
-
+    if (bindingResult.hasErrors()) {
+        logger.error("Validation errors occurred: {}", bindingResult.getAllErrors());
+        model.addAttribute("users", userService.getAllCustomers());
         return "technician/registerBike";
     }
 
-    @PostMapping("/registerBike")
-    public String registerBike(@ModelAttribute("vehicle") @Valid BikeViewModel bikeViewModel,
-                               @RequestParam("user_id") int userId,
-                               BindingResult bindingResult,
-                               Model model) {
-        logger.debug("Accessed the registerBike POST endpoint with user ID: {}", userId);
-
-        if (bindingResult.hasErrors()) {
-            logger.error("Validation errors occurred: {}", bindingResult.getAllErrors());
-            model.addAttribute("users", userService.getAllUsers());
-            return "technician/registerBike";
-        }
-
-        User user = userService.findById(userId);
-        if (user == null) {
-            logger.error("User with ID {} does not exist", userId);
-            bindingResult.rejectValue("user_id", "error.user", "User does not exist");
-            model.addAttribute("users", userService.getAllUsers());
-            return "technician/registerBike";
-        }
-
-        Vehicle bike = new Vehicle();
-        bike.setBrand(bikeViewModel.geteBikeBrand());
-        bike.setModel(bikeViewModel.getModel());
-        bike.setChassisNumber(bikeViewModel.getChassisNumber());
-        bike.setProductionYear(bikeViewModel.getProductionYear());
-        bike.setVehicleType(bikeViewModel.getVehicleType());
-        bike.setMotorType(bikeViewModel.getMotorType());
-        bike.setBikeSize(bikeViewModel.getBikeSize());
-        bike.setMileage(bikeViewModel.getMileage());
-        bike.setGearType(bikeViewModel.getGearType());
-        bike.setBatteryCapacity(bikeViewModel.getBatteryCapacity());
-        bike.setMaxSupport(bikeViewModel.getMaxSupport());
-        bike.setEnginePowerMax(bikeViewModel.getEngineMaxPower());
-        bike.setEnginePowerNominal(bikeViewModel.getEnginePowerNominal());
-        bike.setEngineTorque(bikeViewModel.getEngineTorque());
-        logger.debug("Created new vehicle: {}", bike);
-        UserVehicle userVehicle = new UserVehicle();
-        userVehicle.setUser(user);
-        userVehicle.setVehicle(bike);
-        userVehicleService.save(userVehicle);
-
-        logger.info("UserVehicle saved successfully for user ID: {}", userId);
-
-        return "redirect:/technician/testCheckPage";
+    User user = userService.findById(userId);
+    if (user == null) {
+        logger.error("User with ID {} does not exist", userId);
+        bindingResult.rejectValue("customerId", "error.user", "Customer does not exist");
+        model.addAttribute("users", userService.getAllCustomers());
+        return "technician/registerBike";
     }
+
+    // Check if a vehicle with the same chassis number already exists
+    Vehicle existingVehicle = vehicleRepository.findByChassisNumber(bikeViewModel.getChassisNumber());
+    if (existingVehicle != null) {
+        logger.error("Vehicle with chassis number {} already exists", bikeViewModel.getChassisNumber());
+        bindingResult.rejectValue("chassisNumber", "error.chassisNumber", "Chassis number already exists");
+        model.addAttribute("users", userService.getAllCustomers());
+        return "technician/registerBike";
+    }
+
+    // Create the new vehicle (bike)
+    Vehicle bike = new Vehicle();
+    bike.setBrand(bikeViewModel.geteBikeBrand());
+    bike.setModel(bikeViewModel.getModel());
+    bike.setChassisNumber(bikeViewModel.getChassisNumber());
+    bike.setProductionYear(bikeViewModel.getProductionYear());
+    bike.setVehicleType(bikeViewModel.getVehicleType());
+    bike.setMotorType(bikeViewModel.getMotorType());
+    bike.setBikeSize(bikeViewModel.getBikeSize());
+    bike.setMileage(bikeViewModel.getMileage());
+    bike.setGearType(bikeViewModel.getGearType());
+    bike.setBatteryCapacity(bikeViewModel.getBatteryCapacity());
+    bike.setMaxSupport(bikeViewModel.getMaxSupport());
+    bike.setEnginePowerMax(bikeViewModel.getEngineMaxPower());
+    bike.setEnginePowerNominal(bikeViewModel.getEnginePowerNominal());
+    bike.setEngineTorque(bikeViewModel.getEngineTorque());
+    logger.debug("Created new vehicle: {}", bike);
+
+    // Save the vehicle (bike) entity first
+    vehicleRepository.save(bike);  // Assuming vehicleRepository is your JPA repository for the Vehicle entity
+
+    // Now, create the UserVehicle entity and set the relationship
+    UserVehicle userVehicle = new UserVehicle();
+    userVehicle.setUser(user);
+    userVehicle.setVehicle(bike);  // The bike is now a persisted entity
+    userVehicleService.save(userVehicle);
+
+    logger.info("UserVehicle saved successfully for user ID: {}", userId);
+
+    return "redirect:/technician/testCheckPage";
+}
+
+
 }

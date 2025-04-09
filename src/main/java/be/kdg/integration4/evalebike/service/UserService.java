@@ -119,4 +119,10 @@ public class UserService {
         });
         return users;
     }
+
+    @Transactional
+    public List<User> getAllCustomers() {
+        return userRepository.findUsersByRole(Roles.CUSTOMER);
+    }
+
 }

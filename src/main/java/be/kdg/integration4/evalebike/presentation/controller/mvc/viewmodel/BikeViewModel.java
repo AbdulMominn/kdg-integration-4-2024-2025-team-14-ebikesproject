@@ -42,18 +42,18 @@ public class BikeViewModel {
     private int engineTorque;
 
     @NotNull(message = "Customer is required")
-    private int customer;
+    private int customerId;
 
 
     // Getters and Setters
 
 
-    public int getCustomer() {
-        return customer;
+    public int getCustomerId() {
+        return customerId;
     }
 
-    public void setCustomer(int customer) {
-        this.customer = customer;
+    public void setCustomerId(int customerId) {
+        this.customerId = customerId;
     }
 
     public String geteBikeBrand() {

@@ -14,41 +14,29 @@ VALUES
     ('Brand4', 'Model4', '101JKL', 2018, 'SCOOTER', 'Gasoline', 'MEDIUM', 1500, 'Shimano', 450, 3, 350, 300, 60),
     ('Brand5', 'Model5', '112MNO', 2023, 'EBIKE', 'Electric', 'LARGE', 400, 'SRAM', 550, 5, 280, 230, 45),
     ('Brand6', 'Model6', '131PQR', 2022, 'SCOOTER', 'Electric', 'MEDIUM', 600, 'Shimano', 500, 4, 320, 270, 55);
-INSERT INTO uservehicles (user_id, vehicle_id, purchase_date, mileage)
+INSERT INTO uservehicles (user_id, vehicle_id)
 VALUES
     (
         (SELECT users.user_id FROM users WHERE email = 'john.doe@example.com'),
         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '123ABC'),
-        null,
-        1200
     ),
     (
         (SELECT users.user_id FROM users WHERE email = 'jane.smith@example.com'),
         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '456DEF'),
-        '2022-11-10',
-        3000
     ),
     (
         (SELECT users.user_id FROM users WHERE email = 'alice.johnson@example.com'),
         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '789GHI'),
-        '2023-05-20',
-        800
     ),
     (
         (SELECT users.user_id FROM users WHERE email = 'bob.brown@example.com'),
         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '101JKL'),
-        '2023-07-01',
-        1500
     ),
     (
         (SELECT users.user_id FROM users WHERE email = 'john.doe@example.com'),
         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '112MNO'),
-        '2024-01-05',
-        400
     ),
     (
         (SELECT users.user_id FROM users WHERE email = 'jane.smith@example.com'),
         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '131PQR'),
-        '2024-02-18',
-        600
     );
