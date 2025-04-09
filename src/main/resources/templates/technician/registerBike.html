@@ -126,12 +126,25 @@
                         th:field="*{engineTorque}">
                         <div class="text-danger" th:if="${#fields.hasErrors('engineTorque')}" th:errors="*{engineTorque}"></div>
                     </div>
+                    <div class="col-md-4">
+                        <label for="customerDropdown" class="form-label">Customer</label>
+                        <select id="customerDropdown" class="form-select text-white" th:field="*{customer}">
+                            <option value=""> Select Customer</option>
+                            <option th:each="customer : ${customers}"
+                                    th:value="${customer.id}"
+                                    th:text="${customer.name}"></option>
+                        </select>
+                        <div class="text-danger" th:if="${#fields.hasErrors('customer')}" th:errors="*{customer}"></div>
+                    </div>
                     <div class="col-12">
                         <button type="submit" class="btn btn-outline-light">Save</button>
                     </div>
                 </form>
             </div>
+
         </div>
+
     </div>
+
     </body>
     </html>
