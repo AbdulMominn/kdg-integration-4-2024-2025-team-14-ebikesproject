@@ -33,8 +33,8 @@
     <p>Add the customer details here for our new buyers.</p>
 
     <div class="p-4">
-      <form th:action="@{/registerCustomer}" method="post" th:object="${user}" class=" row g-3">
-        <div class="col-md-6 ">
+      <form th:action="@{/technician/registerCustomer}" method="post" th:object="${user}" class=" row g-3">
+        <div class="col-md-6 ">tests
           <label for="inputEmailCustomer" class="form-label">Email</label>
           <input type="email" class="form-control" id="inputEmailCustomer" th:field="*{email}" required>
           <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
