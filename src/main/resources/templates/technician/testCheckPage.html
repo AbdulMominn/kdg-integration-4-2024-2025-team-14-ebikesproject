@@ -70,6 +70,7 @@
 
 
     <!-- Modal -->
+    <form th:action="@{/technician/testCheckPage}" th:object="${activationData}" method="post">
     <div class="modal  fade" id="activationModal"  data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content bg-dark">
@@ -80,30 +81,32 @@
                 <div class="modal-body">
                     <div class="input-group mb-3">
                         <label class="input-group-text" for="CustomerOptions">Customer</label>
-                        <select class="form-select text-white" id="CustomerOptions">
-                            <option selected>Choose...</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
+                        <select class="form-select text-white" th:field="*{customerId}" id="CustomerOptions">
+                            <option value="">Select Customer</option>
+                            <option th:each="customer : ${customers}" th:value="${customer.id}" th:text="${customer.name}"></option>
                         </select>
                     </div>
                     <div class="input-group mb-3">
                         <label class="input-group-text" for="BikeOptions">Bike</label>
-                        <select class="form-select text-white" id="BikeOptions">
-                            <option selected>Choose...</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
+                        <select class="form-select text-white" th:field="*{bikeId}" id="BikeOptions">
+                            <option value="">Select Bike</option>
+                            <option th:each="bike : ${bikes}" th:value="${bike.id}" th:text="${bike.name}"></option>
                         </select>
                     </div>
                     <div class="input-group mb-3">
                         <label class="input-group-text" for="TestType">Test Type</label>
-                        <select class="form-select text-white" id="TestType">
-                            <option selected>Choose...</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
+                        <select class="form-select text-white" id="TestType" th:field="*{testType}">
+                           <option th:each="type : ${testTypes}" th:value="${type.name}" th:text="${type.name}"></option>
                         </select>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <p id="statusMessage" class="text-white">Test status will be displayed here.</p>
+                    <div class="progress" style="height: 30px; display: none;" id="progressBar">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                             role="progressbar"
+                             style="width: 0%"
+                             id="progressBarInner"></div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -113,7 +116,6 @@
             </div>
         </div>
     </div>
-
-</div>
+        </form>
 </body>
 </html>
