@@ -82,15 +82,13 @@
                     <div class="input-group mb-3">
                         <label class="input-group-text" for="CustomerOptions">Customer</label>
                         <select class="form-select text-white" th:field="*{customerId}" id="CustomerOptions">
-                            <option value="">Select Customer</option>
                             <option th:each="customer : ${customers}" th:value="${customer.id}" th:text="${customer.name}"></option>
                         </select>
                     </div>
                     <div class="input-group mb-3">
                         <label class="input-group-text" for="BikeOptions">Bike</label>
                         <select class="form-select text-white" th:field="*{bikeId}" id="BikeOptions">
-                            <option value="">Select Bike</option>
-                            <option th:each="bike : ${bikes}" th:value="${bike.id}" th:text="${bike.name}"></option>
+                            <option th:each="bike : ${bikes}" th:value="${bike.id}" th:text="${bike.brand}"></option>
                         </select>
                     </div>
                     <div class="input-group mb-3">
@@ -116,6 +114,7 @@
             </div>
         </div>
     </div>
-        </form>
+    </form>
+</div>
 </body>
 </html>
