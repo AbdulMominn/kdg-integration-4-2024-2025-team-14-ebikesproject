@@ -80,8 +80,6 @@ public class TechnicianController {
 //        return vehicleService.getBikesByCustomerId(customerId);
 //    }
 
-
-
     @GetMapping("/registerCustomer")
     public String registerCustomer(Model model) {
         logger.info("Displaying customer registration form.");
