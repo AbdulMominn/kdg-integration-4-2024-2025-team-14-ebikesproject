@@ -83,11 +83,4 @@ public class VehicleService {
 
         return vehicles;
     }
-
-//    @Transactional
-//    public List<Vehicle> getBikesByCustomerId(int customerId) {
-//        return vehicleRepository.findByUserId(customerId);
-//    }
 }
-
-

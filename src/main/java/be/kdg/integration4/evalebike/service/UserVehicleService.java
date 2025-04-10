@@ -1,6 +1,7 @@
 package be.kdg.integration4.evalebike.service;
 
 import be.kdg.integration4.evalebike.domain.UserVehicle;
+import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.domain.VehicleType;
 import be.kdg.integration4.evalebike.repository.UserVehicleRepository;
 import jakarta.transaction.Transactional;
@@ -80,4 +81,21 @@ public class UserVehicleService {
 
         return userVehicles;
     }
+
+    @Transactional
+    public List<UserVehicle> getBikesByUserId(int userId) {
+        logger.debug("Fetching bikes for user with ID: " + userId);
+
+        List<UserVehicle> userVehicles = userVehicleRepository.findByUser_id(userId);
+        userVehicles.forEach(uv -> {
+            uv.getUser();
+            uv.getVehicle();
+        });
+
+        logger.debug("Fetched " + userVehicles.size() + " bikes for user ID: " + userId);
+        return userVehicles;
+    }
+
+
+
 }

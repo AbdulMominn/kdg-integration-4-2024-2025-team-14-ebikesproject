@@ -58,6 +58,7 @@ public class TechnicianController {
         model.addAttribute("bikes", vehicles);
         model.addAttribute("testTypes", TestType.values());
         model.addAttribute("activationData", new TestActivationViewModel());
+        logger.debug("Attributes loaded: {}", model);
         return "technician/testCheckPage";
     }
 
@@ -72,13 +73,14 @@ public class TechnicianController {
         return "technician/testCheckPage";
     }
 
-//    @GetMapping("/api/bikes")
-//    @ResponseBody
-//    public List<Vehicle> getBikesForCustomer(@RequestParam int customerId) {
-//        logger.debug("Get bikes for customer");
-//        logger.debug("Customer ID: " + customerId);
-//        return vehicleService.getBikesByCustomerId(customerId);
-//    }
+    @GetMapping("/api/bikes")
+    @ResponseBody
+    public List<UserVehicle> getBikesForCustomer(@RequestParam int userId) {
+        logger.debug("Get bikes for customer");
+        logger.debug("Customer ID: " + userId);
+
+        return userVehicleService.getBikesByUserId(userId);
+    }
 
     @GetMapping("/registerCustomer")
     public String registerCustomer(Model model) {

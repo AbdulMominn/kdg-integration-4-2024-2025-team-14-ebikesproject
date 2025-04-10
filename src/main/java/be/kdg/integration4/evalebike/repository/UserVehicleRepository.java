@@ -30,7 +30,9 @@ public interface UserVehicleRepository extends JpaRepository<UserVehicle, Long> 
 
     UserVehicle findById(int id);
 
+    List<UserVehicle> findByUser_id(int userId);
     boolean existsById(int id);
 
     void deleteById(int id);
+
 }

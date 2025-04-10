@@ -17,11 +17,12 @@
 //         modal.show();
 //     });
 // });
+// //
 let selectedBikeDetails = {};
 
 // Store selected bike details globally
 async function loadBikeDetails() {
-    let bikeId = document.getElementById("bikeSelect").value;
+    let bikeId = document.getElementById("BikeOptions").value;
     if (!bikeId) {
         console.warn("No bike selected");
         return;
@@ -43,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const activateBtn = document.getElementById('activateTestBtn');
     const modalElement = document.getElementById('activationModal');
 
-    // ✅ Use the Bootstrap Modal class safely
+    // Use the Bootstrap Modal class safely
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
 
     // Validate checklist
@@ -61,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Load bike details when bike is selected
-    document.getElementById("bikeSelect").addEventListener("change", loadBikeDetails);
+    document.getElementById("BikeOptions").addEventListener("change", loadBikeDetails);
 
     // Start test on form submit
     document.getElementById("startTestForm").addEventListener('submit', startTest);
@@ -74,11 +75,12 @@ async function startTest(event) {
     const startButton = event.target.querySelector('button[type="submit"]');
     startButton.disabled = true;
     startButton.innerHTML = 'Starting Test <span class="spinner-border spinner-border-sm"></span>';
-    const customerId = document.getElementById("customerSelect").value;
-    const bikeId = document.getElementById("bikeSelect").value;
+
+    const customerId = document.getElementById("CustomerOptions").value;
+    const bikeId = document.getElementById("BikeOptions").value;
 
     const formData = {
-        type: document.getElementById("testType").value,
+        type: document.getElementById("TestType").value,
         maxSupport: selectedBikeDetails.maxSupport,
         batteryCapacity: selectedBikeDetails.batteryCapacity,
         enginePowerMax: selectedBikeDetails.enginePowerMax,
@@ -103,12 +105,12 @@ async function startTest(event) {
         const testResponse = await response.json();
         const testId = testResponse.id;
 
-        document.getElementById("status").textContent = 'Test started. Monitoring progress...';
+        document.getElementById("statusMessage").textContent = 'Test started. Monitoring progress...';
         document.getElementById("progressBar").style.display = 'block';
 
         await startPolling(testId);
     } catch (error) {
-        document.getElementById("status").textContent = `Error: ${error.message}`;
+        document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
     } finally {
         startButton.disabled = false;
         startButton.innerHTML = 'Start Test';
@@ -154,7 +156,7 @@ async function startPolling(testId) {
 
             // Update the progress bar with the new value
             document.getElementById("progressBarInner").style.width = `${progress}%`;
-            document.getElementById("status").textContent = `Test running for ${elapsed} seconds - Status: ${status.state}`;
+            document.getElementById("statusMessage").textContent = `Test running for ${elapsed} seconds - Status: ${status.state}`;
 
             // If the test is completed, stop polling and download the report
             if (status.state === 'COMPLETED') {
@@ -164,7 +166,7 @@ async function startPolling(testId) {
         } catch (error) {
             // Stop the polling interval and show the error message
             clearInterval(timerInterval);
-            document.getElementById("status").textContent = `Error: ${error.message}`;
+            document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
         }
     }, 3000);  // Poll every 3 seconds
 }
@@ -186,8 +188,6 @@ async function downloadReport(testId) {
         a.click();
         window.URL.revokeObjectURL(url);
     } catch (error) {
-        document.getElementById("status").textContent = `Error: ${error.message}`;
+        document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
     }
 }
-
-
