@@ -45,7 +45,7 @@ public class TechnicianController {
     }
 
     @GetMapping("/LiveData")
-    public String showLivePage(Model model) {
+    public String showLivePage() {
 
         return "technician/LiveData";
     }
@@ -70,7 +70,7 @@ public class TechnicianController {
         logger.debug("Customer ID: " + viewModel.getCustomerId());
         logger.debug("Bike ID: " + viewModel.getBikeId());
         logger.debug("Test Type: " + viewModel.getTestType());
-        return "technician/testCheckPage";
+        return "redirect:/technician/testCheckPage";
     }
 
     @GetMapping("/api/bikes")
