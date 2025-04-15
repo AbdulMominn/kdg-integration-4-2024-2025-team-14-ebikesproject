@@ -60,6 +60,7 @@ public class SecurityConfig {
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
                         // ADD OTHER ROLES OVER HERE LIKE SUPER_ADMIN, FOLLOW THE PATTERN ABOVE SO THAT /superadmin/**. hasRole("SUPERADMIN")
                         .requestMatchers("/superAdmin/**").hasRole("SUPERADMIN")
+                        .requestMatchers("/customer/**").hasRole("CUSTOMER")
                         .anyRequest().authenticated()
                 )
                 .logout(logout -> logout.

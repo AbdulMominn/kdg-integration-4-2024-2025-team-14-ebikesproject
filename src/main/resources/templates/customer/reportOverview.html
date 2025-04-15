@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Report Overview</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" >
+    <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/css/styleCustomer.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="fragments/customerNavbar :: customerNavbar">
+
+    <div class="container">
+        <h1 class="mt-5">Bike Report Overview</h1>
+        <table class="table table-striped mt-3">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Bike ID</th>
+                <th>Model</th>
+                <th>Chassis Number</th>
+                <th>Vehicle Type</th>
+                <th>Mileage</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Loop through the user vehicles -->
+            <tr th:each="userVehicle: ${userVehicles}">
+                <!-- Display bike info -->
+<!--                <td th:text="${iterStat.index + 1}"></td>-->
+                <td th:text="${userVehicle.vehicle.id}"></td>
+                <td th:text="${userVehicle.vehicle.model}"></td>
+                <td th:text="${userVehicle.vehicle.chassisNumber}"></td>
+                <td th:text="${userVehicle.vehicle.vehicleType}"></td>
+                <td th:text="${userVehicle.vehicle.mileage}"></td>
+                <td>
+                    <a th:href="@{/customer/reportDetail/{id}(id=${userVehicle.vehicle.id})}" class="btn btn-info">View Report</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

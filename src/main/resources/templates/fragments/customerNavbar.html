@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CustomerNavbar</title>
+
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" >
+  <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
+  <link rel="stylesheet" th:href="@{/css/styleCustomer.css}">
+</head>
+<body>
+<header th:fragment="customerNavbar">
+
+  <div class=" MainNavbarClass d-none d-md-flex flex-column flex-shrink-0 p-3 text-white bg-black rounded-end-5 navbar-font" style="width: 300px ; height: 100vh">
+    <a  class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_CUSTOMER')" href="/customer/customerDashboard"> <h4 class="logo_sidebar">EVALeBike</h4></a>
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item pb-4 pt-5">
+      <a  href="/customer/customerDashboard" class="nav-link text-white">Customer Dashboard</a>
+      </li>
+      <li class="nav-item pb-4 pt-5">
+        <a href="/customer/reportOverview" sec:authorize="hasRole('ROLE_CUSTOMER')" class="nav-link text-white" >Report Overview</a>
+      </li>
+      <li class="nav-item pb-4 pt-5">
+        <a href="/customer/reportDetail" sec:authorize="hasRole('ROLE_CUSTOMER')" class="nav-link text-white">Report Details</a>
+      </li>
+    </ul>
+    <hr>
+    <div>
+      <a href="#"></a>
+        <form th:action="@{/logout}" method="post">
+          <button type="submit" class="dropdown-item">
+            Sign out <img src="/css/logout.jpg" style="height: 40px; width: 40px"></button>
+        </form>
+    </div>
+
+  </div>
+</header>
+
+</body>
+</html>

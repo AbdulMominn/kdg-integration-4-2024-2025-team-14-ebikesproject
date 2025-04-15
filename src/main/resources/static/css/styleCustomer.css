@@ -1,0 +1,81 @@
+body {
+    font-family: 'Orbitron', sans-serif;
+}
+
+
+.MainNavbarClass{
+    font-weight: bold;
+}
+/*.navbar-font {*/
+/*     font-family: 'Orbitron', sans-serif;*/
+/* }*/
+.nav-link {
+    color: white;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: bold;
+}
+.nav-link:hover {
+    background-color: orangered; /* yellow on hover */
+    color: black;
+    border-radius: 0.375rem;
+}
+.dropdown-item {
+    background-color: transparent;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 0.75rem 1rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+.dropdown-item:hover {
+    background-color: orangered;
+    color: whitesmoke;
+}
+.nav-pills .nav-link{
+    font-size: 1.5rem;
+    padding: 0.75rem 1rem;
+}
+.usernamecolour{
+    color: #fd7e14;
+    font-size: 4rem; /* Bigger than surrounding text */
+    font-weight: bold;
+}
+.logo_sidebar {
+    color: #fd7e14;
+    font-size: 2.4rem; /* Larger logo text */
+    font-weight: 900;
+}
+
+
+
+/* Customer Dashboard page */
+
+body {
+    font-family: 'Orbitron', sans-serif;
+}
+.customername{
+    color: #fd7e14;
+    font-weight: 900;
+}
+
+.carousel-inner img {
+    height: 500px;
+    object-fit: cover;
+}
+
+.carousel-caption h1{
+    background-color: rgba(295, 165, 0, 0.6); /* orange with 60% opacity */
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+}
+
+@media (max-width: 768px) {
+    .carousel-inner img {
+        height: 250px;
+    }
+
+    .carousel-caption h2,
+    .carousel-caption h5 {
+        font-size: 1rem;
+    }
+}
