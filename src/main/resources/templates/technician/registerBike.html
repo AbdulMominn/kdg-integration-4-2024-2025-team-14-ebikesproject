@@ -132,8 +132,7 @@
                         <label for="customerDropdown" class="form-label">Customer</label>
                         <select id="customerDropdown" class="form-select text-white" th:field="*{customerId}">
                             <option th:each="customer : ${users}"
-                                    th:value="${customer.id}"
-                                    uservehicles         th:text="${customer.name}"></option>
+                                    th:value="${customer.id}" th:text="${customer.name}"></option>
                         </select>
                         <div class="text-danger" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></div>
                     </div>

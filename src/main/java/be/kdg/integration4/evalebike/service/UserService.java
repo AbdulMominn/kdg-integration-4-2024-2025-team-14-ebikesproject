@@ -125,4 +125,9 @@ public class UserService {
         return userRepository.findUsersByRole(Roles.CUSTOMER);
     }
 
+
+    @Transactional
+    public List<User> getAllByRole(Roles role){
+        return userRepository.findUsersByRole(role);
+    }
 }

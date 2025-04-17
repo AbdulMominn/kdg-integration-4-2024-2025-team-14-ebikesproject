@@ -91,6 +91,10 @@ public class TestBench {
         this.id = id;
     }
 
-
-
+    @Override
+    public String toString() {
+        return "TestBench{" +
+                "id=" + id +
+                '}';
+    }
 }

@@ -40,9 +40,41 @@ body{
     transition: color 1s ease;
 }
 .logo_sidebar:hover{
-    color: #152150;
+    color:#5a9298;
 }
 .nav-item > a:hover{
-    background-color: #152150;
+    background-color:#5a9298;
 }
 
+
+.my-table{
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius:20px;
+    overflow: hidden;
+}
+
+
+
+
+
+
+/*input.form-control {*/
+/*    background-color: #1e1e1e;*/
+/*    border: none;*/
+/*}*/
+/*input.form-control:focus {*/
+/*    border-color: #788454 !important;*/
+/*    box-shadow: 0 0 20px #788454; !* Optional: glowing effect *!*/
+/*    background-color: #1e1e1e ;*/
+/*}*/
+/*input::placeholder{*/
+/*    color: #4d4d51 !important;*/
+/*}*/
+/*select.form-select{*/
+/*    background-color: #1e1e1e;*/
+/*    border: none;*/
+/*}*/
+/*label{*/
+/*    font-weight: bold;*/
+/*}*/

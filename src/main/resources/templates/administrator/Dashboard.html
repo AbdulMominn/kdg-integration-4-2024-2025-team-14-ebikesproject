@@ -10,13 +10,19 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
     <link rel="stylesheet" th:href="@{/css/styleAdmin.css}">
 
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+
     <!-- Bootstrap CSS -->
     <!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
     <!--    &lt;!&ndash; Bootstrap JavaScript &ndash;&gt;-->
     <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
 
     <link rel="stylesheet" href="/css/styleAdmin.css">
-    <script src="/js/index.js"></script>
+    <script th:src="@{/js/DataTablesAdmin.js}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
@@ -35,9 +41,94 @@
         <div class="overlay"></div>
     </div>
 
-    <div class="p-4 w-100">
-        <h2 style="color: #1c2c59" >Welcome!  <span class="text-white" th:text="${userDetails.name}"></span> </h2>
+    <div class="p-3 w-100">
+        <h2>Welcome!  <span class="text-white" th:text="${userDetails.name}"></span> </h2>
+
+        <p>Here you can add & remove technician roles from users <br>
+        Below you can see all the current technicians <br>
+        Click on +NewTechnician to assign the test benches and roles.</p>
+
+        <div class="d-flex justify-content-end">
+            <button class="btn btn-dark " data-bs-toggle="modal" data-bs-target="#exampleModal">+ New Technician</button>
+        </div>
+
+       <!--Modal-->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog  modal-lg">
+                <div class="modal-content bg-dark">
+                    <div class="modal-header">
+                        <h1 class="modal-title  fs-5" id="exampleModalLabel">Assigning Roles</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form th:action="@{/admin/assignRole}" method="post">
+                            <table class="table table-dark" id="AssignRoleTable">
+                                <thead>
+                                <tr>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Email</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="customer: ${customers}">
+                                    <td th:text="${customer.name}" ></td>
+                                    <td th:text="${customer.email}" ></td>
+                                    <td>
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" name="selectedUsers" th:value="${customer.id}">
+                                        </div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="confirmation" required>
+                                <label class="form-check-label" for="confirmation">Confirm to continue</label>
+                            </div>
+                            <button type="submit" class="btn btn-outline-light">Submit</button>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <form th:action="@{/admin/removeRole}" method="post">
+            <table class="table my-table table-striped table-borderless mb-0" id="RemoveRoleTable">
+                <thead>
+                <tr>
+                    <th scope="col">UserId</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Phone Number</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">Email</th>
+                    <th scope="col"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="tech: ${techs}" >
+                    <td th:text="${tech.id}"></td>
+                    <td th:text="${tech.name}"></td>
+                    <td th:text="${tech.phoneNumber}"></td>
+                    <td th:text="${tech.address}"></td>
+                    <td th:text="${tech.email}"></td>
+                    <td>
+                        <button type="submit" class="btn btn-outline-danger" name="technicianId" th:value="${tech.id}">Remove Role</button>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </form>
+
     </div>
+
+
 
 
 
