@@ -28,7 +28,8 @@
         <button class="btn btn-warning me-3" th:if="${(user.role.name() != 'SUPERADMIN')}" onclick="toggleEdit()" style="width: 150px;">Edit</button>
 
         <!-- Delete Button -->
-        <form th:action="@{'/superAdmin/users/' + *{id} + '/delete'}" class="d-inline">
+        <form th:if="${(user.role.name() != 'SUPERADMIN')}"
+              th:action="@{'/superAdmin/users/' + *{id} + '/delete'}" class="d-inline">
             <button type="submit" class="btn btn-danger" style="width: 150px;">Delete</button>
         </form>
     </div>

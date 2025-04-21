@@ -34,30 +34,86 @@
         <a class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_ADMINISTRATOR')"  href="/admin/dashboard"> <h4 class="logo_sidebar">EVALeBike</h4></a>
         <a class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_SUPERADMIN')"  href="/superAdmin/dashboard"> <h4 class="logo_sidebar">EVALeBike</h4></a>
         <hr>
-        <ul class="nav nav-pills flex-column  mb-auto">
-            <li class="nav-item pb-4 pt-5">
-                <a href="/technician/home" class="nav-link text-white" sec:authorize="hasRole('ROLE_TECHNICIAN')" aria-current="page">Home</a>
-                <a href="/admin/dashboard" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white" aria-current="page">Home</a>
-                <a href="/superAdmin/home" class="nav-link text-white" sec:authorize="hasRole('ROLE_SUPERADMIN')" aria-current="page">Home</a>
+        <ul class="nav nav-pills flex-column mb-auto">
+
+            <!-- Technician -->
+
+            <li class="nav-item pb-4 pt-5" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/home" class="nav-link text-white" aria-current="page">Home</a>
             </li>
-            <li class="nav-item pb-4 ">
-                <a href="/technician/registerCustomer"  sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white ">Customers</a>
-                <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white ">TestBench-Users</a>
-                <a href="/superAdmin/dashboard"  sec:authorize="hasRole('ROLE_SUPERADMIN')" class="nav-link text-white ">Database</a>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/registerCustomer" class="nav-link text-white ">Customers</a>
             </li>
             <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/registerBike"   class="nav-link text-white ">Bike</a>
             </li>
-            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
-                <a href="/admin/testBench"   class="nav-link text-white ">Test Benches</a>
-            </li>
-            <li class="nav-item pb-4 ">
-                <a href="/technician/testCheckPage" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white">Pre-Test</a>
-                <a href="/admin/logsinfo" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link text-white">Error-Logs</a>
+            <li class="nav-item pb-4 " sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/testCheckPage" class="nav-link text-white">Pre-Test</a>
             </li>
             <li class="nav-item " sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/LiveData" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white">Live data</a>
             </li>
+
+            <!-- Admin -->
+
+            <li class="nav-item pb-4 pt-5" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
+                <a href="/admin/dashboard" class="nav-link text-white" aria-current="page">Home</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
+                <a href="/admin/testbenchusers" class="nav-link text-white ">TestBench-Users</a>
+            </li>
+            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
+                <a href="/admin/testBench" class="nav-link text-white ">Test Benches</a>
+            </li>
+            <li class="nav-item pb-4 " sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
+                <a href="/admin/logsinfo" class="nav-link text-white">Error-Logs</a>
+            </li>
+
+            <!-- SuperAdmin -->
+
+            <li class="nav-item pt-0 mt-0" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/"   class="nav-link text-white ">Dashboard</a>
+            </li>
+
+            <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Users</div>
+
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Employees</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Customers</a>
+            </li>
+
+            <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Vehicles & Test Benches</div>
+
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Vehicles</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Test Benches</a>
+            </li>
+
+            <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Reports & Analytics</div>
+
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Usage Reports</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Performance Reports</a>
+            </li>
+
+            <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">SuperAdmin</div>
+
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Messages</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Logs</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/" class="nav-link text-white ">Actions</a>
+            </li>
+
         </ul>
         <hr>
         <div class="dropdown">
