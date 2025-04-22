@@ -27,6 +27,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
             "(:email IS NULL OR LOWER(u.email) LIKE LOWER(CAST(CONCAT('%', :email, '%') AS string))) AND " +
             "(:phoneNumber IS NULL OR LOWER(u.phoneNumber) LIKE LOWER(CAST(CONCAT('%', :phoneNumber, '%') AS string))) AND " +
             "(:address IS NULL OR LOWER(u.address) LIKE LOWER(CAST(CONCAT('%', :address, '%') AS string))) AND " +
-            "(:role IS NULL OR u.role = :role)")
-    List<User> findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(Integer id, String name, String email, String phoneNumber, String address, Roles role);
+            "(:roles IS NULL OR u.role IN :roles)")
+    List<User> findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(Integer id, String name, String email, String phoneNumber, String address, List<Roles> roles);
 }

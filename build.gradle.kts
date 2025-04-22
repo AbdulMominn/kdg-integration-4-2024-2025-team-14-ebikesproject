@@ -25,6 +25,7 @@ dependencies {
     implementation("org.thymeleaf.extras:thymeleaf-extras-springsecurity6")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     runtimeOnly("org.postgresql:postgresql")
+    implementation("org.postgresql:postgresql:42.7.3")
     implementation("org.webjars:bootstrap:5.3.2")
     implementation("org.webjars.npm:bootstrap-icons:1.11.1")
     testImplementation("org.springframework.boot:spring-boot-starter-test")

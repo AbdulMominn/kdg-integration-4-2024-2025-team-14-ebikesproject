@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -108,8 +109,9 @@ public class UserService {
     }
 
     @Transactional
-    public List<User> findUserByEverything(Integer id, String name, String email, String phoneNumber, String address, Roles role){
-        List<User> users = userRepository.findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(id, name, email, phoneNumber, address, role);
+    public List<User> findUserByEverything(Integer id, String name, String email, String phoneNumber, String address, List<Roles> roles){
+        roles = roles.isEmpty() ? null : roles;
+        List<User> users = userRepository.findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(id, name, email, phoneNumber, address, roles);
         users.forEach( u -> {
             u.getUserVehicles()
                     .forEach( v -> {
@@ -118,6 +120,13 @@ public class UserService {
             u.getTestBench();
         });
         return users;
+    }
+
+    @Transactional
+    public List<User> findUserByEverything(Integer id, String name, String email, String phoneNumber, String address, Roles role){
+        List<Roles> roles = new ArrayList<>();
+        roles.add(role);
+        return findUserByEverything(id, name, email, phoneNumber, address, roles);
     }
 
     @Transactional

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Vehicles</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/superAdmin.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div class="d-flex flex-row">
+    <div th:include="fragments/navbar :: navbar" style="position: fixed;"></div>
+
+    <div class="container mt-4">
+
+        <div class="d-flex justify-content-center my-4">
+            <a href="/superAdmin/bikes/add" id="add-button" class="btn btn-secondary add-button">Add Vehicle</a>
+            <a href="#" class="btn btn-secondary filter-button" data-bs-toggle="modal" data-bs-target="#filterModal">Filter</a>
+        </div>
+
+
+        <!-- Table for displaying data -->
+        <table class="table table-striped mt-4">
+            <thead id="bikeTableHead">
+            <tr>
+                <th>ID</th>
+                <th>Model</th>
+                <th>Owner(s)</th>
+                <th>Details</th>
+            </tr>
+            </thead>
+            <tbody id="bikeTableBody">
+            <tr th:each="veh : ${vehicles}">
+                <td th:text="${veh.id}">1</td>
+                <td th:text="${veh.model}">Some Model</td>
+                <td>
+                <span th:each="userVehicle, iterStat : ${veh.userVehicles}">
+                    <span th:text="${userVehicle.user.name}"></span>
+                    <span th:if="${!iterStat.last}">, </span>
+                </span>
+                </td>
+                <td>
+                    <a th:href="@{/superAdmin/vehicles/{id}(id=${veh.id})}" class="btn">View</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- filtering window -->
+    <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form method="get" action="/superAdmin/vehicles">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="filterModalLabel">Apply Filters</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <!-- Tabs for User and Bike Filters -->
+                        <ul class="nav nav-tabs" id="filterTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="bike-tab" data-bs-toggle="tab" data-bs-target="#bikeFiltersTab" type="button" role="tab">Bike Filters</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content mt-3" id="filterTabsContent">
+                            <!-- Bike Filters -->
+                            <div class="tab-pane fade" id="bikeFiltersTab" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="vehId" class="form-label">Bike ID</label>
+                                        <input id="vehId" name="vehId" type="text" class="form-control" placeholder="Enter Bike ID">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="vehModel" class="form-label">Bike Model</label>
+                                        <input id="vehModel" name="vehModel" type="text" class="form-control" placeholder="Enter Bike Model">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="brand" class="form-label">Brand</label>
+                                        <input id="brand" name="brand" type="text" class="form-control" placeholder="Enter Brand">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="vehicleType" class="form-label">Vehicle Type</label>
+                                        <select id="vehicleType" name="vehicleType" class="form-control">
+                                            <option value="">-- Select Vehicle Type --</option>
+                                            <option th:each="type : ${T(be.kdg.integration4.evalebike.domain.VehicleType).values()}"
+                                                    th:value="${type.name()}"
+                                                    th:text="${type.name()}">Type</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="bikeUserId" class="form-label">User ID</label>
+                                        <input id="bikeUserId" name="bikeUserId" type="text" class="form-control" placeholder="Enter User ID">
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="mileage" class="form-label">Mileage</label>
+                                        <input id="mileage" name="mileage" type="number" class="form-control" placeholder="Enter Mileage">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="chassisNumber" class="form-label">Chassis Number</label>
+                                        <input id="chassisNumber" name="chassisNumber" type="text" class="form-control" placeholder="Enter Chassis Number">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="motorType" class="form-label">Motor Type</label>
+                                        <input id="motorType" name="motorType" type="text" class="form-control" placeholder="Enter Motor Type">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="testBenchId" class="form-label">Test Bench ID</label>
+                                        <input id="testBenchId" name="testBenchId" type="number" class="form-control" placeholder="Enter Test Bench ID">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Apply Filters</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

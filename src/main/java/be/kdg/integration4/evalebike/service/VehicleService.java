@@ -79,8 +79,6 @@ public class VehicleService {
                 uv.getUser().getName();
             });});
 
-        logger.error("Vehicles fetched: " + vehicles.size());
-
         return vehicles;
     }
 }

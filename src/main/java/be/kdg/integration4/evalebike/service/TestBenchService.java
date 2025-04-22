@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebike.service;
 
+import be.kdg.integration4.evalebike.domain.Status;
 import be.kdg.integration4.evalebike.domain.TestBench;
 import be.kdg.integration4.evalebike.domain.User;
 import be.kdg.integration4.evalebike.repository.TestBenchRepository;
@@ -20,8 +21,23 @@ public class TestBenchService {
         return testBenchRepository.findAll();
     }
 
+    @Transactional
     public TestBench getTestBenchById(int id) {
-        return testBenchRepository.findTestBenchById(id);
+        TestBench t = testBenchRepository.findTestBenchById(id);
+
+        if (t.getTest() != null){
+            t.getTest().forEach(test -> {
+                test.getTestType();
+            });
+        }
+        if (t.getUser() != null) {
+            t.getUser().getName();
+        }
+        if (t.getVehicle() != null) {
+            t.getVehicle().getModel();
+        }
+
+        return t;
     }
 
     @Transactional
@@ -48,6 +64,22 @@ public class TestBenchService {
         testBenchRepository.save(testBench);
     }
 
+    @Transactional
+    public List<TestBench> findTestBenchByEverything(Integer id, String location, Status status,
+                                                     Integer userId, Integer vehicleId){
+        List<TestBench> testBenches = testBenchRepository.findTestBenchesByFilters(id, location, status,
+                userId, vehicleId);
 
+        testBenches.forEach( t -> {
+            t.getTest().size();
+            if (t.getUser() != null) {
+                t.getUser().getName();
+            }
+            if (t.getVehicle() != null) {
+                t.getVehicle().getModel();
+            }
+        });
 
+        return testBenches;
+    }
 }

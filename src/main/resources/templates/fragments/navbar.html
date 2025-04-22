@@ -72,25 +72,25 @@
             <!-- SuperAdmin -->
 
             <li class="nav-item pt-0 mt-0" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/"   class="nav-link text-white ">Dashboard</a>
+                <a href="/superAdmin/dashboard"   class="nav-link text-white ">Dashboard</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Users</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Employees</a>
+                <a href="/superAdmin/employees" class="nav-link text-white ">Employees</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Customers</a>
+                <a href="/superAdmin/customers" class="nav-link text-white ">Customers</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Vehicles & Test Benches</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Vehicles</a>
+                <a href="/superAdmin/vehicles" class="nav-link text-white ">Vehicles</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Test Benches</a>
+                <a href="/superAdmin/testBenches" class="nav-link text-white ">Test Benches</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Reports & Analytics</div>

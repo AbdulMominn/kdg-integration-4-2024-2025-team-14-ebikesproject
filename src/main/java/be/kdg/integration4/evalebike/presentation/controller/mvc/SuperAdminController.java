@@ -1,6 +1,7 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
 import be.kdg.integration4.evalebike.domain.*;
+import be.kdg.integration4.evalebike.service.TestBenchService;
 import be.kdg.integration4.evalebike.service.UserService;
 import be.kdg.integration4.evalebike.service.UserVehicleService;
 import be.kdg.integration4.evalebike.service.VehicleService;
@@ -22,12 +23,15 @@ public class SuperAdminController {
 
     private final UserService userService;
     private final VehicleService vehicleService;
+    private final TestBenchService testBenchService;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public SuperAdminController(UserService userService, VehicleService vehicleService, BCryptPasswordEncoder passwordEncoder) {
+    public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService,
+                                BCryptPasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
         this.vehicleService = vehicleService;
+        this.testBenchService = testBenchService;
     }
 
     @GetMapping("/dashboard")
@@ -72,6 +76,92 @@ public class SuperAdminController {
         return "superAdmin/dashboard";
     }
 
+    @GetMapping("/employees")
+    public String showEmployees(@RequestParam(required = false) String userId,
+                                @RequestParam(required = false) String userName,
+                                @RequestParam(required = false) String email,
+                                @RequestParam(required = false) String phone,
+                                @RequestParam(required = false) String address,
+                                @RequestParam(required = false) String role,
+                                Model model) {
+
+        List<Roles> roles = List.of(Roles.ADMINISTRATOR, Roles.SUPERADMIN, Roles.TECHNICIAN);
+
+        List <User> users = userService.findUserByEverything(
+                userId == null || userId.isEmpty() ? null : Integer.parseInt(userId),
+                userName, email, phone, address,
+                role == null || role.isEmpty() ? roles : List.of(Roles.valueOf(role)));
+
+        model.addAttribute("users", users);
+        return "superAdmin/employees";
+    }
+
+    @GetMapping("/customers")
+    public String showCustomers(@RequestParam(required = false) String userId,
+                                @RequestParam(required = false) String userName,
+                                @RequestParam(required = false) String email,
+                                @RequestParam(required = false) String phone,
+                                @RequestParam(required = false) String address,
+                                @RequestParam(required = false) String role,
+                                Model model){
+
+        Roles roles = Roles.CUSTOMER;
+
+        List <User> users = userService.findUserByEverything(
+                userId == null || userId.isEmpty() ? null : Integer.parseInt(userId),
+                userName, email, phone, address,
+                role == null || role.isEmpty() ? roles : Roles.valueOf(role));
+
+        model.addAttribute("users", users);
+        return "superAdmin/customers";
+    }
+
+    @GetMapping("/vehicles")
+    public String showVehicles(@RequestParam(required = false) String vehId,
+                               @RequestParam(required = false) String vehModel,
+                               @RequestParam(required = false) String brand,
+                               @RequestParam(required = false) String vehicleType,
+                               @RequestParam(required = false) String bikeUserId,
+
+                               @RequestParam(required = false) Integer mileage,
+                               @RequestParam(required = false) String chassisNumber,
+                               @RequestParam(required = false) String motorType,
+                               @RequestParam(required = false) String testBenchId,
+                               Model model){
+
+        List<Vehicle> vehicles = vehicleService.findVehiclesByEverything(
+                vehId == null || vehId.isEmpty() ? null : Integer.parseInt(vehId),
+                mileage, brand, vehModel, chassisNumber,
+                vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
+                motorType,
+                testBenchId == null || testBenchId.isEmpty() ? null : Integer.parseInt(testBenchId),
+                bikeUserId == null || bikeUserId.isEmpty() ? null : Integer.parseInt(bikeUserId));
+
+        model.addAttribute("vehicles", vehicles);
+
+        return "superAdmin/vehicles";
+    }
+
+    @GetMapping("/testBenches")
+    public String showTestBenches(@RequestParam(required = false) String id,
+                                  @RequestParam(required = false) String location,
+                                  @RequestParam(required = false) String status,
+                                  @RequestParam(required = false) String vehicleId,
+                                  @RequestParam(required = false) String userId,
+                                  Model model){
+
+        List<TestBench> testBenches = testBenchService.findTestBenchByEverything(
+                id == null || id.isEmpty() ? null : Integer.parseInt(id),
+                location,
+                status == null || status.isEmpty() ? null : Status.valueOf(status),
+                vehicleId == null || vehicleId.isEmpty() ? null : Integer.parseInt(vehicleId),
+                userId == null || userId.isEmpty() ? null : Integer.parseInt(userId));
+
+        model.addAttribute("testBenches", testBenches);
+
+        return "superAdmin/testBenches";
+    }
+
     @GetMapping("/users/{id}")
     public String showUser(@PathVariable int id, Model model){
         User user = userService.findById(id);
@@ -86,6 +176,13 @@ public class SuperAdminController {
 
         model.addAttribute("vehicle", vehicle);
         return "superAdmin/vehicleDetails";
+    }
+
+    @GetMapping("/testBenches/{id}")
+    public String showTestBench(@PathVariable int id, Model model){
+        TestBench testBench = testBenchService.getTestBenchById(id);
+        model.addAttribute("testBench", testBench);
+        return "superAdmin/testBenchDetails";
     }
 
     @PostMapping("/users/{id}")
