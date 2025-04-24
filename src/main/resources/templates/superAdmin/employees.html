@@ -49,7 +49,7 @@
                 <td th:text="${user.name}">John Doe</td>
                 <td th:text="${user.role}">Admin</td>
                 <td>
-                    <a th:href="@{/superAdmin/users/{id}(id=${user.id})}" class="btn">View</a>
+                    <a th:href="@{/superAdmin/users/{id}(id=${user.id}, origin='Employees')}" class="btn">View</a>
                 </td>
             </tr>
             </tbody>
@@ -67,11 +67,6 @@
                     </div>
 
                     <div class="modal-body">
-                        <ul class="nav nav-tabs" id="filterTabs" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="user-tab" data-bs-toggle="tab" data-bs-target="#userFiltersTab" type="button" role="tab">User Filters</button>
-                            </li>
-                        </ul>
 
                         <div class="tab-content mt-3" id="filterTabsContent">
                             <!-- User Filters -->
@@ -103,7 +98,6 @@
                                             <option value="">-- Select Role --</option>
                                             <option th:value="'ADMINISTRATOR'" th:text="'ADMINISTRATOR'"></option>
                                             <option th:value="'TECHNICIAN'" th:text="'TECHNICIAN'"></option>
-                                            <option th:value="'CUSTOMER'" th:text="'CUSTOMER'"></option>
                                         </select>
                                     </div>
                                     <div class="col-md-6 mb-3">

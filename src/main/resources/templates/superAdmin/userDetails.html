@@ -25,7 +25,7 @@
     <!-- Buttons -->
     <div class="d-flex justify-content-center mb-3">
         <!-- Edit Button -->
-        <button class="btn btn-warning me-3" th:if="${(user.role.name() != 'SUPERADMIN')}" onclick="toggleEdit()" style="width: 150px;">Edit</button>
+        <button class="btn btn-warning me-3" th:if="${(user.role.name() != 'CUSTOMER')}" onclick="toggleEdit()" style="width: 150px;">Edit</button>
 
         <!-- Delete Button -->
         <form th:if="${(user.role.name() != 'SUPERADMIN')}"
@@ -100,7 +100,7 @@
 
         <!-- User Vehicles -->
         <div class="mb-3">
-            <strong>User Vehicles:</strong>
+            <strong>Vehicles:</strong>
             <ul th:if="${!(#lists.isEmpty(user.userVehicles))}" class="view-mode">
                 <li th:each="userVeh : ${user.userVehicles}">
                     <a th:href="@{'/superAdmin/vehicles/' + ${userVeh.vehicle.id}}" th:text="${userVeh.vehicle.model}"></a>
@@ -116,7 +116,7 @@
     </form>
 
     <div class="mt-4 text-center">
-        <a th:href="@{/superAdmin/dashboard}" class="btn btn-primary">Back to Home</a>
+        <a th:href="@{${origin == 'Customers' ? '/superAdmin/customers' : '/superAdmin/employees'}}" class="btn btn-primary">Back</a>
     </div>
 </div>
 

@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebike.service;
 
+import be.kdg.integration4.evalebike.domain.BikeSize;
 import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.domain.VehicleType;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
@@ -68,10 +69,17 @@ public class VehicleService {
     public List<Vehicle> findVehiclesByEverything(Integer vehId,
                                            Integer mileage, String vehBrand, String vehModel,
                                            String chassisNum, VehicleType vehType,
-                                           String motorType, Integer testBenchId, Integer ownerId) {
+                                           String motorType, Integer testBenchId, Integer ownerId,
+                                           Integer productionYear, BikeSize bikeSize, Integer batteryCapacity, Integer maxSupport,
+                                           Integer enginePowerMax, Integer enginePowerNominal, Integer engineTorque,
+                                           String gearType) {
 
         List<Vehicle> vehicles = vehicleRepository.findVehiclesByFilters(
-                vehId, mileage, vehBrand, vehModel, chassisNum, vehType, motorType, testBenchId, ownerId);
+                vehId, mileage, vehBrand, vehModel, chassisNum,
+                vehType, motorType, testBenchId, ownerId,
+                productionYear, bikeSize, batteryCapacity, maxSupport,
+                enginePowerMax, enginePowerNominal, engineTorque,
+                gearType);
 
         vehicles.forEach(v ->{
             v.getUserVehicles().size();
