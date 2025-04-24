@@ -22,29 +22,108 @@
 <body class="container mt-4">
 <div class="container mt-4 second-container">
     <h2 class="mb-4 text-center">Vehicle Information</h2>
-    <div class="card shadow p-4">
-        <div class="mb-3">
-            <strong>ID:</strong> <span th:text="${vehicle.id}"></span>
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-center mb-3">
+        <!-- Edit Button -->
+        <button class="btn btn-warning me-3" onclick="toggleEdit()" style="width: 150px;">Edit</button>
+
+        <!-- Delete Button -->
+        <form th:action="@{'/superAdmin/vehicles/' + *{id} + '/delete'}" class="d-inline">
+            <button type="submit" class="btn btn-danger" style="width: 150px;">Delete</button>
+        </form>
+    </div>
+
+    <form th:action="@{'/superAdmin/vehicles/' + *{id}}" th:object="${vehicle}" method="post" class="card shadow p-4">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="mb-3 view-mode">
+            <strong>ID:</strong>
+            <span class="view-mode" th:text="*{id}"></span>
         </div>
-        <div class="mb-3">
-            <strong>Vehicle Type:</strong> <span th:text="${vehicle.vehicleType}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Brand:</strong> <span th:text="${vehicle.brand}"></span>
-        </div>
-        <div class="mb-3">
-            <strong>Model:</strong> <span th:text="${vehicle.model}"></span>
-        </div>
+        <hr>
 
         <div class="mb-3">
-            <strong>Mileage:</strong> <span th:text="${vehicle.mileage}"></span>
+            <strong>Production Year:</strong>
+            <span class="view-mode" th:text="*{productionYear}"></span>
+            <input type="number" maxlength="4" class="form-control edit-mode d-none" th:field="*{productionYear}" />
         </div>
         <div class="mb-3">
-            <strong>Chassis Number:</strong> <span th:text="${vehicle.chassisNumber}"></span>
+            <strong>Vehicle Type:</strong>
+            <span class="view-mode" th:text="${vehicle.vehicleType}"></span>
+            <select class="form-control edit-mode d-none" th:field="*{vehicleType}">
+                <option th:each="s : ${T(be.kdg.integration4.evalebike.domain.VehicleType).values()}"
+                        th:value="${s}" th:text="${s}"></option>
+            </select>
         </div>
         <div class="mb-3">
-            <strong>Motor Type:</strong> <span th:text="${vehicle.motorType}"></span>
+            <strong>Size:</strong>
+            <span class="view-mode" th:text="*{bikeSize}"></span>
+            <select class="form-control edit-mode d-none" th:field="*{bikeSize}">
+                <option th:each="size : ${T(be.kdg.integration4.evalebike.domain.BikeSize).values()}"
+                        th:value="${size}" th:text="${size}"></option>
+            </select>
         </div>
+        <div class="mb-3">
+            <strong>Brand:</strong>
+            <span class="view-mode" th:text="${vehicle.brand}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{brand}"/>
+        </div>
+        <div class="mb-3">
+            <strong>Model:</strong>
+            <span class="view-mode" th:text="${vehicle.model}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{model}"/>
+        </div>
+        <hr>
+
+        <div class="mb-3">
+            <strong>Mileage:</strong>
+            <span class="view-mode" th:text="${vehicle.mileage}"></span>
+            <input type="number" class="form-control edit-mode d-none" th:field="*{mileage}"/>
+        </div>
+        <div class="mb-3">
+            <strong>Chassis Number:</strong>
+            <span class="view-mode" th:text="${vehicle.chassisNumber}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{chassisNumber}"/>
+        </div>
+        <div class="mb-3">
+            <strong>Battery Capacity (Wh):</strong>
+            <span class="view-mode" th:text="*{batteryCapacity}"></span>
+            <input type="number" class="form-control edit-mode d-none" th:field="*{batteryCapacity}" />
+        </div>
+        <div class="mb-3">
+            <strong>Max Support (%):</strong>
+            <span class="view-mode" th:text="*{maxSupport}"></span>
+            <input type="number" maxlength="3" class="form-control edit-mode d-none" th:field="*{maxSupport}" />
+        </div>
+        <div class="mb-3">
+            <strong>Engine Power Max (W):</strong>
+            <span class="view-mode" th:text="*{enginePowerMax}"></span>
+            <input type="number" class="form-control edit-mode d-none" th:field="*{enginePowerMax}" />
+        </div>
+        <div class="mb-3">
+            <strong>Engine Power Nominal (W):</strong>
+            <span class="view-mode" th:text="*{enginePowerNominal}"></span>
+            <input type="number" class="form-control edit-mode d-none" th:field="*{enginePowerNominal}" />
+        </div>
+        <div class="mb-3">
+            <strong>Engine Torque (Nm):</strong>
+            <span class="view-mode" th:text="*{engineTorque}"></span>
+            <input type="number" class="form-control edit-mode d-none" th:field="*{engineTorque}" />
+        </div>
+        <hr>
+
+        <div class="mb-3">
+            <strong>Motor Type:</strong>
+            <span class="view-mode" th:text="${vehicle.motorType}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{motorType}"/>
+        </div>
+        <div class="mb-3">
+            <strong>Gear Type:</strong>
+            <span class="view-mode" th:text="*{gearType}"></span>
+            <input type="text" class="form-control edit-mode d-none" th:field="*{gearType}" />
+        </div>
+        <hr>
 
         <div class="mb-3">
             <strong>Test Bench ID:</strong>
@@ -62,10 +141,23 @@
             </ul>
             <span th:if="${#lists.isEmpty(vehicle.userVehicles)}">No Owner Assigned</span>
         </div>
-    </div>
+
+        <!-- Submit Button -->
+        <div class="mt-4 text-center edit-mode d-none">
+            <button type="submit" class="btn btn-success">Save Changes</button>
+        </div>
+    </form>
     <div class="mt-4 text-center">
-        <a th:href="@{/superAdmin/dashboard}" class="btn btn-primary">Back to Dashboard</a>
+        <a th:href="@{/superAdmin/vehicles}" class="btn btn-primary">Back</a>
     </div>
 </div>
+
+<!-- Toggle JS -->
+<script>
+    function toggleEdit() {
+        document.querySelectorAll('.view-mode').forEach(e => e.classList.toggle('d-none'));
+        document.querySelectorAll('.edit-mode').forEach(e => e.classList.toggle('d-none'));
+    }
+</script>
 </body>
 </html>

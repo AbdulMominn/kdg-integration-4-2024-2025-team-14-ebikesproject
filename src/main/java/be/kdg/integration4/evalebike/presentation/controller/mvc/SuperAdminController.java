@@ -62,16 +62,7 @@ public class SuperAdminController {
                 userName, email, phone, address,
                 role == null || role.isEmpty() ? null : Roles.valueOf(role));
 
-        List<Vehicle> vehicles = vehicleService.findVehiclesByEverything(
-                vehId == null || vehId.isEmpty() ? null : Integer.parseInt(vehId),
-                mileage, brand, vehModel, chassisNumber,
-                vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
-                motorType,
-                testBenchId == null || testBenchId.isEmpty() ? null : Integer.parseInt(testBenchId),
-                bikeUserId == null || bikeUserId.isEmpty() ? null : Integer.parseInt(bikeUserId));
-
         model.addAttribute("users", users);
-        model.addAttribute("vehicles", vehicles);
         model.addAttribute("currentCategory", currentCategory);
         return "superAdmin/dashboard";
     }
@@ -118,14 +109,22 @@ public class SuperAdminController {
 
     @GetMapping("/vehicles")
     public String showVehicles(@RequestParam(required = false) String vehId,
+                               @RequestParam(required = false) Integer productionYear,
                                @RequestParam(required = false) String vehModel,
                                @RequestParam(required = false) String brand,
                                @RequestParam(required = false) String vehicleType,
+                               @RequestParam(required = false) String bikeSize,
                                @RequestParam(required = false) String bikeUserId,
 
                                @RequestParam(required = false) Integer mileage,
                                @RequestParam(required = false) String chassisNumber,
+                               @RequestParam(required = false) Integer batteryCapacity,
+                               @RequestParam(required = false) Integer maxSupport,
+                               @RequestParam(required = false) Integer enginePowerMax,
+                               @RequestParam(required = false) Integer enginePowerNominal,
+                               @RequestParam(required = false) Integer engineTorque,
                                @RequestParam(required = false) String motorType,
+                               @RequestParam(required = false) String gearType,
                                @RequestParam(required = false) String testBenchId,
                                Model model){
 
@@ -135,7 +134,11 @@ public class SuperAdminController {
                 vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
                 motorType,
                 testBenchId == null || testBenchId.isEmpty() ? null : Integer.parseInt(testBenchId),
-                bikeUserId == null || bikeUserId.isEmpty() ? null : Integer.parseInt(bikeUserId));
+                bikeUserId == null || bikeUserId.isEmpty() ? null : Integer.parseInt(bikeUserId),
+                productionYear,
+                bikeSize == null || bikeSize.isEmpty() ? null : BikeSize.valueOf(bikeSize),
+                batteryCapacity, maxSupport, enginePowerMax, enginePowerNominal, engineTorque,
+                gearType);
 
         model.addAttribute("vehicles", vehicles);
 
@@ -163,9 +166,12 @@ public class SuperAdminController {
     }
 
     @GetMapping("/users/{id}")
-    public String showUser(@PathVariable int id, Model model){
+    public String showUser(@PathVariable int id,
+                           @RequestParam(required = false) String origin,
+                           Model model){
         User user = userService.findById(id);
         model.addAttribute("user", user);
+        model.addAttribute("origin", origin);
         return "superAdmin/userDetails";
     }
 
@@ -181,6 +187,7 @@ public class SuperAdminController {
     @GetMapping("/testBenches/{id}")
     public String showTestBench(@PathVariable int id, Model model){
         TestBench testBench = testBenchService.getTestBenchById(id);
+
         model.addAttribute("testBench", testBench);
         return "superAdmin/testBenchDetails";
     }
@@ -208,10 +215,41 @@ public class SuperAdminController {
         return "redirect:/superAdmin/users/" + user.getId();
     }
 
+    @PostMapping("/vehicles/{id}")
+    public String updateVehicle(@PathVariable int id,
+                             @ModelAttribute("vehicle") Vehicle vehicle) {
+        Vehicle existingVehicle = vehicleService.findById(vehicle.getId());
+
+        // Update fields
+        existingVehicle.setBrand(vehicle.getBrand());
+        existingVehicle.setModel(vehicle.getModel());
+        existingVehicle.setChassisNumber(vehicle.getChassisNumber());
+        existingVehicle.setProductionYear(vehicle.getProductionYear());
+        existingVehicle.setVehicleType(vehicle.getVehicleType());
+        existingVehicle.setMotorType(vehicle.getMotorType());
+        existingVehicle.setBikeSize(vehicle.getBikeSize());
+        existingVehicle.setMileage(vehicle.getMileage());
+        existingVehicle.setGearType(vehicle.getGearType());
+        existingVehicle.setBatteryCapacity(vehicle.getBatteryCapacity());
+        existingVehicle.setMaxSupport(vehicle.getMaxSupport());
+        existingVehicle.setEnginePowerMax(vehicle.getEnginePowerMax());
+        existingVehicle.setEnginePowerNominal(vehicle.getEnginePowerNominal());
+        existingVehicle.setEngineTorque(vehicle.getEngineTorque());
+
+        vehicleService.save(existingVehicle);
+        return "redirect:/superAdmin/vehicles/" + vehicle.getId();
+    }
+
     @GetMapping("/users/{id}/delete")
     public String deleteUser(@PathVariable int id){
         userService.deleteUser(id);
-        return "redirect:/superAdmin/dashboard";
+        return "redirect:/superAdmin/employees";
+    }
+
+    @GetMapping("/vehicles/{id}/delete")
+    public String deleteVehicle(@PathVariable int id){
+        vehicleService.delete(id);
+        return "redirect:/superAdmin/vehicles";
     }
 
     @GetMapping("/users/add")
