@@ -64,8 +64,17 @@ VALUES
     ('Brand3', 'Model3', '789GHI', 2021, 'EBIKE', 'Manual', 'SMALL', 800, 'Campagnolo', 600, 6, 200, 150, 35),
     ('Brand4', 'Model4', '101JKL', 2018, 'SCOOTER', 'Gasoline', 'MEDIUM', 1500, 'Shimano', 450, 3, 350, 300, 60),
     ('Brand5', 'Model5', '112MNO', 2023, 'EBIKE', 'Electric', 'LARGE', 400, 'SRAM', 550, 5, 280, 230, 45),
-    ('Brand6', 'Model6', '131PQR', 2022, 'SCOOTER', 'Electric', 'MEDIUM', 600, 'Shimano', 500, 4, 320, 270, 55);
+    ('Brand6', 'Model6', '131PQR', 2022, 'SCOOTER', 'Electric', 'MEDIUM', 600, 'Shimano', 500, 4, 320, 270, 55),
+    ('Brand7', 'Model7', '13KKL', 2024, 'SCOOTER', 'Electric', 'SMALL', 600, 'Shimano', 500, 4, 320, 270, 55);;
 
+
+
+INSERT INTO uservehicles (user_id, vehicle_id)
+VALUES
+    (
+        (SELECT users.user_id FROM users WHERE email = 'bob.brown@example.com'),
+        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '13KKL')
+    );
 INSERT INTO uservehicles (user_id, vehicle_id)
 VALUES
     (

@@ -8,10 +8,16 @@ import java.util.Collection;
 
 
 public class CustomUserDetails extends User {
+    private final int id;
     String name;
-    public CustomUserDetails(String username, String password,String name, Collection<? extends GrantedAuthority> authorities) {
+    public CustomUserDetails(int id,String username, String password,String name, Collection<? extends GrantedAuthority> authorities) {
         super(username, password,authorities);
+        this.id = id;
         this.name = name;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getName() {

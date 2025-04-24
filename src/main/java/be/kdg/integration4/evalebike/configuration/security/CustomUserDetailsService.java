@@ -29,7 +29,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         final List<GrantedAuthority> authorities = new ArrayList<>();
         authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole()));
         System.out.println(authorities);
-        return new CustomUserDetails(user.getEmail(), user.getPassword(), user.getName(),  authorities);
+        return new CustomUserDetails(user.getId(),user.getEmail(), user.getPassword(), user.getName(),  authorities);
     }
 
 }

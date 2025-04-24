@@ -1,9 +1,11 @@
 package be.kdg.integration4.evalebike.repository;
 
 import be.kdg.integration4.evalebike.domain.UserVehicle;
+import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.domain.VehicleType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -35,4 +37,7 @@ public interface UserVehicleRepository extends JpaRepository<UserVehicle, Long> 
 
     void deleteById(int id);
 
+    //Get bikes for the user by user id
+    @Query("SELECT uv.vehicle FROM UserVehicle uv WHERE uv.user.id = :userId")
+    List<Vehicle> findVehiclesByUserId(@Param("userId") int userId);
 }

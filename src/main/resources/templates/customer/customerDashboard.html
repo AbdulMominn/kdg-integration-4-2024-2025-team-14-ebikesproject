@@ -4,65 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Home</title>
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" >
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
     <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
     <link rel="stylesheet" th:href="@{/css/styleCustomer.css}">
-    <!-- Orbitron Font  -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-    <title>Customer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
 </head>
-<body >
+<body style="background: url('/images/CustomerBackground.jpg') no-repeat center center fixed; background-size: cover;">
 
-<div class="MainCustomer d-flex min-vh-100">
-<div th:replace="~{fragments/customerNavbar::customerNavbar}"> </div>
-    <!-- Main content -->
-    <main class="flex-grow-1 d-flex flex-column justify-content-center align-items-center p-4">
-        <h2 class=" text-center mb-4">Welcome! <span class="customername fw-bold fs-2" th:text="${userDetails.name}"></span> OnBoard</h2>
+<div class="MainCustomer d-flex flex-column min-vh-100 text-white">
+    <!-- Navbar -->
+    <nav class="block w-100 fixed" th:replace="~{fragments/customerNavbar::customerNavbar}"></nav>
 
-        <div id="carouselExample" class="carousel slide w-100" style="max-width: 1100px;" data-bs-ride="carousel">
-            <div class="carousel-inner rounded shadow overflow-hidden">
-                <div class="carousel-item active" data-bs-interval="3000">
-                    <img src="/images/carousel1.png" class="d-block w-100" alt="Slide 1">
-                    <div class="carousel-caption d-none d-md-block">
-                        <h1>Ride the Future — Clean, Silent, and Electric.</h1>
-                    </div>
-                </div>
-                <div class="carousel-item" data-bs-interval="3000">
-                    <img src="/images/carousel2.jpg" class="d-block w-100" alt="Slide 2">
-                    <div class="carousel-caption d-none d-md-block">
-                        <h1>Know Your Ride — Track. Analyze. Improve</h1>
-                    </div>
-                </div>
-                <div class="carousel-item" data-bs-interval="3000">
-                    <img src="/images/carousel3.jpg" class="d-block w-100" alt="Slide 3">
-                    <div class="carousel-caption d-none d-md-block">
-                        <h1>Every eBike Tested to Perfection — For Your Peace of Mind</h1>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Controls -->
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-                <span class="carousel-control-next-icon"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
-        <div class="container my-5">
-            <div class="bg-dark text-white text-capitalize p-1 rounded">
-                <h3 class="text-orange mb-3" style=" color: #fd7e14;">Why Choose <span>eVALeBike?</span></h3>
-                <p style="font-family: 'Script MT Bold',cursive; font-size: 1.2rem;">
-                    At <strong>eVALeBike</strong>, we are revolutionizing the eBike experience. Our advanced testing system ensures your eBike meets the highest standards of performance, safety, and sustainability. Whether you're a rider or a retailer, our platform provides detailed insights into your eBike’s health, battery efficiency, and overall ride quality. Embrace the future of mobility with our trusted technology, built for a greener and smarter tomorrow.
-                </p>
-            </div>
-        </div>
-
-    </main>
+    <!-- Welcome header - smaller -->
+    <div class="welcome-section container-fluid text-center">
+        <h2 class="mb-2">Welcome! <span class="customer-welcome" th:text="${userDetails.name}"></span></h2>
     </div>
+
+    <!-- Bike carousel - reduced height -->
+    <div class="container-fluid bike-carousel-container">
+        <div id="bikeCarousel" class="carousel slide h-100" data-bs-ride="carousel" data-bs-interval="8000">
+            <div class="carousel-inner h-100">
+                <div class="carousel-item h-100" th:classappend="${iterStat.index == 0} ? 'active'" th:each="v, iterStat : ${vehicles}">
+                    <div class="row h-100">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6 d-flex align-items-center justify-content-center">
+                            <div class="bike-info-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <h1 class="bike-model" th:text="${v.model}">Model</h1>
+                                        <div class="bike-brand" th:text="${v.brand}">Brand</div>
+                                    </div>
+                                    <div class="size-btn-container">
+                                        <span class="fw-bold me-1">Size:</span>
+                                        <div class="size-badge" th:text="${v.bikeSize}"></div>
+                                    </div>
+                                </div>
+
+                                <div class="bike-specs">
+                                    <div class="bike-specs-grid">
+                                        <div class="spec-item">
+                                            <i class="bi bi-fingerprint"></i>
+                                            <span class="spec-label">Chassis:</span>
+                                            <span th:text="${v.chassisNumber}"></span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <i class="bi bi-calendar-event"></i>
+                                            <span class="spec-label">Year:</span>
+                                            <span th:text="${v.productionYear}"></span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <i class="bi bi-bicycle"></i>
+                                            <span class="spec-label">Type:</span>
+                                            <span th:text="${v.vehicleType}"></span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <i class="bi bi-lightning-charge"></i>
+                                            <span class="spec-label">Motor:</span>
+                                            <span th:text="${v.motorType}"></span>
+                                        </div>
+                                        <div class="spec-item" style="grid-column: span 2;">
+                                            <i class="bi bi-speedometer2"></i>
+                                            <span class="spec-label">Mileage:</span>
+                                            <span th:text="${v.mileage} + ' km'"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center mt-2">
+                                    <a href="/customer/reportDetail" class="btn btn-success report-btn">
+                                        <i class="bi bi-file-earmark-bar-graph me-1"></i>View Report
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel controls - positioned in the middle -->
+            <button class="carousel-control-btn carousel-control-prev" type="button" data-bs-target="#bikeCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-btn carousel-control-next" type="button" data-bs-target="#bikeCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Small footer -->
+
+    <footer class="py-2 text-center position-absolute bottom-0 w-100">
+        <small>&copy; 2025 eVALeBike</small>
+    </footer>
+</div>
+
 </body>
 </html>

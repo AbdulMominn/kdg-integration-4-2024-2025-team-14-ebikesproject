@@ -1,42 +1,61 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CustomerNavbar</title>
-
-  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}" >
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
   <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
   <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
   <link rel="stylesheet" th:href="@{/css/styleCustomer.css}">
+  <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+
 </head>
 <body>
 <header th:fragment="customerNavbar">
+  <nav class="navbar navbar-expand-lg navbar-dark" th:fragment="customerNavbar">
+    <div class="container-fluid p-0">
+      <!-- Brand taking 40% width -->
+      <a class="navbar-brand" href="/customer/customerDashboard" sec:authorize="hasRole('ROLE_CUSTOMER')">
+        <i class="bi bi-lightning-charge-fill me-2"></i>eVALeBike
+      </a>
 
-  <div class=" MainNavbarClass d-none d-md-flex flex-column flex-shrink-0 p-3 text-white bg-black rounded-end-5 navbar-font" style="width: 300px ; height: 100vh">
-    <a  class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_CUSTOMER')" href="/customer/customerDashboard"> <h4 class="logo_sidebar">EVALeBike</h4></a>
-    <ul class="nav nav-pills flex-column mb-auto">
-      <li class="nav-item pb-4 pt-5">
-      <a  href="/customer/customerDashboard" class="nav-link text-white">Customer Dashboard</a>
-      </li>
-      <li class="nav-item pb-4 pt-5">
-        <a href="/customer/reportOverview" sec:authorize="hasRole('ROLE_CUSTOMER')" class="nav-link text-white" >Report Overview</a>
-      </li>
-      <li class="nav-item pb-4 pt-5">
-        <a href="/customer/reportDetail" sec:authorize="hasRole('ROLE_CUSTOMER')" class="nav-link text-white">Report Details</a>
-      </li>
-    </ul>
-    <hr>
-    <div>
-      <a href="#"></a>
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Navigation Items -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link"  href="/customer/customerDashboard" sec:authorize="hasRole('ROLE_CUSTOMER')">
+              <i class="bi bi-bicycle me-1"></i> Bikes
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/customer/reportOverview" sec:authorize="hasRole('ROLE_CUSTOMER')">
+              <i class="bi bi-bar-chart me-1"></i> Report Overview
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"  href="/customer/reportDetail" sec:authorize="hasRole('ROLE_CUSTOMER')">
+              <i class="bi bi-clipboard-data me-1"></i> Report Details
+            </a>
+          </li>
+
+          <li>
+        <!-- Sign Out Button -->
         <form th:action="@{/logout}" method="post">
-          <button type="submit" class="dropdown-item">
-            Sign out <img src="/css/logout.jpg" style="height: 40px; width: 40px"></button>
+          <button type="submit" class="btn btn-sign-out">
+            <i class="bi bi-box-arrow-right me-1"></i> Sign out
+          </button>
         </form>
+          </li>
+        </ul>
+      </div>
     </div>
-
-  </div>
+  </nav>
 </header>
-
 </body>
 </html>
