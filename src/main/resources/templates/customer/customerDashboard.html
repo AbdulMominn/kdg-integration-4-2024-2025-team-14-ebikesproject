@@ -29,17 +29,18 @@
                 <div class="carousel-item h-100" th:classappend="${iterStat.index == 0} ? 'active'" th:each="v, iterStat : ${vehicles}">
                     <div class="row h-100">
                         <div class="col-md-6"></div>
-                        <div class="col-md-6 d-flex align-items-center justify-content-center">
+                        <div class="col-md-6  align-items-center justify-content-center">
                             <div class="bike-info-card">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <div>
                                         <h1 class="bike-model" th:text="${v.model}">Model</h1>
                                         <div class="bike-brand" th:text="${v.brand}">Brand</div>
                                     </div>
-                                    <div class="size-btn-container">
-                                        <span class="fw-bold me-1">Size:</span>
-                                        <div class="size-badge" th:text="${v.bikeSize}"></div>
-                                    </div>
+
+                                </div>
+                                <div class="size-btn-container">
+                                    <span class="fw-bold me-1">Size:</span>
+                                    <div class="size-badge" th:text="${v.bikeSize}"></div>
                                 </div>
 
                                 <div class="bike-specs">
@@ -72,7 +73,7 @@
                                     </div>
                                 </div>
 
-                                <div class="text-center mt-2">
+                                <div class="text-center mt-1 mb-1">
                                     <a href="/customer/reportDetail" class="btn btn-success report-btn">
                                         <i class="bi bi-file-earmark-bar-graph me-1"></i>View Report
                                     </a>
@@ -94,8 +95,7 @@
     </div>
 
     <!-- Small footer -->
-
-    <footer class="py-2 text-center position-absolute bottom-0 w-100">
+    <footer class="py-2 text-center  bottom-0 w-100">
         <small>&copy; 2025 eVALeBike</small>
     </footer>
 </div>

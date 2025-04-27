@@ -18,8 +18,8 @@
 
 .navbar {
     padding: 1rem 2rem;
-    background-color: rgba(0, 0, 0, 0.5) !important;
-    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(1px);
 }
 
 .navbar-brand {
@@ -71,7 +71,7 @@
     border: 2px solid #fff;
     border-radius: 25px;
     padding: 0.5rem 1.25rem;
-    font-weight: 500;
+    font-weight:bold  ;
     color: #fff;
     transition: all 0.3s ease;
 }
@@ -87,6 +87,7 @@
 @media (max-width: 700px) {
     .navbar-brand {
         font-size: 1.5rem;
+        transition: all 0.3s ease;
         width: auto;
     }
 
@@ -106,7 +107,7 @@
     }
 }
 
-/*Customer Main Page */
+/*!*Customer Main Page *!*/
 
  :root {
      --primary-color: #FFA500;
@@ -134,9 +135,9 @@ body {
 .bike-info-card {
     background-color: var(--dark-overlay);
     border-radius: 12px;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(100px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    padding: 1.5rem;
+    padding: 1rem;
     max-height: 70vh;
     overflow-y: auto;
     transition: all 0.3s ease;
@@ -174,13 +175,12 @@ body {
 }
 
 .bike-specs i {
-    width: 16px;
+    width: 8px;
     color: var(--primary-color);
-    margin-right: 1rem;
+    margin-right: 0;
 }
 
 .spec-item {
-    display: flex;
     align-items: center;
 }
 
@@ -196,7 +196,7 @@ body {
 }
 
 .size-badge {
-    display: block;
+    display:block ;
     padding: 0.2rem 0.8rem;
     border: 2px solid #fff;
     border-radius: 20px;
@@ -213,7 +213,7 @@ body {
     font-weight: 600;
     font-size: 0.9rem;
     transition: all 0.3s ease;
-    width: 100%;
+    width: 70%;
 }
 
 .report-btn:hover {
@@ -236,27 +236,28 @@ body {
 }
 
 .carousel-control-prev {
-    left: 15px;
+    left: 10px;
 }
 
 .carousel-control-next {
-    right: 15px;
+    right: 10px;
 }
 
 .welcome-section {
     padding: 0.75rem 0;
-    margin-top: 36px; /* Adjust based on navbar height */
+    margin-top: 10px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 600px) {
     body {
+        margin-right: 40px;
         overflow-x: hidden;
     }
 
     .bike-info-card {
         width: 90%;
-        margin: 40px auto;
-        padding: 1rem;
+        margin: 20px ;
+        padding: .5rem;
         box-sizing: border-box;
         word-wrap: break-word;
         overflow-wrap: break-word;
