@@ -16,7 +16,7 @@
     <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
 
     <link rel="stylesheet" href="/css/styleTechnician.css">
-    <script src="/js/index.js"></script>
+    <script src="/js/techHome.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
@@ -36,9 +36,20 @@
 
     <div class=" p-4 w-100">
         <h2 >Welcome!  <span th:text="${userDetails.name}"></span> </h2>
-        <p class="p-4">You can Test the bike, here and see their live data. Before you proceed, you need to go the  <a class="link-light link-opacity-25-hover link-underline-opacity-0 " href="/technician/dashboard">Customer & Bike Page.</a>
+        <p class="p-4">You can Test the bike, here and see their live data. Before you proceed, you need to go the  <a class="link-light link-opacity-25-hover link-underline-opacity-0 " href="/technician/registerCustomer">Customer Page.</a>
             <br>Add all the initial details to start testing the bike. In case of any technical issue contact the Super Admin.</p>
+
+        <div class="">
+            <form>
+                <div class="custom-file">
+                    <input type="file" class="custom-file-input" id="customFile">
+                    <label class="custom-file-label" for="customFile">Choose file</label>
+                </div>
+            </form>
+        </div>
     </div>
+
+
 
 </div>
 </body>
