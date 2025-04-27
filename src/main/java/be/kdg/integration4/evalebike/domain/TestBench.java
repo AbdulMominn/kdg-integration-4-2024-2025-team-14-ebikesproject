@@ -42,6 +42,8 @@ public class TestBench {
         this.vehicle = vehicle;
     }
 
+
+
     public String getLocation() {
         return location;
     }

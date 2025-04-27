@@ -29,10 +29,15 @@ public class Test {
     @JoinColumn(name = "testbench_id", nullable = false)
     private TestBench testbench;
 
+
+    @OneToOne(mappedBy = "test", cascade = CascadeType.ALL)
+    private TestReport testReport;
+
+
     public Test() {
     }
 
-    public Test(int id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, TestType testType, Status status, TestBench testbench) {
+    public Test(int id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, TestType testType, Status status, TestBench testbench, TestReport testReport) {
         this.id = id;
         this.externalTestId = externalTestId;
         this.startTimestamp = startTimestamp;
@@ -40,6 +45,15 @@ public class Test {
         this.testType = testType;
         this.status = status;
         this.testbench = testbench;
+        this.testReport = testReport;
+    }
+
+    public TestReport getTestReport() {
+        return testReport;
+    }
+
+    public void setTestReport(TestReport testReport) {
+        this.testReport = testReport;
     }
 
     public TestType getTestType() {
