@@ -20,9 +20,10 @@ public class TestBench {
     @OneToMany(mappedBy = "testbench")
     private List<Test> test = new ArrayList<>();
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
 
     @OneToOne
     @JoinColumn(name = "vehicle_id")

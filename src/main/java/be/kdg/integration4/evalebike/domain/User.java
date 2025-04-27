@@ -23,8 +23,8 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Roles role;
 
-    @OneToOne(mappedBy = "user", orphanRemoval = true)
-    private TestBench testBench;
+    @OneToMany(mappedBy = "user", orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<TestBench> testBenches = new ArrayList<>();
 
     @OneToMany(mappedBy = "user",orphanRemoval = true, fetch = FetchType.LAZY)
     private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
@@ -32,8 +32,7 @@ public class User {
     public User() {
     }
 
-
-    public User(int id, String name, String email, String phoneNumber, String address, String password, Roles role, TestBench testBench, List<UserVehicle> userVehicles) {
+    public User(int id, String name, String email, String phoneNumber, String address, String password, Roles role, List<TestBench> testBenches, List<UserVehicle> userVehicles) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -41,16 +40,16 @@ public class User {
         this.address = address;
         this.password = password;
         this.role = role;
-        this.testBench = testBench;
+        this.testBenches = testBenches;
         this.userVehicles = userVehicles;
     }
 
-    public TestBench getTestBench() {
-        return testBench;
+    public List<TestBench> getTestBenches() {
+        return testBenches;
     }
 
-    public void setTestBench(TestBench testBench) {
-        this.testBench = testBench;
+    public void setTestBenches(List<TestBench> testBenches) {
+        this.testBenches = testBenches;
     }
 
     public List<UserVehicle> getUserVehicles() {
@@ -120,14 +119,14 @@ public class User {
     @Override
     public String toString() {
         return "User{" +
-                "address='" + address + '\'' +
-                ", id=" + id +
+                "id=" + id +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
+                ", address='" + address + '\'' +
                 ", password='" + password + '\'' +
                 ", role=" + role +
-                ", testBench=" + testBench +
+                ", testBenches=" + testBenches +
                 ", userVehicles=" + userVehicles +
                 '}';
     }
