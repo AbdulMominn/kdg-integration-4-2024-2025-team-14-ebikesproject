@@ -41,7 +41,7 @@
             <li class="nav-item pb-4 pt-5" sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/home" class="nav-link text-white" aria-current="page">Home</a>
             </li>
-            <li class="nav-item" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+            <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/registerCustomer" class="nav-link text-white ">Customers</a>
             </li>
             <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
@@ -59,7 +59,7 @@
             <li class="nav-item pb-4 pt-5" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
                 <a href="/admin/dashboard" class="nav-link text-white" aria-current="page">Home</a>
             </li>
-            <li class="nav-item" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
+            <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
                 <a href="/admin/testbenchusers" class="nav-link text-white ">TestBench-Users</a>
             </li>
             <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
