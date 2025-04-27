@@ -32,7 +32,7 @@ public class UserService {
                 .forEach( v -> {
                     v.getVehicle().getModel();
                 });
-        user.getTestBench();
+        user.getTestBenches();
 
         return user;
     }
@@ -64,7 +64,7 @@ public class UserService {
                     .forEach( v -> {
                         v.getVehicle().getModel();
                     });
-            u.getTestBench();
+            u.getTestBenches();
         });
         return users;
     }
@@ -90,7 +90,7 @@ public class UserService {
                     .forEach( v -> {
                         v.getVehicle().getModel();
                     });
-            u.getTestBench();
+            u.getTestBenches();
         });
         return users;
     }
@@ -103,7 +103,7 @@ public class UserService {
                     .forEach( v -> {
                         v.getVehicle().getModel();
                     });
-            u.getTestBench();
+            u.getTestBenches();
         });
         return users;
     }
@@ -117,7 +117,7 @@ public class UserService {
                     .forEach( v -> {
                         v.getVehicle().getModel();
                     });
-            u.getTestBench();
+            u.getTestBenches();
         });
         return users;
     }

@@ -82,7 +82,7 @@ public class AdminController {
         var testbench = testBenchService.getTestBenchById(testBenchId);
         testbench.setUser(technician);
         testBenchService.save(testbench);
-        technician.setTestBench(testbench);
+//        technician.setTestBenches();
         System.out.println(technician);
 
         userService.save(technician);
