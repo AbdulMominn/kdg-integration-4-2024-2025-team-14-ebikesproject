@@ -1,6 +1,5 @@
 package be.kdg.integration4.evalebike.service;
 
-
 import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.api.dtos.StartTestDto;
 import be.kdg.integration4.evalebike.presentation.controller.api.dtos.TestDto;
@@ -8,6 +7,8 @@ import be.kdg.integration4.evalebike.repository.TestBenchRepository;
 import be.kdg.integration4.evalebike.repository.TestRepository;
 import be.kdg.integration4.evalebike.repository.UserRepository;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
@@ -18,12 +19,9 @@ import org.springframework.web.client.RestTemplate;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Service
 public class TestService {
-
     private static final Logger logger = LoggerFactory.getLogger(TestService.class);
 
     private final RestTemplate restTemplate;
@@ -32,7 +30,16 @@ public class TestService {
     private final UserRepository userRepository;
     private final TestBenchRepository testBenchRepository;
 
-    public TestService(RestTemplate restTemplate, TestRepository testRepository, VehicleRepository vehicleRepository, UserRepository userRepository, TestBenchRepository testBenchRepository) {
+    @Value("${api.key}")
+    private String apiKey;
+
+    private static final String API_URL = "https://testbench.raoul.dev/api/test";
+
+    public TestService(RestTemplate restTemplate,
+                       TestRepository testRepository,
+                       VehicleRepository vehicleRepository,
+                       UserRepository userRepository,
+                       TestBenchRepository testBenchRepository) {
         this.restTemplate = restTemplate;
         this.testRepository = testRepository;
         this.vehicleRepository = vehicleRepository;
@@ -40,31 +47,24 @@ public class TestService {
         this.testBenchRepository = testBenchRepository;
     }
 
-    @Value("${testbench.api.key}")
-    private String apiKey;
-
-    private final String API_URL= "https://testbench.raoul.dev/api/test";
-
-    /// TestRequestDTO ----------->  StartTestDto
-    /// TestResponseDTO ------------> TestDto
-
-
     @Transactional
-    public TestDto startTest(int vehicleId, int customerId,
-                             StartTestDto startTestDto) {
+    public TestDto startTest(int vehicleId, int customerId, StartTestDto startTestDto) {
         Vehicle vehicle = vehicleRepository.findById(vehicleId);
+        if (vehicle == null) throw new RuntimeException("Vehicle not found");
 
-        if (vehicle == null) {
-            throw new RuntimeException("Vehicle not found");
-        }
-         User user = userRepository.findById(customerId)
+        User user = userRepository.findById(customerId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // Find the testbench for this user and vehicle
-        TestBench testBench = testBenchRepository.findByUser_IdAndVehicle_Id(customerId,vehicleId)
-                .orElseThrow(() -> new RuntimeException("TestBench not found"));
+        TestBench testBench = testBenchRepository.findByUser_IdAndVehicle_Id(customerId, vehicleId)
+                .orElseGet(() -> {
+                    logger.warn("No existing test bench found. Creating new one...");
+                    TestBench newBench = new TestBench();
+                    newBench.setUser(user);
+                    newBench.setVehicle(vehicle);
+                    return testBenchRepository.save(newBench);
+                });
 
-        StartTestDto requestDTO = new StartTestDto(
+        StartTestDto requestDto = new StartTestDto(
                 startTestDto.type(),
                 vehicle.getBatteryCapacity(),
                 vehicle.getMaxSupport(),
@@ -73,23 +73,24 @@ public class TestService {
                 vehicle.getEngineTorque()
         );
 
-        logger.debug("Starting test: {}", requestDTO);
+        logger.debug("Sending test start request: {}", requestDto);
 
         HttpHeaders headers = new HttpHeaders();
-        headers.set("X-API-KEY", apiKey);
+        headers.set("X-Api-Key", apiKey);
+
         ResponseEntity<TestDto> response = restTemplate.exchange(
                 API_URL,
                 HttpMethod.POST,
-                new HttpEntity<>(requestDTO,headers),
+                new HttpEntity<>(requestDto, headers),
                 TestDto.class
         );
 
         if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null || response.getBody().id() == null) {
-            throw new RuntimeException("Failed to start test on test bench");
+            throw new RuntimeException("Failed to start test on the test bench");
         }
 
-        String externalId= response.getBody().id();
-        logger.debug("Test Started with ID: {}", externalId);
+        String externalId = response.getBody().id();
+        logger.info("Test started with external ID: {}", externalId);
 
         Test test = new Test();
         test.setTestbench(testBench);
@@ -98,76 +99,68 @@ public class TestService {
         test.setStatus(Status.PENDING);
         test.setExternalTestId(externalId);
 
-        Test savedTest= testRepository.save(test);
+        Test savedTest = testRepository.save(test);
 
-        // Start polling for test status in the background
         startPollingTestStatus(savedTest);
+
         return response.getBody();
     }
-
-    //Poll the test status every few seconds
 
     private void startPollingTestStatus(Test test) {
         new Thread(() -> {
             try {
                 while (true) {
-                    // Get the test status (you can call your external API here)
                     TestDto testStatus = getTestStatus(test.getExternalTestId());
 
-                    if (testStatus != null && "COMPLETED".equals(testStatus.state())) {
-                        // Update test status in the database once it's completed
+                    if (testStatus != null && "COMPLETED".equalsIgnoreCase(testStatus.state())) {
                         updateTestStatusInDb(test.getExternalTestId(), Status.COMPLETED);
                         logger.info("Test {} completed.", test.getExternalTestId());
 
-                        // Once completed, retrieve the report
                         downloadTestReport(test.getExternalTestId());
                         break;
                     } else {
-                        logger.info("Test {} is still in progress...", test.getExternalTestId());
-                        Thread.sleep(5000); // Poll every 5 seconds
+                        logger.debug("Test {} still in progress...", test.getExternalTestId());
+                        Thread.sleep(5000);
                     }
                 }
             } catch (InterruptedException e) {
-                // Handle interruption gracefully
                 Thread.currentThread().interrupt();
-                logger.error("Polling was interrupted while waiting for test to finish: {}", e.getMessage());
+                logger.error("Polling interrupted: {}", e.getMessage());
             } catch (Exception e) {
-                // Log any other unexpected errors
-                logger.error("Error while waiting for test to finish: {}", e.getMessage());
+                logger.error("Error while polling test status: {}", e.getMessage());
             }
         }).start();
     }
 
-
-    // Get the current status of the test from the external API
-    public TestDto getTestStatus(String externalId) {
+    public TestDto getTestStatus(String testId) {
         HttpHeaders headers = new HttpHeaders();
-        headers.set("X-API-KEY", apiKey);
+        headers.set("X-Api-Key", apiKey);
+
         ResponseEntity<TestDto> response = restTemplate.exchange(
-                API_URL+"/{testId}",
+                API_URL + "/{testId}",
                 HttpMethod.GET,
                 new HttpEntity<>(headers),
                 TestDto.class,
-                externalId
+                testId
         );
+
         return response.getBody();
     }
 
-
-    // Update the status of the test in the database
     private void updateTestStatusInDb(String testId, Status status) {
-        Test test = testRepository.findByExternalTestId(testId).orElseThrow(() -> new RuntimeException("Test not found"));
+        Test test = testRepository.findByExternalTestId(testId)
+                .orElseThrow(() -> new RuntimeException("Test not found in database"));
         test.setStatus(status);
         test.setEndTimestamp(Timestamp.valueOf(LocalDateTime.now()));
         testRepository.save(test);
     }
 
-    // Download the test report (CSV) from the external test bench API
     public ResponseEntity<Resource> downloadTestReport(String testId) {
         HttpHeaders headers = new HttpHeaders();
-        headers.set("X-API-KEY", apiKey);
-        byte[] csv= restTemplate.exchange(
-                API_URL+"/"+testId+"/report",
+        headers.set("X-Api-Key", apiKey);
+
+        byte[] csv = restTemplate.exchange(
+                API_URL + "/" + testId + "/report",
                 HttpMethod.GET,
                 new HttpEntity<>(headers),
                 byte[].class

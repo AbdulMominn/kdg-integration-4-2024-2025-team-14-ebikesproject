@@ -70,7 +70,7 @@
 
 
     <!-- Modal -->
-    <form th:action="@{/technician/testCheckPage}" th:object="${activationData}" method="post">
+    <form id="startTestForm" th:action="@{/technician/testCheckPage}" th:object="${activationData}" method="post">
     <div class="modal  fade" id="activationModal"  data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content bg-dark">

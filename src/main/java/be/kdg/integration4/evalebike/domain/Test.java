@@ -18,37 +18,12 @@ public class Test {
     private String  externalTestId;
     private Timestamp startTimestamp;
     private Timestamp endTimestamp;
-    private double batteryVoltage;
-    private int batteryCurrent;
-    private double batteryCapacity;
-    private double batteryTemperatureCelsius;
-    private double chargeStatus;
-    private double assistanceLevel;
-    private double torqueCrankNm;
-    private double bikeWheelSpeedKmh;
-    private int cadanceRpm;
-    private int engineRpm;
-    private double enginePowerWatt;
-    private double  wheelPowerWattt;
-    private double rollTorque;
-    private double loadcellN;
-    private double rollHz;
-    private double horizontalInclination;
-    private double verticlalInclination;
-
-    private int loadPower;
-
     @Enumerated(EnumType.STRING)
     private TestType testType;
 
     @Enumerated(EnumType.STRING)
     private Status status;
 
-
-
-//    private String statusPlug;
-    @Column(name = "statusPlug")
-    private Boolean statusPlug;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "testbench_id", nullable = false)
@@ -57,33 +32,30 @@ public class Test {
     public Test() {
     }
 
-    public Test(int id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, double batteryVoltage, int batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, double chargeStatus, double assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, int cadanceRpm, int engineRpm, double enginePowerWatt, double wheelPowerWattt, double rollTorque, double loadcellN, double rollHz, double horizontalInclination, double verticlalInclination, int loadPower, TestType testType, Status status, Boolean statusPlug, TestBench testbench) {
+    public Test(int id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, TestType testType, Status status, TestBench testbench) {
         this.id = id;
         this.externalTestId = externalTestId;
         this.startTimestamp = startTimestamp;
         this.endTimestamp = endTimestamp;
-        this.batteryVoltage = batteryVoltage;
-        this.batteryCurrent = batteryCurrent;
-        this.batteryCapacity = batteryCapacity;
-        this.batteryTemperatureCelsius = batteryTemperatureCelsius;
-        this.chargeStatus = chargeStatus;
-        this.assistanceLevel = assistanceLevel;
-        this.torqueCrankNm = torqueCrankNm;
-        this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
-        this.cadanceRpm = cadanceRpm;
-        this.engineRpm = engineRpm;
-        this.enginePowerWatt = enginePowerWatt;
-        this.wheelPowerWattt = wheelPowerWattt;
-        this.rollTorque = rollTorque;
-        this.loadcellN = loadcellN;
-        this.rollHz = rollHz;
-        this.horizontalInclination = horizontalInclination;
-        this.verticlalInclination = verticlalInclination;
-        this.loadPower = loadPower;
         this.testType = testType;
         this.status = status;
-        this.statusPlug = statusPlug;
         this.testbench = testbench;
+    }
+
+    public TestType getTestType() {
+        return testType;
+    }
+
+    public void setTestType(TestType testType) {
+        this.testType = testType;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
     }
 
     public int getId() {
@@ -116,174 +88,6 @@ public class Test {
 
     public void setEndTimestamp(Timestamp endTimestamp) {
         this.endTimestamp = endTimestamp;
-    }
-
-    public double getBatteryVoltage() {
-        return batteryVoltage;
-    }
-
-    public void setBatteryVoltage(double batteryVoltage) {
-        this.batteryVoltage = batteryVoltage;
-    }
-
-    public int getBatteryCurrent() {
-        return batteryCurrent;
-    }
-
-    public void setBatteryCurrent(int batteryCurrent) {
-        this.batteryCurrent = batteryCurrent;
-    }
-
-    public double getBatteryCapacity() {
-        return batteryCapacity;
-    }
-
-    public void setBatteryCapacity(double batteryCapacity) {
-        this.batteryCapacity = batteryCapacity;
-    }
-
-    public double getBatteryTemperatureCelsius() {
-        return batteryTemperatureCelsius;
-    }
-
-    public void setBatteryTemperatureCelsius(double batteryTemperatureCelsius) {
-        this.batteryTemperatureCelsius = batteryTemperatureCelsius;
-    }
-
-    public double getChargeStatus() {
-        return chargeStatus;
-    }
-
-    public void setChargeStatus(double chargeStatus) {
-        this.chargeStatus = chargeStatus;
-    }
-
-    public double getAssistanceLevel() {
-        return assistanceLevel;
-    }
-
-    public void setAssistanceLevel(double assistanceLevel) {
-        this.assistanceLevel = assistanceLevel;
-    }
-
-    public double getTorqueCrankNm() {
-        return torqueCrankNm;
-    }
-
-    public void setTorqueCrankNm(double torqueCrankNm) {
-        this.torqueCrankNm = torqueCrankNm;
-    }
-
-    public double getBikeWheelSpeedKmh() {
-        return bikeWheelSpeedKmh;
-    }
-
-    public void setBikeWheelSpeedKmh(double bikeWheelSpeedKmh) {
-        this.bikeWheelSpeedKmh = bikeWheelSpeedKmh;
-    }
-
-    public int getCadanceRpm() {
-        return cadanceRpm;
-    }
-
-    public void setCadanceRpm(int cadanceRpm) {
-        this.cadanceRpm = cadanceRpm;
-    }
-
-    public int getEngineRpm() {
-        return engineRpm;
-    }
-
-    public void setEngineRpm(int engineRpm) {
-        this.engineRpm = engineRpm;
-    }
-
-    public double getEnginePowerWatt() {
-        return enginePowerWatt;
-    }
-
-    public void setEnginePowerWatt(double enginePowerWatt) {
-        this.enginePowerWatt = enginePowerWatt;
-    }
-
-    public double getWheelPowerWattt() {
-        return wheelPowerWattt;
-    }
-
-    public void setWheelPowerWattt(double wheelPowerWattt) {
-        this.wheelPowerWattt = wheelPowerWattt;
-    }
-
-    public double getRollTorque() {
-        return rollTorque;
-    }
-
-    public void setRollTorque(double rollTorque) {
-        this.rollTorque = rollTorque;
-    }
-
-    public double getLoadcellN() {
-        return loadcellN;
-    }
-
-    public void setLoadcellN(double loadcellN) {
-        this.loadcellN = loadcellN;
-    }
-
-    public double getRollHz() {
-        return rollHz;
-    }
-
-    public void setRollHz(double rollHz) {
-        this.rollHz = rollHz;
-    }
-
-    public double getHorizontalInclination() {
-        return horizontalInclination;
-    }
-
-    public void setHorizontalInclination(double horizontalInclination) {
-        this.horizontalInclination = horizontalInclination;
-    }
-
-    public double getVerticlalInclination() {
-        return verticlalInclination;
-    }
-
-    public void setVerticlalInclination(double verticlalInclination) {
-        this.verticlalInclination = verticlalInclination;
-    }
-
-    public int getLoadPower() {
-        return loadPower;
-    }
-
-    public void setLoadPower(int loadPower) {
-        this.loadPower = loadPower;
-    }
-
-    public TestType getTestType() {
-        return testType;
-    }
-
-    public void setTestType(TestType testType) {
-        this.testType = testType;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
-    public Boolean getStatusPlug() {
-        return statusPlug;
-    }
-
-    public void setStatusPlug(Boolean statusPlug) {
-        this.statusPlug = statusPlug;
     }
 
     public TestBench getTestbench() {

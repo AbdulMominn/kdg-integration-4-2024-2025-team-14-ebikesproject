@@ -1,74 +1,48 @@
-// document.addEventListener('DOMContentLoaded', function () {
-//     const checkboxes = document.querySelectorAll('.form-check-input');
-//     const activateBtn = document.getElementById('activateTestBtn');
-//     const modalElement = document.getElementById('activationModal');
-//
-//     // ✅ Use the Bootstrap Modal class safely
-//     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
-//
-//     function validateChecklist() {
-//         const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-//         activateBtn.style.display = allChecked ? 'inline-block' : 'none';
-//     }
-//
-//     checkboxes.forEach(cb => cb.addEventListener('change', validateChecklist));
-//
-//     activateBtn.addEventListener('click', () => {
-//         modal.show();
-//     });
-// });
-// //
 let selectedBikeDetails = {};
 
 // Store selected bike details globally
 async function loadBikeDetails() {
-    let bikeId = document.getElementById("BikeOptions").value;
+    const bikeId = document.getElementById("BikeOptions").value;
     if (!bikeId) {
         console.warn("No bike selected");
         return;
     }
+
+    // Show loading message while fetching data
+    document.getElementById("statusMessage").textContent = "Loading bike details...";
     try {
         const response = await fetch(`/api/bikes/${bikeId}`);
         if (!response.ok) {
             throw new Error("Network response was not ok: " + response.status);
         }
-        selectedBikeDetails = await response.json(); // Store details globally
+        selectedBikeDetails = await response.json();
         console.log("Bike details stored:", selectedBikeDetails);
+        document.getElementById("statusMessage").textContent = ""; // Clear message
     } catch (error) {
         console.error("Error loading bike details:", error);
+        document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
     }
 }
 
 document.addEventListener('DOMContentLoaded', function () {
     const checkboxes = document.querySelectorAll('.form-check-input');
-    const activateBtn = document.getElementById('activateTestBtn');
+    const activateBtn = document.getElementById("activateTestBtn");
     const modalElement = document.getElementById('activationModal');
-
-    // Use the Bootstrap Modal class safely
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
 
-    // Validate checklist
     function validateChecklist() {
         const allChecked = Array.from(checkboxes).every(cb => cb.checked);
         activateBtn.style.display = allChecked ? 'inline-block' : 'none';
     }
 
-    // Listen for checkbox changes
     checkboxes.forEach(cb => cb.addEventListener('change', validateChecklist));
+    activateBtn.addEventListener('click', () => modal.show());
 
-    // Open modal when "Start Test" button is clicked
-    activateBtn.addEventListener('click', () => {
-        modal.show();
-    });
-
-    // Load bike details when bike is selected
     document.getElementById("BikeOptions").addEventListener("change", loadBikeDetails);
-
-    // Start test on form submit
     document.getElementById("startTestForm").addEventListener('submit', startTest);
 });
 
-// Start test function
+// Start test
 async function startTest(event) {
     event.preventDefault();
 
@@ -109,6 +83,9 @@ async function startTest(event) {
         document.getElementById("progressBar").style.display = 'block';
 
         await startPolling(testId);
+
+        // Optional: Reset form after starting
+        document.getElementById("startTestForm").reset();
     } catch (error) {
         document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
     } finally {
@@ -117,73 +94,63 @@ async function startTest(event) {
     }
 }
 
-// Polling function to monitor test progress
+// Polling test status
 async function startPolling(testId) {
     const startTime = Date.now();
+    const progressBar = document.getElementById("progressBar");
+    const progressBarInner = document.getElementById("progressBarInner");
+    const statusMessage = document.getElementById("statusMessage");
 
     const timerInterval = setInterval(async () => {
         try {
             const response = await fetch(`/api/test/${testId}`);
-
-            if (!response.ok) {
-                throw new Error('Failed to fetch test status');
-            }
+            if (!response.ok) throw new Error('Failed to fetch test status');
 
             const status = await response.json();
+            if (!status.state) throw new Error('Test status is missing state');
 
-            // Ensure the response has a 'state' property
-            if (!status.state) {
-                throw new Error('Test status is missing state');
-            }
-
-            // Get the elapsed time since the test started
             const elapsed = Math.floor((Date.now() - startTime) / 1000);
-
             let progress = 0;
 
-            // Calculate progress if the test is still in progress
             if (status.state === 'IN_PROGRESS') {
-                // Use elapsed time to show progress, adjust this logic if the test takes longer or shorter
-                progress = Math.min(elapsed / 100, 100);  // Assuming test duration is around 100 seconds
+                progress = Math.min(elapsed, 100); // Limit progress to 100%
             } else if (status.state === 'COMPLETED') {
-                progress = 100;  // Set progress to 100 when completed
+                progress = 100;
             }
 
-            // Show the progress bar if it was hidden before
-            if (document.getElementById("progressBar").style.display === "none") {
-                document.getElementById("progressBar").style.display = "block";
+            if (progressBar.style.display === "none") {
+                progressBar.style.display = "block";
             }
 
-            // Update the progress bar with the new value
-            document.getElementById("progressBarInner").style.width = `${progress}%`;
-            document.getElementById("statusMessage").textContent = `Test running for ${elapsed} seconds - Status: ${status.state}`;
+            if (progressBarInner) {
+                progressBarInner.style.width = `${progress}%`;
+            }
 
-            // If the test is completed, stop polling and download the report
+            statusMessage.textContent = `Test running for ${elapsed} seconds - Status: ${status.state}`;
+
             if (status.state === 'COMPLETED') {
                 clearInterval(timerInterval);
+                statusMessage.textContent = "Test completed! Downloading report...";
                 await downloadReport(testId);
             }
         } catch (error) {
-            // Stop the polling interval and show the error message
             clearInterval(timerInterval);
-            document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
+            statusMessage.textContent = `Error: ${error.message}`;
         }
-    }, 3000);  // Poll every 3 seconds
+    }, 3000); // Poll every 3 seconds
 }
 
-// Download report after test completion
+// Download report
 async function downloadReport(testId) {
     try {
         const response = await fetch(`/api/test/${testId}/report`);
-        if (!response.ok) {
-            throw new Error('Failed to download report');
-        }
+        if (!response.ok) throw new Error('Failed to download report');
 
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'report.csv';
+        a.download = `test-report-${testId}.csv`;
         document.body.appendChild(a);
         a.click();
         window.URL.revokeObjectURL(url);

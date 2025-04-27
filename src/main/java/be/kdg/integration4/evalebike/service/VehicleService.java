@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebike.service;
 import be.kdg.integration4.evalebike.domain.BikeSize;
 import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.domain.VehicleType;
+import be.kdg.integration4.evalebike.presentation.controller.api.dtos.BikeDTO;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
@@ -88,5 +89,21 @@ public class VehicleService {
             });});
 
         return vehicles;
+    }
+
+    @Transactional
+    public BikeDTO getVehicleById(int id) {
+        Vehicle vehicle = vehicleRepository.findById(id);
+
+        //Manually map Bike entity to BikeDTO
+        BikeDTO bikeDTO = new BikeDTO();
+        bikeDTO.setId(vehicle.getId());
+        bikeDTO.setBrand(vehicle.getBrand());
+        bikeDTO.setBatteryCapacity(vehicle.getBatteryCapacity());
+        bikeDTO.setMaxSupport(vehicle.getMaxSupport());
+        bikeDTO.setEnginePowerMax(vehicle.getEnginePowerMax());
+        bikeDTO.setEnginePowerNominal(vehicle.getEnginePowerNominal());
+        bikeDTO.setEngineTorque(vehicle.getEngineTorque());
+        return bikeDTO;
     }
 }
