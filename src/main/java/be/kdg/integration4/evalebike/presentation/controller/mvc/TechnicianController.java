@@ -6,6 +6,7 @@ import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.BikeV
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.TestActivationViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
+import be.kdg.integration4.evalebike.service.TestBenchService;
 import be.kdg.integration4.evalebike.service.UserService;
 import be.kdg.integration4.evalebike.service.UserVehicleService;
 import be.kdg.integration4.evalebike.service.VehicleService;
@@ -29,13 +30,15 @@ public class TechnicianController {
     private static final Logger logger = LoggerFactory.getLogger(TechnicianController.class);  // Logger instance
     private final UserVehicleService userVehicleService;
     private final VehicleRepository vehicleRepository;
+    private final TestBenchService testBenchService;
 
 
-    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository) {
+    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestBenchService testBenchService) {
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
         this.vehicleRepository = vehicleRepository;
+        this.testBenchService = testBenchService;
     }
 
     @GetMapping("/home")
@@ -58,6 +61,7 @@ public class TechnicianController {
         model.addAttribute("bikes", vehicles);
         model.addAttribute("testTypes", TestType.values());
         model.addAttribute("activationData", new TestActivationViewModel());
+        model.addAttribute("TestBenches", testBenchService.getAllTestBenches());
         logger.debug("Attributes loaded: {}", model);
         return "technician/testCheckPage";
     }

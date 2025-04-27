@@ -97,6 +97,12 @@
                            <option th:each="type : ${testTypes}" th:value="${type.name}" th:text="${type.name}"></option>
                         </select>
                     </div>
+                    <div class="input-group mb-3">
+                        <label class="input-group-text" for="TestBench">Test Bench</label>
+                        <select class="form-select text-white" id="TestBench" th:field="*{testBench}">
+                            <option th:each="bench : ${TestBenches}" th:value="${bench.id}" th:text="${bench.id}"></option>
+                        </select>
+                    </div>
                 </div>
                 <div class="mt-4 text-center">
                     <p id="statusMessage" class="text-white">Test status will be displayed here.</p>

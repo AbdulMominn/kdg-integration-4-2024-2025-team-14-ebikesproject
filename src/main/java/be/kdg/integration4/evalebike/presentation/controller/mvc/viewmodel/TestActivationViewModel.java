@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel;
 
+import be.kdg.integration4.evalebike.domain.TestBench;
 import be.kdg.integration4.evalebike.domain.TestType;
 import jakarta.validation.constraints.NotNull;
 
@@ -11,6 +12,16 @@ public class TestActivationViewModel {
     private int bikeId;
     @NotNull
     private TestType testType;
+    @NotNull
+    private TestBench testBench;
+
+    public TestBench getTestBench() {
+        return testBench;
+    }
+
+    public void setTestBench(TestBench testBench) {
+        this.testBench = testBench;
+    }
 
     public int getCustomerId() {
         return customerId;
