@@ -14,9 +14,7 @@ public class UserVehicle {
     @Column(name = "uservehicle_id")
     private int id;
     private int mileage;
-    private int productionYear;
     private String chassisNumber;
-
 
     @ManyToOne(optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name="user_id",nullable=false)
@@ -32,10 +30,9 @@ public class UserVehicle {
     public UserVehicle() {
     }
 
-    public UserVehicle(int id, int mileage, int productionYear, String chassisNumber, User user, Vehicle vehicle) {
+    public UserVehicle(int id, int mileage,String chassisNumber, User user, Vehicle vehicle) {
         this.id = id;
         this.mileage = mileage;
-        this.productionYear = productionYear;
         this.chassisNumber = chassisNumber;
         this.user = user;
         this.vehicle = vehicle;
@@ -73,14 +70,6 @@ public class UserVehicle {
         this.mileage = mileage;
     }
 
-    public int getProductionYear() {
-        return productionYear;
-    }
-
-    public void setProductionYear(int productionYear) {
-        this.productionYear = productionYear;
-    }
-
     public String getChassisNumber() {
         return chassisNumber;
     }
@@ -94,7 +83,6 @@ public class UserVehicle {
         return "UserVehicle{" +
                 "id=" + id +
                 ", mileage=" + mileage +
-                ", productionYear=" + productionYear +
                 ", chassisNumber='" + chassisNumber + '\'' +
                 ", user=" + user +
                 ", vehicle=" + vehicle +

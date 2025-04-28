@@ -3,7 +3,6 @@ package be.kdg.integration4.evalebike.presentation.controller.mvc;
 import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.service.TestBenchService;
 import be.kdg.integration4.evalebike.service.UserService;
-import be.kdg.integration4.evalebike.service.UserVehicleService;
 import be.kdg.integration4.evalebike.service.VehicleService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,12 +19,10 @@ import java.util.List;
 @PreAuthorize("hasRole('SUPERADMIN')")
 public class SuperAdminController {
     private static final Logger logger = LoggerFactory.getLogger(SuperAdminController.class);
-
     private final UserService userService;
     private final VehicleService vehicleService;
     private final TestBenchService testBenchService;
     private final BCryptPasswordEncoder passwordEncoder;
-
     public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService,
                                 BCryptPasswordEncoder passwordEncoder) {
         this.userService = userService;
@@ -41,22 +38,17 @@ public class SuperAdminController {
                                           @RequestParam(required = false) String phone,
                                           @RequestParam(required = false) String address,
                                           @RequestParam(required = false) String role,
-
                                           @RequestParam(required = false) String vehId,
                                           @RequestParam(required = false) String vehModel,
                                           @RequestParam(required = false) String brand,
                                           @RequestParam(required = false) String vehicleType,
                                           @RequestParam(required = false) String bikeUserId,
-
                                           @RequestParam(required = false) Integer mileage,
                                           @RequestParam(required = false) String chassisNumber,
                                           @RequestParam(required = false) String motorType,
                                           @RequestParam(required = false) String testBenchId,
-
                                           @RequestParam(required = false, defaultValue = "Users") String currentCategory,
-
                                           Model model) {
-
         List <User> users = userService.findUserByEverything(
                 userId == null || userId.isEmpty() ? null : Integer.parseInt(userId),
                 userName, email, phone, address,
@@ -95,14 +87,11 @@ public class SuperAdminController {
                                 @RequestParam(required = false) String address,
                                 @RequestParam(required = false) String role,
                                 Model model){
-
         Roles roles = Roles.CUSTOMER;
-
         List <User> users = userService.findUserByEverything(
                 userId == null || userId.isEmpty() ? null : Integer.parseInt(userId),
                 userName, email, phone, address,
                 role == null || role.isEmpty() ? roles : Roles.valueOf(role));
-
         model.addAttribute("users", users);
         return "superAdmin/customers";
     }
@@ -115,7 +104,6 @@ public class SuperAdminController {
                                @RequestParam(required = false) String vehicleType,
                                @RequestParam(required = false) String bikeSize,
                                @RequestParam(required = false) String bikeUserId,
-
                                @RequestParam(required = false) Integer mileage,
                                @RequestParam(required = false) String chassisNumber,
                                @RequestParam(required = false) Integer batteryCapacity,
@@ -219,7 +207,6 @@ public class SuperAdminController {
     public String updateVehicle(@PathVariable int id,
                              @ModelAttribute("vehicle") Vehicle vehicle) {
         Vehicle existingVehicle = vehicleService.findById(vehicle.getId());
-
         // Update fields
         existingVehicle.setBrand(vehicle.getBrand());
         existingVehicle.setModel(vehicle.getModel());
@@ -265,11 +252,7 @@ public class SuperAdminController {
             String encodedPassword = passwordEncoder.encode(newPassword);
             user.setPassword(encodedPassword);
         }
-
         userService.save(user);
-
         return "redirect:/superAdmin/dashboard";
     }
-
-
 }

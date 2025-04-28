@@ -8,7 +8,6 @@ import java.util.List;
 @Entity
 @Table(name = "vehicles")
 public class Vehicle {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "vehicle_id")
@@ -27,6 +26,7 @@ public class Vehicle {
     private int enginePowerMax;
     private int enginePowerNominal;
     private int engineTorque;
+    private int productionYear;
 
     @OneToOne(mappedBy = "vehicle")
     private TestBench testBench;
@@ -37,7 +37,7 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, TestBench testBench) {
+    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, int productionYear, TestBench testBench) {
         this.id = id;
         this.brand = brand;
         this.model = model;
@@ -50,6 +50,7 @@ public class Vehicle {
         this.enginePowerMax = enginePowerMax;
         this.enginePowerNominal = enginePowerNominal;
         this.engineTorque = engineTorque;
+        this.productionYear = productionYear;
         this.testBench = testBench;
     }
 
@@ -164,6 +165,13 @@ public class Vehicle {
         this.engineTorque = engineTorque;
     }
 
+    public int getProductionYear() {
+        return productionYear;
+    }
+
+    public void setProductionYear(int productionYear) {
+        this.productionYear = productionYear;
+    }
 
     @Override
     public String toString() {
@@ -180,6 +188,7 @@ public class Vehicle {
                 ", enginePowerMax=" + enginePowerMax +
                 ", enginePowerNominal=" + enginePowerNominal +
                 ", engineTorque=" + engineTorque +
+                ", productionYear=" + productionYear +
                 ", testBench=" + testBench +
                 '}';
     }
