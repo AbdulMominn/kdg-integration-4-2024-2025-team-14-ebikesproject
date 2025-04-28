@@ -94,8 +94,6 @@ public class VehicleService {
     @Transactional
     public BikeDTO getVehicleById(int id) {
         Vehicle vehicle = vehicleRepository.findById(id);
-
-        //Manually map Bike entity to BikeDTO
         BikeDTO bikeDTO = new BikeDTO();
         bikeDTO.setId(vehicle.getId());
         bikeDTO.setBrand(vehicle.getBrand());

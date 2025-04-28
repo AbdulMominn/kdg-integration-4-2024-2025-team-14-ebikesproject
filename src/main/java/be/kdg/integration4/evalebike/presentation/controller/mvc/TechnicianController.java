@@ -5,11 +5,9 @@ import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.BikeViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.TestActivationViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
+import be.kdg.integration4.evalebike.repository.TestRepository;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
-import be.kdg.integration4.evalebike.service.TestBenchService;
-import be.kdg.integration4.evalebike.service.UserService;
-import be.kdg.integration4.evalebike.service.UserVehicleService;
-import be.kdg.integration4.evalebike.service.VehicleService;
+import be.kdg.integration4.evalebike.service.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
@@ -21,7 +19,9 @@ import jakarta.validation.Valid;
 
 //new
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @Controller
@@ -33,15 +33,15 @@ public class TechnicianController {
     private static final Logger logger = LoggerFactory.getLogger(TechnicianController.class);  // Logger instance
     private final UserVehicleService userVehicleService;
     private final VehicleRepository vehicleRepository;
-    private final TestBenchService testBenchService;
+    private final TestReportService testReportService;
 
 
-    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestBenchService testBenchService) {
+    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService) {
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
         this.vehicleRepository = vehicleRepository;
-        this.testBenchService = testBenchService;
+        this.testReportService = testReportService;
     }
 
     @GetMapping("/home")
@@ -49,6 +49,24 @@ public class TechnicianController {
         model.addAttribute("userDetails", userDetails);
         return "technician/Home";
     }
+
+    @PostMapping("/uploadCSV")
+    public String uploadCSV(@RequestParam("csvFile") MultipartFile file) {
+        System.out.println("Received file upload request for file: " + file.getOriginalFilename());
+        if (file.isEmpty()) {
+            return "File is empty!";
+        }
+        try {
+            testReportService.processCSV(file);
+            System.out.println("CSV file processed successfully");
+        } catch (IOException e) {
+            logger.error("Error processing CSV file: {}", e.getMessage());
+            e.printStackTrace();
+        }
+        return "redirect:/technician/home";
+    }
+
+
 
     @GetMapping("/LiveData")
     public String showLivePage() {

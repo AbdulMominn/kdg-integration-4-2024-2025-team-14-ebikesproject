@@ -1,7 +1,90 @@
 package be.kdg.integration4.evalebike.service;
 
+import be.kdg.integration4.evalebike.domain.TestReport;
+import be.kdg.integration4.evalebike.repository.TestReportRepository;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.sql.Timestamp;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 @Service
 public class TestReportService {
+
+    private static final Logger log = LoggerFactory.getLogger(TestReportService.class);
+    private final TestReportRepository testReportRepository;
+
+    public TestReportService(TestReportRepository testReportRepository) {
+        this.testReportRepository = testReportRepository;
+    }
+
+    public void processCSV(MultipartFile file) throws IOException {
+        List<TestReport> testReports = new ArrayList<>();
+        log.debug("Processing CSV file: " + file.getOriginalFilename());
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.contains("timestamp")) continue;
+                String[] fields = line.split(",");
+                log.debug("Processing row: " + line);
+                try {
+                    TestReport report = new TestReport();
+                    report.setTimestamp(parseTimestamp(fields[0]));
+                    report.setBatteryVoltage(Double.parseDouble(fields[1]));
+                    report.setBatteryCurrent(Integer.parseInt(fields[2]));
+                    report.setBatteryCapacity(Double.parseDouble(fields[3]));
+                    report.setBatteryTemperatureCelsius(Double.parseDouble(fields[4]));
+                    report.setChargeStatus(Integer.parseInt(fields[5]));
+                    report.setAssistanceLevel(Integer.parseInt(fields[6]));
+                    report.setTorqueCrankNm(Double.parseDouble(fields[7]));
+                    report.setBikeWheelSpeedKmh(Double.parseDouble(fields[8]));
+                    report.setCadanceRpm(Integer.parseInt(fields[9]));
+                    report.setEngineRpm(Integer.parseInt(fields[10]));
+                    report.setEnginePowerWatt(Double.parseDouble(fields[11]));
+                    report.setWheelPowerWatt(Double.parseDouble(fields[12]));
+                    report.setRollTorque(Double.parseDouble(fields[13]));
+                    report.setLoadcellN(Double.parseDouble(fields[14]));
+                    report.setRolHz(Double.parseDouble(fields[15]));
+                    report.setHorizontalInclination(Double.parseDouble(fields[16]));
+                    report.setVerticalInclination(Double.parseDouble(fields[17]));
+                    report.setLoadPower(Integer.parseInt(fields[18]));
+                    report.setStatusPlug(Boolean.parseBoolean(fields[19]));
+                    testReports.add(report);
+                } catch (Exception e) {
+                    log.error("Error processing row: " + line, e);
+                }
+            }
+            if (!testReports.isEmpty()) {
+                log.debug("Saving {} reports to the database", testReports.size());
+                testReportRepository.saveAll(testReports);
+                log.info("Successfully saved {} test reports.", testReports.size());
+            } else {
+                log.warn("No valid reports to save.");
+            }
+        } catch (IOException e) {
+            log.error("Error processing CSV file", e);
+            throw new IOException("Error processing the CSV file", e);
+        }
+    }
+
+    private Timestamp parseTimestamp(String csvTimestamp) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
+            Date date = sdf.parse(csvTimestamp);
+            return new Timestamp(date.getTime());
+        } catch (Exception e) {
+            log.error("Error parsing timestamp: " + csvTimestamp, e);
+            throw new IllegalArgumentException("Invalid timestamp format: " + csvTimestamp, e);
+        }
+    }
 }
+
+

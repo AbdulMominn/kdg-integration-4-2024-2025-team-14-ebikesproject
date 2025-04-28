@@ -16,14 +16,11 @@ public class Vehicle {
 
     private String brand;
     private String model;
-    private String chassisNumber;
-    private int productionYear;
     @Enumerated(EnumType.STRING)
     private VehicleType vehicleType;
     private String motorType;
     @Enumerated(EnumType.STRING)
     private BikeSize bikeSize;
-    private int mileage;
     private String gearType;
     private int batteryCapacity;
     private int maxSupport;
@@ -40,16 +37,13 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(int id, String brand, String model, String chassisNumber, int productionYear, VehicleType vehicleType, String motorType, BikeSize bikeSize, int mileage, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, TestBench testBench, List<UserVehicle> userVehicles) {
+    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, TestBench testBench) {
         this.id = id;
         this.brand = brand;
         this.model = model;
-        this.chassisNumber = chassisNumber;
-        this.productionYear = productionYear;
         this.vehicleType = vehicleType;
         this.motorType = motorType;
         this.bikeSize = bikeSize;
-        this.mileage = mileage;
         this.gearType = gearType;
         this.batteryCapacity = batteryCapacity;
         this.maxSupport = maxSupport;
@@ -57,15 +51,6 @@ public class Vehicle {
         this.enginePowerNominal = enginePowerNominal;
         this.engineTorque = engineTorque;
         this.testBench = testBench;
-        this.userVehicles = userVehicles;
-    }
-
-    public int getProductionYear() {
-        return productionYear;
-    }
-
-    public void setProductionYear(int productionYear) {
-        this.productionYear = productionYear;
     }
 
     public BikeSize getBikeSize() {
@@ -75,15 +60,6 @@ public class Vehicle {
     public void setBikeSize(BikeSize bikeSize) {
         this.bikeSize = bikeSize;
     }
-
-    public int getMileage() {
-        return mileage;
-    }
-
-    public void setMileage(int mileage) {
-        this.mileage = mileage;
-    }
-
     public String getGearType() {
         return gearType;
     }
@@ -130,14 +106,6 @@ public class Vehicle {
 
     public void setModel(String model) {
         this.model = model;
-    }
-
-    public String getChassisNumber() {
-        return chassisNumber;
-    }
-
-    public void setChassisNumber(String chassisNumber) {
-        this.chassisNumber = chassisNumber;
     }
 
     public VehicleType getVehicleType() {
@@ -194,5 +162,25 @@ public class Vehicle {
 
     public void setEngineTorque(int engineTorque) {
         this.engineTorque = engineTorque;
+    }
+
+
+    @Override
+    public String toString() {
+        return "Vehicle{" +
+                "id=" + id +
+                ", brand='" + brand + '\'' +
+                ", model='" + model + '\'' +
+                ", vehicleType=" + vehicleType +
+                ", motorType='" + motorType + '\'' +
+                ", bikeSize=" + bikeSize +
+                ", gearType='" + gearType + '\'' +
+                ", batteryCapacity=" + batteryCapacity +
+                ", maxSupport=" + maxSupport +
+                ", enginePowerMax=" + enginePowerMax +
+                ", enginePowerNominal=" + enginePowerNominal +
+                ", engineTorque=" + engineTorque +
+                ", testBench=" + testBench +
+                '}';
     }
 }

@@ -35,7 +35,6 @@ public class TestService {
 
     @Value("${api.key}")
     private String apiKey;
-
     private static final String API_URL = "https://testbench.raoul.dev/api/test";
 
     public TestService(RestTemplate restTemplate,
@@ -152,7 +151,6 @@ public class TestService {
                 TestDto.class,
                 testId
         );
-
         return response.getBody();
     }
 

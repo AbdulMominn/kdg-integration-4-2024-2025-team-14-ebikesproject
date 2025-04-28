@@ -39,17 +39,16 @@
         <p class="p-4">You can Test the bike, here and see their live data. Before you proceed, you need to go the  <a class="link-light link-opacity-25-hover link-underline-opacity-0 " href="/technician/registerCustomer">Customer Page.</a>
             <br>Add all the initial details to start testing the bike. In case of any technical issue contact the Super Admin.</p>
 
-        <div class="">
-            <form>
+        <div>
+            <form method="POST" enctype="multipart/form-data" th:action="@{/technician/uploadCSV}">
                 <div class="custom-file">
-                    <input type="file" class="custom-file-input" id="customFile">
-                    <label class="custom-file-label" for="customFile">Choose file</label>
+                    <input type="file" class="custom-file-input" id="csvFile" name="csvFile">
+                    <label class="custom-file-label" for="csvFile">Choose file</label>
                 </div>
+                <button type="submit" class="btn btn-primary">Upload</button>
             </form>
         </div>
     </div>
-
-
 
 </div>
 </body>

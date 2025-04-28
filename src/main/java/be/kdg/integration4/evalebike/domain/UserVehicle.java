@@ -13,6 +13,9 @@ public class UserVehicle {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "uservehicle_id")
     private int id;
+    private int mileage;
+    private int productionYear;
+    private String chassisNumber;
 
 
     @ManyToOne(optional = false,fetch = FetchType.LAZY)
@@ -29,8 +32,11 @@ public class UserVehicle {
     public UserVehicle() {
     }
 
-    public UserVehicle(int id, User user, Vehicle vehicle) {
+    public UserVehicle(int id, int mileage, int productionYear, String chassisNumber, User user, Vehicle vehicle) {
         this.id = id;
+        this.mileage = mileage;
+        this.productionYear = productionYear;
+        this.chassisNumber = chassisNumber;
         this.user = user;
         this.vehicle = vehicle;
     }
@@ -59,4 +65,39 @@ public class UserVehicle {
         this.id = id;
     }
 
+    public int getMileage() {
+        return mileage;
+    }
+
+    public void setMileage(int mileage) {
+        this.mileage = mileage;
+    }
+
+    public int getProductionYear() {
+        return productionYear;
+    }
+
+    public void setProductionYear(int productionYear) {
+        this.productionYear = productionYear;
+    }
+
+    public String getChassisNumber() {
+        return chassisNumber;
+    }
+
+    public void setChassisNumber(String chassisNumber) {
+        this.chassisNumber = chassisNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "UserVehicle{" +
+                "id=" + id +
+                ", mileage=" + mileage +
+                ", productionYear=" + productionYear +
+                ", chassisNumber='" + chassisNumber + '\'' +
+                ", user=" + user +
+                ", vehicle=" + vehicle +
+                '}';
+    }
 }
