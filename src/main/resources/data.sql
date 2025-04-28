@@ -30,7 +30,8 @@ VALUES
     ('Technician 24', 'technician24@example.com', '555-000-0024', '24 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 25', 'technician25@example.com', '555-000-0025', '25 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 26', 'technician26@example.com', '555-000-0026', '26 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
-    ('Technician 27', 'technician27@example.com', '555-000-0027', '27 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
+    ('Technician' ||
+     ' 27', 'technician27@example.com', '555-000-0027', '27 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 28', 'technician28@example.com', '555-000-0028', '28 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 29', 'technician29@example.com', '555-000-0029', '29 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 30', 'technician30@example.com', '555-000-0030', '30 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
@@ -104,7 +105,7 @@ VALUES
 
 INSERT INTO testbenchs (testbench_id, user_id, location, vehicle_id, status)
 VALUES
-    (1000, NULL, 'Berlin', NULL, 'PENDING'),
+    (1000, 3, 'Berlin', NULL, 'PENDING'),
     (2000, NULL, 'Munich', NULL, 'PENDING'),
     (3000, NULL, 'Hamburg', NULL, 'PENDING'),
     (4000, NULL, 'Cologne', NULL, 'PENDING'),

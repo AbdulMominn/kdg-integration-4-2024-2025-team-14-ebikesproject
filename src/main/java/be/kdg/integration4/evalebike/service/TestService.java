@@ -13,12 +13,15 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.*;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
-
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+
+/// new
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @Service
 public class TestService {
@@ -55,11 +58,17 @@ public class TestService {
         User user = userRepository.findById(customerId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User technician = userRepository.findByEmail(email);
+
+
+
         TestBench testBench = testBenchRepository.findByUser_IdAndVehicle_Id(customerId, vehicleId)
                 .orElseGet(() -> {
                     logger.warn("No existing test bench found. Creating new one...");
                     TestBench newBench = new TestBench();
-                    newBench.setUser(user);
+                    newBench.setUser(technician);
                     newBench.setVehicle(vehicle);
                     return testBenchRepository.save(newBench);
                 });

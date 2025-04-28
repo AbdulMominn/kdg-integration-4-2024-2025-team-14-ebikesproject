@@ -17,6 +17,7 @@ public class TestBenchService {
         this.testBenchRepository = testBenchRepository;
     }
 
+
     public List<TestBench> getAllTestBenches() {
         return testBenchRepository.findAll();
     }

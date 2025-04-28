@@ -19,6 +19,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import jakarta.validation.Valid;
 
+//new
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+
 import java.util.List;
 
 @Controller
@@ -54,23 +57,23 @@ public class TechnicianController {
     }
 
     @GetMapping("/testCheckPage")
-    public String showCheckPage(Model model) {
+    public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,Model model) {
         List<User> customers= userService.getAllCustomers();
         List<Vehicle> vehicles= vehicleService.findAllVehicles();
+        int testBenchId=technician.getId();
+        System.out.println(testBenchId + "TECH ID TEMP HUZAIFA PROB");
+//        TestBench testBench= testBenchService.getTestBenchById(testBenchId);
         model.addAttribute("customers", customers);
         model.addAttribute("bikes", vehicles);
         model.addAttribute("testTypes", TestType.values());
         model.addAttribute("activationData", new TestActivationViewModel());
-        model.addAttribute("TestBenches", testBenchService.getAllTestBenches());
+//        model.addAttribute("TestBench", testBenchService.getAllTestBenches());
         logger.debug("Attributes loaded: {}", model);
         return "technician/testCheckPage";
     }
 
     @PostMapping("/testCheckPage")
     public String showCheckPage(@ModelAttribute TestActivationViewModel viewModel) {
-//        if (bindingResult.hasErrors()) {
-//            return "technician/testCheckPage";
-//        }
         logger.debug("Customer ID: " + viewModel.getCustomerId());
         logger.debug("Bike ID: " + viewModel.getBikeId());
         logger.debug("Test Type: " + viewModel.getTestType());
@@ -136,9 +139,7 @@ public class TechnicianController {
         model.addAttribute("users", userService.getAllCustomers());
         model.addAttribute("vehicleType", VehicleType.values());
         model.addAttribute("bikeSize", BikeSize.values());
-
         logger.debug("Added attributes to the model for bike registration");
-
         return "technician/registerBike";
     }
 
@@ -202,6 +203,4 @@ public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeView
 
     return "redirect:/technician/testCheckPage";
 }
-
-
 }

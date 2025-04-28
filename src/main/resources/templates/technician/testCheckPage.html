@@ -100,7 +100,7 @@
                     <div class="input-group mb-3">
                         <label class="input-group-text" for="TestBench">Test Bench</label>
                         <select class="form-select text-white" id="TestBench" th:field="*{testBench}">
-                            <option th:each="bench : ${TestBenches}" th:value="${bench.id}" th:text="${bench.id}"></option>
+                            <option th:each="bench : ${TestBench}" th:value="${bench.id}" th:text="${bench.id}"></option>
                         </select>
                     </div>
                 </div>

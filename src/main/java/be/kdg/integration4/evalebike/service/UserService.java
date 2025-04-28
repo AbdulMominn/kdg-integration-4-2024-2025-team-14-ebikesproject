@@ -139,4 +139,20 @@ public class UserService {
     public List<User> getAllByRole(Roles role){
         return userRepository.findUsersByRole(role);
     }
+//
+//    @Transactional
+//    public User findTechnicianById(int technicianId) {
+//        User user = userRepository.findById(technicianId)
+//                .orElseThrow(() -> new EntityNotFoundException("Technician not found with id " + technicianId));
+//        if (user.getRole() != Roles.TECHNICIAN) {
+//            throw new RuntimeException("User with id " + technicianId + " is not a technician");
+//        }
+//        user.getUserVehicles()
+//                .forEach(v -> v.getVehicle().getModel());
+//        user.getTestBenches().size();
+//        return user;
+//    }
+
+
+
 }
