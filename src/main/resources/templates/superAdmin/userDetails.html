@@ -92,10 +92,12 @@
         <!-- Test Bench -->
         <div class="mb-3">
             <strong>Test Bench:</strong>
-            <span th:if="*{testBench != null}" class="view-mode">
-                <a th:href="@{'/superAdmin/testBenches/' + *{testBench.id}}" th:text="*{testBench.location}"></a>
+            <span th:if="${!(#lists.isEmpty(user.testBenches))}" class="view-mode">
+                <li th:each="testBench : ${user.testBenches}">
+                    <a th:href="@{'/superAdmin/testBenches/' + ${testBench.id}}" th:text="${testBench.location}"></a>
+                </li>
             </span>
-            <span th:if="*{testBench == null}" class="view-mode">No Test Bench Assigned</span>
+            <span th:if="${#lists.isEmpty(user.testBenches)}" class="view-mode">No Test Bench Assigned</span>
         </div>
 
         <!-- User Vehicles -->
