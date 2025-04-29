@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
 import be.kdg.integration4.evalebike.domain.TestBench;
 
 @Entity
@@ -31,41 +34,40 @@ public class Test {
 
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "vehicle_id")
-    private Vehicle vehicle;
+    @JoinColumn(name = "userVehicle_id")
+    private Vehicle userVehicle;
 
-    @OneToOne(mappedBy = "test", cascade = CascadeType.ALL)
-    private TestReport testReport;
+    @OneToMany(mappedBy = "test", cascade = CascadeType.ALL)
+    private List<TestReport> testReports = new ArrayList<>();
 
 
     public Test() {
     }
 
-    public Test(int id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, TestType testType, Status status, TestBench testbench, TestReport testReport) {
+    public Test(int id, String externalTestId, Timestamp startTimestamp, Timestamp endTimestamp, TestType testType, Status status) {
         this.id = id;
         this.externalTestId = externalTestId;
         this.startTimestamp = startTimestamp;
         this.endTimestamp = endTimestamp;
         this.testType = testType;
         this.status = status;
-        this.testbench = testbench;
-        this.testReport = testReport;
     }
 
-    public TestReport getTestReport() {
-        return testReport;
+
+    public Vehicle getUserVehicle() {
+        return userVehicle;
     }
 
-    public void setTestReport(TestReport testReport) {
-        this.testReport = testReport;
+    public List<TestReport> getTestReports() {
+        return testReports;
     }
 
-    public Vehicle getVehicle() {
-        return vehicle;
+    public void setTestReports(List<TestReport> testReports) {
+        this.testReports = testReports;
     }
 
-    public void setVehicle(Vehicle vehicle) {
-        this.vehicle = vehicle;
+    public void setUserVehicle(Vehicle userVehicle) {
+        this.userVehicle = userVehicle;
     }
 
     public TestType getTestType() {

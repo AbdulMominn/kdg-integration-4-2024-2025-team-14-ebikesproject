@@ -68,8 +68,6 @@ public class TechnicianController {
         return "redirect:/technician/home";
     }
 
-
-
     @GetMapping("/LiveData")
     public String showLivePage() {
 
@@ -82,12 +80,10 @@ public class TechnicianController {
         List<Vehicle> vehicles= vehicleService.findAllVehicles();
         int testBenchId=technician.getId();
         System.out.println(testBenchId + "TECH ID TEMP HUZAIFA PROB");
-//        TestBench testBench= testBenchService.getTestBenchById(testBenchId);
         model.addAttribute("customers", customers);
         model.addAttribute("bikes", vehicles);
         model.addAttribute("testTypes", TestType.values());
         model.addAttribute("activationData", new TestActivationViewModel());
-//        model.addAttribute("TestBench", testBenchService.getAllTestBenches());
         logger.debug("Attributes loaded: {}", model);
         return "technician/testCheckPage";
     }
@@ -128,7 +124,6 @@ public class TechnicianController {
             logger.warn("Validation errors found during registration for email: {}", userViewModel.getEmail());
             return "technician/registerCustomer";
         }
-
         try {
             User user = new User();
             user.setName(userViewModel.getName());
@@ -159,7 +154,6 @@ public class TechnicianController {
         return "technician/registerBike";
     }
 
-
     @PostMapping("/registerBike")
     public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
                                BindingResult bindingResult,
@@ -189,14 +183,13 @@ public class TechnicianController {
         return "redirect:/technician/assignBikeToCustomer";
     }
 
-
-
     @GetMapping("/assignBikeToCustomer")
     public String assignBikeToCustomer(Model model) {
         model.addAttribute("bikes", vehicleService.findAllVehicles());
         model.addAttribute("customers", userService.getAllByRole(Roles.CUSTOMER));
         return "technician/AssignBikeToCustomer";
     }
+
     @PostMapping("/assignBikes")
     public String assignBikes(@RequestParam int SelectedCustomer, @RequestParam int bikeId, @RequestParam String chassisnumber, @RequestParam int mileage) {
         Vehicle bike = vehicleService.findById(bikeId);
@@ -209,5 +202,4 @@ public class TechnicianController {
         userVehicleService.save(vehicle);
         return "redirect:/technician/assignBikeToCustomer";
     }
-
 }

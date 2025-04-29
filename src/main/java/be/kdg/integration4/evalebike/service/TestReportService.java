@@ -1,7 +1,9 @@
 package be.kdg.integration4.evalebike.service;
 
+import be.kdg.integration4.evalebike.domain.Test;
 import be.kdg.integration4.evalebike.domain.TestReport;
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
+import be.kdg.integration4.evalebike.repository.TestRepository;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,26 +17,42 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class TestReportService {
 
     private static final Logger log = LoggerFactory.getLogger(TestReportService.class);
     private final TestReportRepository testReportRepository;
+    private final TestRepository testRepository;
 
-    public TestReportService(TestReportRepository testReportRepository) {
+    public TestReportService(TestReportRepository testReportRepository, TestRepository testRepository) {
         this.testReportRepository = testReportRepository;
+        this.testRepository = testRepository;
     }
 
     public void processCSV(MultipartFile file) throws IOException {
         List<TestReport> testReports = new ArrayList<>();
-        log.debug("Processing CSV file: " + file.getOriginalFilename());
+        log.debug("Processing CSV file: {}", file.getOriginalFilename());
+        String filename = file.getOriginalFilename();
+        if (filename == null || !filename.contains("test-report-")) {
+            log.error("Invalid filename format: {}", filename);
+            throw new IllegalArgumentException("Filename must contain 'test-report-' followed by the externalTestId.");
+        }
+        String externalTestId = filename.replace("test-report-", "").replace(".csv", "").trim();
+        log.debug("Extracted externalTestId: {}", externalTestId);
+        Optional<Test> optionalTest = testRepository.findByExternalTestId(externalTestId);
+        if (optionalTest.isEmpty()) {
+            log.error("No Test found with externalTestId: {}", externalTestId);
+            throw new IllegalArgumentException("No Test found with the provided externalTestId.");
+        }
+        Test test = optionalTest.get();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.contains("timestamp")) continue;
                 String[] fields = line.split(",");
-                log.debug("Processing row: " + line);
+                log.debug("Processing row: {}", line);
                 try {
                     TestReport report = new TestReport();
                     report.setTimestamp(parseTimestamp(fields[0]));
@@ -57,9 +75,10 @@ public class TestReportService {
                     report.setVerticalInclination(Double.parseDouble(fields[17]));
                     report.setLoadPower(Integer.parseInt(fields[18]));
                     report.setStatusPlug(Boolean.parseBoolean(fields[19]));
+                    report.setTest(test);
                     testReports.add(report);
                 } catch (Exception e) {
-                    log.error("Error processing row: " + line, e);
+                    log.error("Error processing row: {}", line, e);
                 }
             }
             if (!testReports.isEmpty()) {
@@ -86,5 +105,3 @@ public class TestReportService {
         }
     }
 }
-
-

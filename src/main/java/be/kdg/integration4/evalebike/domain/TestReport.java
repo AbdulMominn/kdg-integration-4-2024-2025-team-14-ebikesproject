@@ -32,14 +32,14 @@
         private int loadPower;
         private Boolean statusPlug;
 
-        @OneToOne
-        @JoinColumn(name = "test_id", referencedColumnName = "test_id")
+        @ManyToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "test_id")
         private Test test;
 
         public TestReport() {
         }
 
-        public TestReport(int id, Timestamp timestamp, double batteryVoltage, int batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, int chargeStatus, int assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, int cadanceRpm, int engineRpm, double enginePowerWatt, double wheelPowerWatt, double rollTorque, double loadcellN, double rolHz, double horizontalInclination, double verticalInclination, int loadPower, Boolean statusPlug, Test test) {
+        public TestReport(int id, Timestamp timestamp, double batteryVoltage, int batteryCurrent, double batteryCapacity, double batteryTemperatureCelsius, int chargeStatus, int assistanceLevel, double torqueCrankNm, double bikeWheelSpeedKmh, int cadanceRpm, int engineRpm, double enginePowerWatt, double wheelPowerWatt, double rollTorque, double loadcellN, double rolHz, double horizontalInclination, double verticalInclination, int loadPower, Boolean statusPlug) {
             this.id = id;
             this.timestamp = timestamp;
             this.batteryVoltage = batteryVoltage;
@@ -61,8 +61,9 @@
             this.verticalInclination = verticalInclination;
             this.loadPower = loadPower;
             this.statusPlug = statusPlug;
-            this.test = test;
         }
+
+
 
         public int getId() {
             return id;
@@ -239,6 +240,8 @@
         public void setTest(Test test) {
             this.test = test;
         }
+
+
 
         @Override
         public String toString() {
