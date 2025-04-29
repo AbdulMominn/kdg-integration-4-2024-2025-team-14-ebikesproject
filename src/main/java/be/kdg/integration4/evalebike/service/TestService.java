@@ -20,7 +20,6 @@ import org.springframework.web.client.RestTemplate;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
-/// new
 import org.springframework.security.core.context.SecurityContextHolder;
 
 @Service

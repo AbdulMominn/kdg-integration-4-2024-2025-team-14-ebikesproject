@@ -207,7 +207,7 @@ public class TechnicianController {
         vehicle.setChassisNumber(chassisnumber);
         vehicle.setMileage(mileage);
         userVehicleService.save(vehicle);
-        return "redirect:/technician/testCheckPage";
+        return "redirect:/technician/assignBikeToCustomer";
     }
 
 }
