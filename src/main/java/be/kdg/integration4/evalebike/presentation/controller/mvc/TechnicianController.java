@@ -9,6 +9,7 @@ import be.kdg.integration4.evalebike.repository.TestRepository;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import be.kdg.integration4.evalebike.service.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -34,14 +35,16 @@ public class TechnicianController {
     private final UserVehicleService userVehicleService;
     private final VehicleRepository vehicleRepository;
     private final TestReportService testReportService;
+    private final BCryptPasswordEncoder bCryptPasswordEncoder;
 
 
-    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService) {
+    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, BCryptPasswordEncoder bCryptPasswordEncoder) {
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
         this.vehicleRepository = vehicleRepository;
         this.testReportService = testReportService;
+        this.bCryptPasswordEncoder = bCryptPasswordEncoder;
     }
 
     @GetMapping("/home")
@@ -103,7 +106,6 @@ public class TechnicianController {
     public List<UserVehicle> getBikesForCustomer(@RequestParam int userId) {
         logger.debug("Get bikes for customer");
         logger.debug("Customer ID: " + userId);
-
         return userVehicleService.getBikesByUserId(userId);
     }
 
@@ -118,13 +120,11 @@ public class TechnicianController {
     public String registerCustomer(@ModelAttribute("user") @Valid UserViewModel userViewModel,
                                    BindingResult bindingResult) {
         logger.debug("Received customer registration request with email: {}", userViewModel.getEmail());  // Log submitted data at debug level
-
         User existingUser = userService.getUserByEmail(userViewModel.getEmail());
         if (existingUser != null) {
             logger.warn("Email already exists: {}", userViewModel.getEmail());
             bindingResult.rejectValue("email", "error.user", "Email already exists");
         }
-
         if (bindingResult.hasErrors()) {
             logger.warn("Validation errors found during registration for email: {}", userViewModel.getEmail());
             return "technician/registerCustomer";
@@ -136,7 +136,7 @@ public class TechnicianController {
             user.setEmail(userViewModel.getEmail());
             user.setPhoneNumber(userViewModel.getPhoneNumber());
             user.setAddress(userViewModel.getAddress());
-            user.setPassword(userViewModel.getPassword());
+            user.setPassword(bCryptPasswordEncoder.encode(userViewModel.getPassword()));
             user.setRole(Roles.CUSTOMER);
             userService.save(user);
             logger.info("Customer registration successful for email: {}", userViewModel.getEmail());  // Log on successful registration
@@ -187,23 +187,23 @@ public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeView
     }
 
 
-    Vehicle existingVehicle = vehicleRepository.findByChassisNumber(bikeViewModel.getChassisNumber());
-    if (existingVehicle != null) {
-        logger.error("Vehicle with chassis number {} already exists", bikeViewModel.getChassisNumber());
-        bindingResult.rejectValue("chassisNumber", "error.chassisNumber", "Chassis number already exists");
-        model.addAttribute("users", userService.getAllCustomers());
-        return "technician/registerBike";
-    }
+//    Vehicle existingVehicle = vehicleRepository.findByChassisNumber(bikeViewModel.getChassisNumber());
+//    if (existingVehicle != null) {
+//        logger.error("Vehicle with chassis number {} already exists", bikeViewModel.getChassisNumber());
+//        bindingResult.rejectValue("chassisNumber", "error.chassisNumber", "Chassis number already exists");
+//        model.addAttribute("users", userService.getAllCustomers());
+//        return "technician/registerBike";
+//    }
 
     Vehicle bike = new Vehicle();
     bike.setBrand(bikeViewModel.geteBikeBrand());
     bike.setModel(bikeViewModel.getModel());
-    bike.setChassisNumber(bikeViewModel.getChassisNumber());
+   // bike.setChassisNumber(bikeViewModel.getChassisNumber());
     bike.setProductionYear(bikeViewModel.getProductionYear());
     bike.setVehicleType(bikeViewModel.getVehicleType());
     bike.setMotorType(bikeViewModel.getMotorType());
     bike.setBikeSize(bikeViewModel.getBikeSize());
-    bike.setMileage(bikeViewModel.getMileage());
+   // bike.setMileage(bikeViewModel.getMileage());
     bike.setGearType(bikeViewModel.getGearType());
     bike.setBatteryCapacity(bikeViewModel.getBatteryCapacity());
     bike.setMaxSupport(bikeViewModel.getMaxSupport());

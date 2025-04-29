@@ -68,15 +68,15 @@ public class VehicleService {
 
     @Transactional
     public List<Vehicle> findVehiclesByEverything(Integer vehId,
-                                           Integer mileage, String vehBrand, String vehModel,
-                                           String chassisNum, VehicleType vehType,
+                                          /* Integer mileage,*/ String vehBrand, String vehModel,
+                                          /* String chassisNum,*/ VehicleType vehType,
                                            String motorType, Integer testBenchId, Integer ownerId,
                                            Integer productionYear, BikeSize bikeSize, Integer batteryCapacity, Integer maxSupport,
                                            Integer enginePowerMax, Integer enginePowerNominal, Integer engineTorque,
                                            String gearType) {
 
         List<Vehicle> vehicles = vehicleRepository.findVehiclesByFilters(
-                vehId, mileage, vehBrand, vehModel, chassisNum,
+                vehId,/* mileage,*/ vehBrand, vehModel, /* chassisNum,*/
                 vehType, motorType, testBenchId, ownerId,
                 productionYear, bikeSize, batteryCapacity, maxSupport,
                 enginePowerMax, enginePowerNominal, engineTorque,

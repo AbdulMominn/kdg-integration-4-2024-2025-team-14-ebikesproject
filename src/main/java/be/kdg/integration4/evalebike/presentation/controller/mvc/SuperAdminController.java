@@ -118,7 +118,7 @@ public class SuperAdminController {
 
         List<Vehicle> vehicles = vehicleService.findVehiclesByEverything(
                 vehId == null || vehId.isEmpty() ? null : Integer.parseInt(vehId),
-                mileage, brand, vehModel, chassisNumber,
+              /* mileage,*/ brand, vehModel, /*chassisNumber,*/
                 vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
                 motorType,
                 testBenchId == null || testBenchId.isEmpty() ? null : Integer.parseInt(testBenchId),
@@ -210,12 +210,12 @@ public class SuperAdminController {
         // Update fields
         existingVehicle.setBrand(vehicle.getBrand());
         existingVehicle.setModel(vehicle.getModel());
-        existingVehicle.setChassisNumber(vehicle.getChassisNumber());
+      //  existingVehicle.setChassisNumber(vehicle.getChassisNumber());
         existingVehicle.setProductionYear(vehicle.getProductionYear());
         existingVehicle.setVehicleType(vehicle.getVehicleType());
         existingVehicle.setMotorType(vehicle.getMotorType());
         existingVehicle.setBikeSize(vehicle.getBikeSize());
-        existingVehicle.setMileage(vehicle.getMileage());
+        //existingVehicle.setMileage(vehicle.getMileage());
         existingVehicle.setGearType(vehicle.getGearType());
         existingVehicle.setBatteryCapacity(vehicle.getBatteryCapacity());
         existingVehicle.setMaxSupport(vehicle.getMaxSupport());

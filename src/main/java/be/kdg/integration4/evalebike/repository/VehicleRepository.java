@@ -18,10 +18,10 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Integer> {
             "WHERE (:vehId IS NULL OR v.id = :vehId) " +
             "AND (:vehBrand IS NULL OR LOWER(v.brand) LIKE LOWER(CAST(CONCAT('%', :vehBrand, '%') AS string))) " +
             "AND (:vehModel IS NULL OR LOWER(v.model) LIKE LOWER(CAST(CONCAT('%', :vehModel, '%') AS string))) " +
-            "AND (:chassisNum IS NULL OR LOWER(v.chassisNumber) LIKE LOWER(CAST(CONCAT('%', :chassisNum, '%') AS string))) " +
+          //  "AND (:chassisNum IS NULL OR LOWER(v.chassisNumber) LIKE LOWER(CAST(CONCAT('%', :chassisNum, '%') AS string))) " +
             "AND (:vehType IS NULL OR v.vehicleType = :vehType) " +
             "AND (:motorType IS NULL OR LOWER(v.motorType) LIKE LOWER(CAST(CONCAT('%', :motorType, '%') AS string)))" +
-            "AND (:mileage IS NULL OR v.mileage = :mileage) " +
+        //    "AND (:mileage IS NULL OR v.mileage = :mileage) " +
             "AND (:ownerId IS NULL OR uv.user.id = :ownerId)" +
             "AND (:testBenchId IS NULL OR tb.id = :testBenchId)" +
             "AND (:productionYear IS NULL OR v.productionYear = :productionYear)" +
@@ -33,8 +33,8 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Integer> {
             "AND (:engineTorque IS NULL OR v.engineTorque = :engineTorque)" +
             "AND (:gearType IS NULL OR LOWER(v.gearType) LIKE LOWER(CAST(CONCAT('%', :gearType, '%') AS string)))")
     List<Vehicle> findVehiclesByFilters(
-            Integer vehId, Integer mileage, String vehBrand,
-            String vehModel, String chassisNum, VehicleType vehType, String motorType,
+            Integer vehId, /*Integer mileage,*/ String vehBrand,
+            String vehModel,/* String chassisNum,*/ VehicleType vehType, String motorType,
             Integer testBenchId, Integer ownerId,
             Integer productionYear, BikeSize bikeSize, Integer batteryCapacity, Integer maxSupport,
             Integer enginePowerMax, Integer enginePowerNominal, Integer engineTorque,
@@ -44,6 +44,6 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Integer> {
 
     boolean existsById(int id);
     void deleteById(int id);
-    Vehicle findByChassisNumber(String chassisNumber);
+   // Vehicle findByChassisNumber(String chassisNumber);
 
 }
