@@ -81,12 +81,6 @@
                         </select>
                         <div class="text-danger" th:if="${#fields.hasErrors('bikeSize')}" th:errors="*{bikeSize}"></div>
                     </div>
-                    <div class="col-md-7">
-                        <label for="MileageInput" class="form-label">Mileage</label>
-                        <input type="number" class="form-control text-white" id="MileageInput"
-                        th:field="*{mileage}">
-                        <div class="text-danger" th:if="${#fields.hasErrors('mileage')}" th:errors="*{mileage}"></div>
-                    </div>
                     <div class="col-md-4">
                         <label for="GearTypeInput" class="form-label">GearType</label>
                         <input type="text" class="form-control text-white" id="GearTypeInput"

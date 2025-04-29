@@ -12,9 +12,6 @@ public class BikeViewModel {
     @NotBlank(message = "Model is required")
     private String model;
 
-    @NotBlank(message = "Chassis Number is required")
-    private String chassisNumber;
-
     @Min(value = 2000, message = "Production year must be after 2000")
     @Max(value = 2100, message = "Production year must be before 2100")
     private int productionYear;
@@ -27,9 +24,6 @@ public class BikeViewModel {
 
     @NotNull(message = "Bike Size is required")
     private BikeSize bikeSize;
-
-    @Min(value = 0, message = "Mileage must be non-negative")
-    private int mileage;
 
     @NotBlank(message = "Gear Type is required")
     private String gearType;
@@ -46,7 +40,6 @@ public class BikeViewModel {
 
 
     // Getters and Setters
-
 
     public int getCustomerId() {
         return customerId;
@@ -70,14 +63,6 @@ public class BikeViewModel {
 
     public void setModel(String model) {
         this.model = model;
-    }
-
-    public String getChassisNumber() {
-        return chassisNumber;
-    }
-
-    public void setChassisNumber(String chassisNumber) {
-        this.chassisNumber = chassisNumber;
     }
 
     public int getProductionYear() {
@@ -110,14 +95,6 @@ public class BikeViewModel {
 
     public void setBikeSize(BikeSize bikeSize) {
         this.bikeSize = bikeSize;
-    }
-
-    public int getMileage() {
-        return mileage;
-    }
-
-    public void setMileage(int mileage) {
-        this.mileage = mileage;
     }
 
     public String getGearType() {
