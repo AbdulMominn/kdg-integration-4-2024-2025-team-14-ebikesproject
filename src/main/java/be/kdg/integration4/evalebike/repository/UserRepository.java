@@ -12,12 +12,16 @@ import java.util.List;
 
 public interface UserRepository extends JpaRepository<User, Integer> {
 
+
     User findByName(String name);
     User findByEmail(String email);
 
     @Query("SELECT u FROM User u WHERE LOWER(u.name) LIKE LOWER(CONCAT('%', :name, '%'))")
     List<User> findUsersByNameContaining(String name);
     List<User> findUsersByRole(Roles role);
+
+    @Query("SELECT u FROM User u Left join FETCH TestBench tb where tb.user.id= :userId")
+    User findUserWithTestBench(int userId);
 
     User findByEmailContainingIgnoreCase(String email);
 

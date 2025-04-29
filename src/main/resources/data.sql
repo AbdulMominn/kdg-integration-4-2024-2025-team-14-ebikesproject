@@ -58,50 +58,50 @@ VALUES
 
     ('Bob Brown', 'bob.brown@example.com', '444-789-0123', '101 Birch St', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER');
 
-INSERT INTO vehicles (brand, model, chassis_number, production_year, vehicle_type, motor_type, bike_size, mileage, gear_type, battery_capacity, max_support, engine_power_max, engine_power_nominal, engine_torque)
+INSERT INTO vehicles (brand, model, production_year, vehicle_type, motor_type, bike_size, gear_type, battery_capacity, max_support, engine_power_max, engine_power_nominal, engine_torque)
 VALUES
-    ('Brand1', 'Model1', '123ABC', 2020, 'EBIKE', 'Electric', 'MEDIUM', 1200, 'Shimano', 500, 5, 250, 200, 40),
-    ('Brand2', 'Model2', '456DEF', 2019, 'SCOOTER', 'Gasoline', 'LARGE', 3000, 'SRAM', 400, 4, 300, 250, 50),
-    ('Brand3', 'Model3', '789GHI', 2021, 'EBIKE', 'Manual', 'SMALL', 800, 'Campagnolo', 600, 6, 200, 150, 35),
-    ('Brand4', 'Model4', '101JKL', 2018, 'SCOOTER', 'Gasoline', 'MEDIUM', 1500, 'Shimano', 450, 3, 350, 300, 60),
-    ('Brand5', 'Model5', '112MNO', 2023, 'EBIKE', 'Electric', 'LARGE', 400, 'SRAM', 550, 5, 280, 230, 45),
-    ('Brand6', 'Model6', '131PQR', 2022, 'SCOOTER', 'Electric', 'MEDIUM', 600, 'Shimano', 500, 4, 320, 270, 55),
-    ('Brand7', 'Model7', '13KKL', 2024, 'SCOOTER', 'Electric', 'SMALL', 600, 'Shimano', 500, 4, 320, 270, 55);;
+    ('Brand1', 'Model1',  2020, 'EBIKE', 'Electric', 'MEDIUM',  'Shimano', 500, 5, 250, 200, 40),
+    ('Brand2', 'Model2',  2019, 'SCOOTER', 'Gasoline', 'LARGE',  'SRAM', 400, 4, 300, 250, 50),
+    ('Brand3', 'Model3',  2021, 'EBIKE', 'Manual', 'SMALL',  'Campagnolo', 600, 6, 200, 150, 35),
+    ('Brand4', 'Model4',  2018, 'SCOOTER', 'Gasoline', 'MEDIUM',  'Shimano', 450, 3, 350, 300, 60),
+    ('Brand5', 'Model5',  2023, 'EBIKE', 'Electric', 'LARGE', 'SRAM', 550, 5, 280, 230, 45),
+    ('Brand6', 'Model6',  2022, 'SCOOTER', 'Electric', 'MEDIUM',  'Shimano', 500, 4, 320, 270, 55),
+    ('Brand7', 'Model7',  2024, 'SCOOTER', 'Electric', 'SMALL',  'Shimano', 500, 4, 320, 270, 55);;
 
 
 
-INSERT INTO uservehicles (user_id, vehicle_id)
-VALUES
-    (
-        (SELECT users.user_id FROM users WHERE email = 'bob.brown@example.com'),
-        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '13KKL')
-    );
-INSERT INTO uservehicles (user_id, vehicle_id)
-VALUES
-    (
-        (SELECT users.user_id FROM users WHERE email = 'john.doe@example.com'),
-        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '123ABC')
-    ),
-    (
-        (SELECT users.user_id FROM users WHERE email = 'jane.smith@example.com'),
-        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '456DEF')
-    ),
-    (
-        (SELECT users.user_id FROM users WHERE email = 'alice.johnson@example.com'),
-        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '789GHI')
-    ),
-    (
-        (SELECT users.user_id FROM users WHERE email = 'bob.brown@example.com'),
-        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '101JKL')
-    ),
-    (
-        (SELECT users.user_id FROM users WHERE email = 'john.doe@example.com'),
-        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '112MNO')
-    ),
-    (
-        (SELECT users.user_id FROM users WHERE email = 'jane.smith@example.com'),
-        (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '131PQR')
-    );
+-- INSERT INTO uservehicles (user_id, vehicle_id)
+-- VALUES
+--     (
+--         (SELECT users.user_id FROM users WHERE email = 'bob.brown@example.com'),
+--         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '13KKL')
+--     );
+-- INSERT INTO uservehicles (user_id, vehicle_id)
+-- VALUES
+--     (
+--         (SELECT users.user_id FROM users WHERE email = 'john.doe@example.com'),
+--         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '123ABC')
+--     ),
+--     (
+--         (SELECT users.user_id FROM users WHERE email = 'jane.smith@example.com'),
+--         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '456DEF')
+--     ),
+--     (
+--         (SELECT users.user_id FROM users WHERE email = 'alice.johnson@example.com'),
+--         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '789GHI')
+--     ),
+--     (
+--         (SELECT users.user_id FROM users WHERE email = 'bob.brown@example.com'),
+--         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '101JKL')
+--     ),
+--     (
+--         (SELECT users.user_id FROM users WHERE email = 'john.doe@example.com'),
+--         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '112MNO')
+--     ),
+--     (
+--         (SELECT users.user_id FROM users WHERE email = 'jane.smith@example.com'),
+--         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '131PQR')
+--     );
 
 INSERT INTO testbenchs (testbench_id, user_id, location, vehicle_id, status)
 VALUES

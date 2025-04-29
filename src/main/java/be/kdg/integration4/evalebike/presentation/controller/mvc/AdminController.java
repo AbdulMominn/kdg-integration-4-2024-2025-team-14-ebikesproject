@@ -65,13 +65,24 @@ public class AdminController {
     public String showTestBenchUserPage(@RequestParam(required = false) Integer tech_id, Model model ) {
 
         if (tech_id != null) {
-            model.addAttribute("SelectedTech", userService.findById(tech_id));
+            User selectedTech = userService.findById(tech_id);
+            selectedTech.getTestBenches().size();
+            model.addAttribute("SelectedTech", selectedTech);
         }
         System.out.println("SelectedTech: " + tech_id); // Check if it's null
 
 
         model.addAttribute("testBenches", testBenchService.getAllTestBenches());
-        model.addAttribute("technicians", userService.getAllByRole(Roles.TECHNICIAN));
+
+
+        List<User> technicians = userService.getAllByRole(Roles.TECHNICIAN);
+        for (User tech : technicians) {
+            tech.getTestBenches().size(); // Force load for each technician
+        }
+        model.addAttribute("technicians", technicians);
+
+
+//        model.addAttribute("technicians", userService.getAllByRole(Roles.TECHNICIAN));
         return "administrator/TestBenchUsers";
     }
 
@@ -82,7 +93,7 @@ public class AdminController {
         var testbench = testBenchService.getTestBenchById(testBenchId);
         testbench.setUser(technician);
         testBenchService.save(testbench);
-//        technician.setTestBenches();
+        technician.setTestBenches((List<TestBench>) testbench);
         System.out.println(technician);
 
         userService.save(technician);

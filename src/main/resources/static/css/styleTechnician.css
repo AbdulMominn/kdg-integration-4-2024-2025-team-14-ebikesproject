@@ -136,5 +136,18 @@ label{
     transform: scale(1.01);
 }
 
+.my-table-Bike{
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius:20px;
+    overflow: hidden;
+}
+
+
+/*CSV UPLOAD STYLING BELOW*/
+
+
+
+
 
 

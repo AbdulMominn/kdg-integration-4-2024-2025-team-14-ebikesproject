@@ -46,12 +46,7 @@
                         th:field="*{model}">
                         <div class="text-danger" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></div>
                     </div>
-                    <div class="col-md-6">
-                        <label for="ChassisNumberInput" class="form-label">Chassis Number</label>
-                        <input id="ChassisNumberInput" type="text" class="form-control text-white"
-                        th:field="*{chassisNumber}">
-                        <div class="text-danger" th:if="${#fields.hasErrors('chassisNumber')}" th:errors="*{chassisNumber}"></div>
-                    </div>
+
                     <div class="col-md-2">
                         <label for="ProductionYearInput" class="form-label">Production Year</label>
                         <input type="number" class="form-control text-white" id="ProductionYearInput"
@@ -69,7 +64,7 @@
                         </select>
                         <div class="text-danger" th:if="${#fields.hasErrors('vehicleType')}" th:errors="*{vehicleType}"></div>
                     </div>
-                    <div class="col-md-8 ">
+                    <div class="col-md-6 ">
                         <label for="MotorTypeInput" class="form-label">MotorType</label>
                         <input type="text" class="form-control text-white" id="MotorTypeInput"
                         th:field="*{motorType}">
@@ -128,19 +123,14 @@
                         th:field="*{engineTorque}">
                         <div class="text-danger" th:if="${#fields.hasErrors('engineTorque')}" th:errors="*{engineTorque}"></div>
                     </div>
-                    <div class="col-md-4">
-                        <label for="customerDropdown" class="form-label">Customer</label>
-                        <select id="customerDropdown" class="form-select text-white" th:field="*{customerId}">
-                            <option th:each="customer : ${users}"
-                                    th:value="${customer.id}" th:text="${customer.name}"></option>
-                        </select>
-                        <div class="text-danger" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></div>
-                    </div>
+
                     <div class="col-12">
                         <button type="submit" class="btn btn-outline-light">Save</button>
                     </div>
                 </form>
             </div>
+
+
 
         </div>
 

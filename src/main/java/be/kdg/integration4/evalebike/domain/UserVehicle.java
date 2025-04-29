@@ -7,13 +7,14 @@ import org.hibernate.annotations.OnDeleteAction;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "uservehicles",uniqueConstraints = {@UniqueConstraint(columnNames ={"user_id","vehicle_id"})})
+@Table(name = "uservehicles",uniqueConstraints = {@UniqueConstraint(columnNames ={"user_id","vehicle_id","chassis_number"})})
 public class UserVehicle {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "uservehicle_id")
     private int id;
     private int mileage;
+    @Column(name = "chassis_number", nullable = false)
     private String chassisNumber;
 
     @ManyToOne(optional = false,fetch = FetchType.LAZY)

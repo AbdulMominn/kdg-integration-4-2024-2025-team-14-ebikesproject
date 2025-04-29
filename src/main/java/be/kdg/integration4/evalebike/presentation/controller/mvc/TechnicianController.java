@@ -98,6 +98,8 @@ public class TechnicianController {
         return "redirect:/technician/testCheckPage";
     }
 
+
+
     @GetMapping("/api/bikes")
     @ResponseBody
     public List<UserVehicle> getBikesForCustomer(@RequestParam int userId) {
@@ -113,6 +115,35 @@ public class TechnicianController {
         model.addAttribute("user", new UserViewModel());
         return "technician/registerCustomer";
     }
+
+
+
+
+    @GetMapping("/assignBikeToCustomer")
+    public String assignBikeToCustomer(Model model) {
+        model.addAttribute("bikes", vehicleService.findAllVehicles());
+        model.addAttribute("customers", userService.getAllCustomers());
+        return "technician/AssignBikeToCustomer";
+    }
+
+
+    @PostMapping("/assignBikes")
+    public String assignBikes(@RequestParam int SelectedCustomer , @RequestParam int bikeId, @RequestParam String chassisnumber, @RequestParam int mileage) {
+        Vehicle bike = vehicleService.findById(bikeId);
+        System.out.println("Bike ID: " + bikeId);
+        System.out.println("Customer ID: " + SelectedCustomer);
+        User customer = userService.findById(SelectedCustomer);
+        UserVehicle userVehicle = new UserVehicle();
+        userVehicle.setUser(customer);
+        userVehicle.setVehicle(bike);
+        userVehicle.setChassisNumber(chassisnumber);
+        userVehicle.setMileage(mileage);
+        userVehicleService.save(userVehicle);;
+
+        return "redirect:/technician/assignBikeToCustomer";
+    }
+
+
 
     @PostMapping("/registerCustomer")
     public String registerCustomer(@ModelAttribute("user") @Valid UserViewModel userViewModel,
@@ -162,63 +193,63 @@ public class TechnicianController {
     }
 
 
-@PostMapping("/registerBike")
-public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
-                           BindingResult bindingResult,
-                           Model model) {
-    int userId = bikeViewModel.getCustomerId();
-
-    logger.debug("Accessed the registerBike POST endpoint with user ID: {}", userId);
-
-    if (bindingResult.hasErrors()) {
-        logger.error("Validation errors occurred: {}", bindingResult.getAllErrors());
-        model.addAttribute("users", userService.getAllCustomers());
-        model.addAttribute("vehicleType", VehicleType.values());
-        model.addAttribute("bikeSize", BikeSize.values());
-        return "technician/registerBike";
-    }
-
-    User user = userService.findById(userId);
-    if (user == null) {
-        logger.error("User with ID {} does not exist", userId);
-        bindingResult.rejectValue("customerId", "error.user", "Customer does not exist");
-        model.addAttribute("users", userService.getAllCustomers());
-        return "technician/registerBike";
-    }
-
-
-    Vehicle existingVehicle = vehicleRepository.findByChassisNumber(bikeViewModel.getChassisNumber());
-    if (existingVehicle != null) {
-        logger.error("Vehicle with chassis number {} already exists", bikeViewModel.getChassisNumber());
-        bindingResult.rejectValue("chassisNumber", "error.chassisNumber", "Chassis number already exists");
-        model.addAttribute("users", userService.getAllCustomers());
-        return "technician/registerBike";
-    }
-
-    Vehicle bike = new Vehicle();
-    bike.setBrand(bikeViewModel.geteBikeBrand());
-    bike.setModel(bikeViewModel.getModel());
-    bike.setChassisNumber(bikeViewModel.getChassisNumber());
-    bike.setProductionYear(bikeViewModel.getProductionYear());
-    bike.setVehicleType(bikeViewModel.getVehicleType());
-    bike.setMotorType(bikeViewModel.getMotorType());
-    bike.setBikeSize(bikeViewModel.getBikeSize());
-    bike.setMileage(bikeViewModel.getMileage());
-    bike.setGearType(bikeViewModel.getGearType());
-    bike.setBatteryCapacity(bikeViewModel.getBatteryCapacity());
-    bike.setMaxSupport(bikeViewModel.getMaxSupport());
-    bike.setEnginePowerMax(bikeViewModel.getEngineMaxPower());
-    bike.setEnginePowerNominal(bikeViewModel.getEnginePowerNominal());
-    bike.setEngineTorque(bikeViewModel.getEngineTorque());
-    logger.debug("Created new vehicle: {}", bike);
-    vehicleRepository.save(bike);
-    UserVehicle userVehicle = new UserVehicle();
-    userVehicle.setUser(user);
-    userVehicle.setVehicle(bike);
-    userVehicleService.save(userVehicle);
-
-    logger.info("UserVehicle saved successfully for user ID: {}", userId);
-
-    return "redirect:/technician/testCheckPage";
-}
+//@PostMapping("/registerBike")
+//public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
+//                           BindingResult bindingResult,
+//                           Model model) {
+//    int userId = bikeViewModel.getCustomerId();
+//
+//    logger.debug("Accessed the registerBike POST endpoint with user ID: {}", userId);
+//
+//    if (bindingResult.hasErrors()) {
+//        logger.error("Validation errors occurred: {}", bindingResult.getAllErrors());
+//        model.addAttribute("users", userService.getAllCustomers());
+//        model.addAttribute("vehicleType", VehicleType.values());
+//        model.addAttribute("bikeSize", BikeSize.values());
+//        return "technician/registerBike";
+//    }
+//
+//    User user = userService.findById(userId);
+//    if (user == null) {
+//        logger.error("User with ID {} does not exist", userId);
+//        bindingResult.rejectValue("customerId", "error.user", "Customer does not exist");
+//        model.addAttribute("users", userService.getAllCustomers());
+//        return "technician/registerBike";
+//    }
+//
+//
+//    Vehicle existingVehicle = vehicleRepository.findByChassisNumber(bikeViewModel.getChassisNumber());
+//    if (existingVehicle != null) {
+//        logger.error("Vehicle with chassis number {} already exists", bikeViewModel.getChassisNumber());
+//        bindingResult.rejectValue("chassisNumber", "error.chassisNumber", "Chassis number already exists");
+//        model.addAttribute("users", userService.getAllCustomers());
+//        return "technician/registerBike";
+//    }
+//
+//    Vehicle bike = new Vehicle();
+//    bike.setBrand(bikeViewModel.geteBikeBrand());
+//    bike.setModel(bikeViewModel.getModel());
+//    bike.setChassisNumber(bikeViewModel.getChassisNumber());
+//    bike.setProductionYear(bikeViewModel.getProductionYear());
+//    bike.setVehicleType(bikeViewModel.getVehicleType());
+//    bike.setMotorType(bikeViewModel.getMotorType());
+//    bike.setBikeSize(bikeViewModel.getBikeSize());
+//    bike.setMileage(bikeViewModel.getMileage());
+//    bike.setGearType(bikeViewModel.getGearType());
+//    bike.setBatteryCapacity(bikeViewModel.getBatteryCapacity());
+//    bike.setMaxSupport(bikeViewModel.getMaxSupport());
+//    bike.setEnginePowerMax(bikeViewModel.getEngineMaxPower());
+//    bike.setEnginePowerNominal(bikeViewModel.getEnginePowerNominal());
+//    bike.setEngineTorque(bikeViewModel.getEngineTorque());
+//    logger.debug("Created new vehicle: {}", bike);
+//    vehicleRepository.save(bike);
+//    UserVehicle userVehicle = new UserVehicle();
+//    userVehicle.setUser(user);
+//    userVehicle.setVehicle(bike);
+//    userVehicleService.save(userVehicle);
+//
+//    logger.info("UserVehicle saved successfully for user ID: {}", userId);
+//
+//    return "redirect:/technician/testCheckPage";
+//}
 }

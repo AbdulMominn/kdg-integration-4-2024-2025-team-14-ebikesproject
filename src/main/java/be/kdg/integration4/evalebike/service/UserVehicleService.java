@@ -66,24 +66,24 @@ public class UserVehicleService {
         }
     }
 
-    @Transactional
-    public List<UserVehicle> findUserVehiclesByEverything(Integer vehId,
-                                                          Integer mileage, String vehBrand, String vehModel,
-                                                          String chassisNum, VehicleType vehType,
-                                                          String motorType, Integer testBenchId, Integer ownerId){
-
-        List<UserVehicle> userVehicles = userVehicleRepository.findUserVehiclesByEverything(
-                vehId, mileage, vehBrand, vehModel, chassisNum, vehType, motorType, testBenchId, ownerId);
-
-        userVehicles.forEach( uv -> {
-            uv.getUser().getUserVehicles().size();
-            uv.getVehicle().getUserVehicles().size();
-        });
-
-        logger.error("Vehicles fetched: " + userVehicles.size());
-
-        return userVehicles;
-    }
+//    @Transactional
+//    public List<UserVehicle> findUserVehiclesByEverything(Integer vehId,
+//                                                          Integer mileage, String vehBrand, String vehModel,
+//                                                          String chassisNum, VehicleType vehType,
+//                                                          String motorType, Integer testBenchId, Integer ownerId){
+//
+//        List<UserVehicle> userVehicles = userVehicleRepository.findUserVehiclesByEverything(
+//                vehId, mileage, vehBrand, vehModel, chassisNum, vehType, motorType, testBenchId, ownerId);
+//
+//        userVehicles.forEach( uv -> {
+//            uv.getUser().getUserVehicles().size();
+//            uv.getVehicle().getUserVehicles().size();
+//        });
+//
+//        logger.error("Vehicles fetched: " + userVehicles.size());
+//
+//        return userVehicles;
+//    }
 
     @Transactional
     public List<UserVehicle> getBikesByUserId(int userId) {

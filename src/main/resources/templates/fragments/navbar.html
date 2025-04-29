@@ -47,6 +47,9 @@
             <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/registerBike"   class="nav-link text-white ">Bike</a>
             </li>
+            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/assignBikeToCustomer"   class="nav-link text-white ">Assign Bike</a>
+            </li>
             <li class="nav-item pb-4 " sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/testCheckPage" class="nav-link text-white">Pre-Test</a>
             </li>

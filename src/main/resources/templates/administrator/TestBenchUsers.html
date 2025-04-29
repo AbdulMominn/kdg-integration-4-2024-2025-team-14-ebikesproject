@@ -124,7 +124,7 @@
             <td th:text="${tech.name}"></td>
             <td th:text="${tech.email}"></td>
             <td th:text="${tech.address}"></td>
-            <td th:text="${tech.testBench != null ? tech.testBench.id : 'No TestBench'}"></td>
+            <td th:text="${tech.testBenches != null and #lists.size(tech.testBenches) > 0 ? tech.testBenches.get(0) : 'No TestBench'}"></td>
             <td>
                 <button type="button" class="btn assign-button btn-outline-danger" data-bs-toggle="modal" data-bs-target="#AssignTestBenchModal" th:attr="data-techid=${tech.id}">+/- Bench</button>
 
