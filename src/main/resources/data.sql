@@ -103,15 +103,15 @@ VALUES
 --         (SELECT vehicles.vehicle_id FROM vehicles WHERE chassis_number = '131PQR')
 --     );
 
-INSERT INTO testbenchs (testbench_id, user_id, location, vehicle_id, status)
+INSERT INTO testbenchs (testbench_id, user_id, location, status)
 VALUES
-    (1000, 3, 'Berlin', NULL, 'PENDING'),
-    (2000, NULL, 'Munich', NULL, 'PENDING'),
-    (3000, NULL, 'Hamburg', NULL, 'PENDING'),
-    (4000, NULL, 'Cologne', NULL, 'PENDING'),
-    (5000, NULL, 'Frankfurt', NULL, 'PENDING'),
-    (6000, NULL, 'Stuttgart', NULL, 'PENDING'),
-    (7000, NULL, 'Leipzig', NULL, 'PENDING'),
-    (8000, NULL, 'Dresden', NULL, 'PENDING'),
-    (9000, NULL, 'Nuremberg', NULL, 'PENDING'),
-    (10000, NULL, 'Bremen', NULL, 'PENDING');
+    (1000, 3, 'Berlin',  'PENDING'),
+    (2000, NULL, 'Munich',  'PENDING'),
+    (3000, NULL, 'Hamburg',  'PENDING'),
+    (4000, NULL, 'Cologne',  'PENDING'),
+    (5000, NULL, 'Frankfurt',  'PENDING'),
+    (6000, NULL, 'Stuttgart',  'PENDING'),
+    (7000, NULL, 'Leipzig',  'PENDING'),
+    (8000, NULL, 'Dresden',  'PENDING'),
+    (9000, NULL, 'Nuremberg',  'PENDING'),
+    (10000, NULL, 'Bremen',  'PENDING');

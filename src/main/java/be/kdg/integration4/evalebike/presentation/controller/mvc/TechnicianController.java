@@ -146,7 +146,7 @@ public class TechnicianController {
             return "technician/registerCustomer";
         }
         logger.info("Redirecting to bike registration page after successful customer registration.");
-        return "redirect:/technician/registerBike";
+        return "redirect:/technician/assignBikeToCustomer";
     }
 
     @GetMapping("/registerBike")

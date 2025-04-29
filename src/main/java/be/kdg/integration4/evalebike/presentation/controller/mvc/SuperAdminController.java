@@ -96,42 +96,42 @@ public class SuperAdminController {
         return "superAdmin/customers";
     }
 
-    @GetMapping("/vehicles")
-    public String showVehicles(@RequestParam(required = false) String vehId,
-                               @RequestParam(required = false) Integer productionYear,
-                               @RequestParam(required = false) String vehModel,
-                               @RequestParam(required = false) String brand,
-                               @RequestParam(required = false) String vehicleType,
-                               @RequestParam(required = false) String bikeSize,
-                               @RequestParam(required = false) String bikeUserId,
-                               @RequestParam(required = false) Integer mileage,
-                               @RequestParam(required = false) String chassisNumber,
-                               @RequestParam(required = false) Integer batteryCapacity,
-                               @RequestParam(required = false) Integer maxSupport,
-                               @RequestParam(required = false) Integer enginePowerMax,
-                               @RequestParam(required = false) Integer enginePowerNominal,
-                               @RequestParam(required = false) Integer engineTorque,
-                               @RequestParam(required = false) String motorType,
-                               @RequestParam(required = false) String gearType,
-                               @RequestParam(required = false) String testBenchId,
-                               Model model){
-
-        List<Vehicle> vehicles = vehicleService.findVehiclesByEverything(
-                vehId == null || vehId.isEmpty() ? null : Integer.parseInt(vehId),
-              /* mileage,*/ brand, vehModel, /*chassisNumber,*/
-                vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
-                motorType,
-                testBenchId == null || testBenchId.isEmpty() ? null : Integer.parseInt(testBenchId),
-                bikeUserId == null || bikeUserId.isEmpty() ? null : Integer.parseInt(bikeUserId),
-                productionYear,
-                bikeSize == null || bikeSize.isEmpty() ? null : BikeSize.valueOf(bikeSize),
-                batteryCapacity, maxSupport, enginePowerMax, enginePowerNominal, engineTorque,
-                gearType);
-
-        model.addAttribute("vehicles", vehicles);
-
-        return "superAdmin/vehicles";
-    }
+//    @GetMapping("/vehicles")
+//    public String showVehicles(@RequestParam(required = false) String vehId,
+//                               @RequestParam(required = false) Integer productionYear,
+//                               @RequestParam(required = false) String vehModel,
+//                               @RequestParam(required = false) String brand,
+//                               @RequestParam(required = false) String vehicleType,
+//                               @RequestParam(required = false) String bikeSize,
+//                               @RequestParam(required = false) String bikeUserId,
+//                               @RequestParam(required = false) Integer mileage,
+//                               @RequestParam(required = false) String chassisNumber,
+//                               @RequestParam(required = false) Integer batteryCapacity,
+//                               @RequestParam(required = false) Integer maxSupport,
+//                               @RequestParam(required = false) Integer enginePowerMax,
+//                               @RequestParam(required = false) Integer enginePowerNominal,
+//                               @RequestParam(required = false) Integer engineTorque,
+//                               @RequestParam(required = false) String motorType,
+//                               @RequestParam(required = false) String gearType,
+//                               @RequestParam(required = false) String testBenchId,
+//                               Model model){
+//
+//        List<Vehicle> vehicles = vehicleService.findVehiclesByEverything(
+//                vehId == null || vehId.isEmpty() ? null : Integer.parseInt(vehId),
+//              /* mileage,*/ brand, vehModel, /*chassisNumber,*/
+//                vehicleType == null || vehicleType.isEmpty() ? null : VehicleType.valueOf(vehicleType),
+//                motorType,
+//                testBenchId == null || testBenchId.isEmpty() ? null : Integer.parseInt(testBenchId),
+//                bikeUserId == null || bikeUserId.isEmpty() ? null : Integer.parseInt(bikeUserId),
+//                productionYear,
+//                bikeSize == null || bikeSize.isEmpty() ? null : BikeSize.valueOf(bikeSize),
+//                batteryCapacity, maxSupport, enginePowerMax, enginePowerNominal, engineTorque,
+//                gearType);
+//
+//        model.addAttribute("vehicles", vehicles);
+//
+//        return "superAdmin/vehicles";
+//    }
 
 //    @GetMapping("/testBenches")
 //    public String showTestBenches(@RequestParam(required = false) String id,
