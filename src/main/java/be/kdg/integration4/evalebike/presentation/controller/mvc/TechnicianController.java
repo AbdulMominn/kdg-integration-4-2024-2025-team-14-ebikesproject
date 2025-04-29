@@ -161,6 +161,26 @@ public class TechnicianController {
         return "technician/registerBike";
     }
 
+    @GetMapping("/assignBikeToCustomer")
+    public String assignBikeToCustomer(Model model) {
+        model.addAttribute("bikes", vehicleService.findAllVehicles());
+        model.addAttribute("customers", userService.getAllByRole(Roles.CUSTOMER));
+        return "technician/AssignBikeToCustomer";
+    }
+    @PostMapping("/assignBikes")
+    public String assignBikes(@RequestParam int SelectedCustomer, @RequestParam int bikeId, @RequestParam String chassisnumber, @RequestParam int mileage) {
+        Vehicle bike = vehicleService.findById(bikeId);
+        User customer = userService.findById(SelectedCustomer);
+        UserVehicle vehicle = new UserVehicle();
+        vehicle.setUser(customer);
+        vehicle.setVehicle(bike);
+        vehicle.setChassisNumber(chassisnumber);
+        vehicle.setMileage(mileage);
+        userVehicleService.save(vehicle);
+
+        return "redirect:/technician/assignBikeToCustomer";
+    }
+
 
 @PostMapping("/registerBike")
 public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
