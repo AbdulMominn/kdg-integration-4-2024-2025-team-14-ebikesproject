@@ -25,24 +25,14 @@ public class TestBench {
     private User user;
 
 
-    @OneToOne
-    @JoinColumn(name = "vehicle_id")
-    private Vehicle vehicle;
-
-
     public TestBench() {
     }
 
-    public TestBench(int id, String location, Status status, List<Test> test, User user, Vehicle vehicle) {
+    public TestBench(int id, String location, Status status) {
         this.id = id;
         this.location = location;
         this.status = status;
-        this.test = test;
-        this.user = user;
-        this.vehicle = vehicle;
     }
-
-
 
     public String getLocation() {
         return location;
@@ -76,28 +66,11 @@ public class TestBench {
         this.user = user;
     }
 
-    public Vehicle getVehicle() {
-        return vehicle;
-    }
-
-    public void setVehicle(Vehicle vehicle) {
-        this.vehicle = vehicle;
-    }
-
-    //    private User user;
-    //test becnch
     public int getId() {
         return id;
     }
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    @Override
-    public String toString() {
-        return "TestBench{" +
-                "id=" + id +
-                '}';
     }
 }

@@ -30,6 +30,10 @@ public class Test {
     private TestBench testbench;
 
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "vehicle_id")
+    private Vehicle vehicle;
+
     @OneToOne(mappedBy = "test", cascade = CascadeType.ALL)
     private TestReport testReport;
 
@@ -54,6 +58,14 @@ public class Test {
 
     public void setTestReport(TestReport testReport) {
         this.testReport = testReport;
+    }
+
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
     }
 
     public TestType getTestType() {

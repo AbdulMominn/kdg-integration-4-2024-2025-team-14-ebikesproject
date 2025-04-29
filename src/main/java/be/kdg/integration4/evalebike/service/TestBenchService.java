@@ -22,24 +22,24 @@ public class TestBenchService {
         return testBenchRepository.findAll();
     }
 
-    @Transactional
-    public TestBench getTestBenchById(int id) {
-        TestBench t = testBenchRepository.findTestBenchById(id);
-
-        if (t.getTest() != null){
-            t.getTest().forEach(test -> {
-                test.getTestType();
-            });
-        }
-        if (t.getUser() != null) {
-            t.getUser().getName();
-        }
-        if (t.getVehicle() != null) {
-            t.getVehicle().getModel();
-        }
-
-        return t;
-    }
+//    @Transactional
+//    public TestBench getTestBenchById(int id) {
+//        TestBench t = testBenchRepository.findTestBenchById(id);
+//
+//        if (t.getTest() != null){
+//            t.getTest().forEach(test -> {
+//                test.getTestType();
+//            });
+//        }
+//        if (t.getUser() != null) {
+//            t.getUser().getName();
+//        }
+//        if (t.getVehicle() != null) {
+//            t.getVehicle().getModel();
+//        }
+//
+//        return t;
+//    }
 
     @Transactional
     public TestBench createTestBench(TestBench testBench) {
@@ -65,22 +65,22 @@ public class TestBenchService {
         testBenchRepository.save(testBench);
     }
 
-    @Transactional
-    public List<TestBench> findTestBenchByEverything(Integer id, String location, Status status,
-                                                     Integer userId, Integer vehicleId){
-        List<TestBench> testBenches = testBenchRepository.findTestBenchesByFilters(id, location, status,
-                userId, vehicleId);
+//    @Transactional
+//    public List<TestBench> findTestBenchByEverything(Integer id, String location, Status status,
+//                                                     Integer userId, Integer vehicleId){
+//        List<TestBench> testBenches = testBenchRepository.findTestBenchesByFilters(id, location, status,
+//                userId, vehicleId);
+//
+//        testBenches.forEach( t -> {
+//            t.getTest().size();
+//            if (t.getUser() != null) {
+//                t.getUser().getName();
+//            }
+//            if (t.getVehicle() != null) {
+//                t.getVehicle().getModel();
+//            }
+//        });
 
-        testBenches.forEach( t -> {
-            t.getTest().size();
-            if (t.getUser() != null) {
-                t.getUser().getName();
-            }
-            if (t.getVehicle() != null) {
-                t.getVehicle().getModel();
-            }
-        });
-
-        return testBenches;
-    }
+//        return testBenches;
+//    }
 }

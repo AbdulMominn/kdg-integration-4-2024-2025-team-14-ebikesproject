@@ -86,21 +86,21 @@ public class AdminController {
         return "administrator/TestBenchUsers";
     }
 
-    @PostMapping("/assignTestBench")
-    public String assignTestBench(@RequestParam int techId, @RequestParam int testBenchId , Model model) {
-        var technician =  userService.findById(techId);
-        var ownedTestBench = testBenchService.getTestBenchesByOwner(technician);
-        var testbench = testBenchService.getTestBenchById(testBenchId);
-        testbench.setUser(technician);
-        testBenchService.save(testbench);
-        technician.setTestBenches((List<TestBench>) testbench);
-        System.out.println(technician);
-
-        userService.save(technician);
-
-
-        return "redirect:/admin/testbenchusers";
-    }
+//    @PostMapping("/assignTestBench")
+//    public String assignTestBench(@RequestParam int techId, @RequestParam int testBenchId , Model model) {
+//        var technician =  userService.findById(techId);
+//        var ownedTestBench = testBenchService.getTestBenchesByOwner(technician);
+//        var testbench = testBenchService.getTestBenchById(testBenchId);
+//        testbench.setUser(technician);
+//        testBenchService.save(testbench);
+//        technician.setTestBenches((List<TestBench>) testbench);
+//        System.out.println(technician);
+//
+//        userService.save(technician);
+//
+//
+//        return "redirect:/admin/testbenchusers";
+//    }
 
     @PostMapping("/removeOwnedBench")
     public String removeOwnedTestBench(@RequestParam int BENCH_ID, @RequestParam int techTestBenchDetails, Model model) {

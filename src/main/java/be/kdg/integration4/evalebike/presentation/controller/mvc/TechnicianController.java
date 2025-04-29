@@ -5,7 +5,6 @@ import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.BikeViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.TestActivationViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
-import be.kdg.integration4.evalebike.repository.TestRepository;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import be.kdg.integration4.evalebike.service.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

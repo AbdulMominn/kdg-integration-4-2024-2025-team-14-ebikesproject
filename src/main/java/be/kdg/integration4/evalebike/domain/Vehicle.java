@@ -28,16 +28,19 @@ public class Vehicle {
     private int engineTorque;
     private int productionYear;
 
-    @OneToOne(mappedBy = "vehicle")
-    private TestBench testBench;
+
+    @OneToMany(mappedBy = "vehicle", orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Test> tests = new ArrayList<>();
 
     @OneToMany(mappedBy = "vehicle",orphanRemoval = true, fetch = FetchType.LAZY)
     private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
 
+
+
     public Vehicle() {
     }
 
-    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, int productionYear, TestBench testBench) {
+    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, int productionYear) {
         this.id = id;
         this.brand = brand;
         this.model = model;
@@ -51,7 +54,14 @@ public class Vehicle {
         this.enginePowerNominal = enginePowerNominal;
         this.engineTorque = engineTorque;
         this.productionYear = productionYear;
-        this.testBench = testBench;
+    }
+
+    public List<Test> getTests() {
+        return tests;
+    }
+
+    public void setTests(List<Test> tests) {
+        this.tests = tests;
     }
 
     public BikeSize getBikeSize() {
@@ -67,14 +77,6 @@ public class Vehicle {
 
     public void setGearType(String gearType) {
         this.gearType = gearType;
-    }
-
-    public TestBench getTestBench() {
-        return testBench;
-    }
-
-    public void setTestBench(TestBench testBench) {
-        this.testBench = testBench;
     }
 
     public List<UserVehicle> getUserVehicles() {
@@ -173,23 +175,4 @@ public class Vehicle {
         this.productionYear = productionYear;
     }
 
-    @Override
-    public String toString() {
-        return "Vehicle{" +
-                "id=" + id +
-                ", brand='" + brand + '\'' +
-                ", model='" + model + '\'' +
-                ", vehicleType=" + vehicleType +
-                ", motorType='" + motorType + '\'' +
-                ", bikeSize=" + bikeSize +
-                ", gearType='" + gearType + '\'' +
-                ", batteryCapacity=" + batteryCapacity +
-                ", maxSupport=" + maxSupport +
-                ", enginePowerMax=" + enginePowerMax +
-                ", enginePowerNominal=" + enginePowerNominal +
-                ", engineTorque=" + engineTorque +
-                ", productionYear=" + productionYear +
-                ", testBench=" + testBench +
-                '}';
-    }
 }

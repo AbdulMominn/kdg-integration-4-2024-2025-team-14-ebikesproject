@@ -63,14 +63,14 @@ public class TestService {
 
 
 
-        TestBench testBench = testBenchRepository.findByUser_IdAndVehicle_Id(customerId, vehicleId)
-                .orElseGet(() -> {
-                    logger.warn("No existing test bench found. Creating new one...");
-                    TestBench newBench = new TestBench();
-                    newBench.setUser(technician);
-                    newBench.setVehicle(vehicle);
-                    return testBenchRepository.save(newBench);
-                });
+//        TestBench testBench = testBenchRepository.findByUser_IdAndVehicle_Id(customerId, vehicleId)
+//                .orElseGet(() -> {
+//                    logger.warn("No existing test bench found. Creating new one...");
+//                    TestBench newBench = new TestBench();
+//                    newBench.setUser(technician);
+//                    newBench.setVehicle(vehicle);
+//                    return testBenchRepository.save(newBench);
+//                });
 
         StartTestDto requestDto = new StartTestDto(
                 startTestDto.type(),
@@ -101,7 +101,7 @@ public class TestService {
         logger.info("Test started with external ID: {}", externalId);
 
         Test test = new Test();
-        test.setTestbench(testBench);
+        //test.setTestbench(testBench);
         test.setStartTimestamp(Timestamp.valueOf(LocalDateTime.now()));
         test.setTestType(TestType.valueOf(startTestDto.type()));
         test.setStatus(Status.PENDING);

@@ -133,25 +133,25 @@ public class SuperAdminController {
         return "superAdmin/vehicles";
     }
 
-    @GetMapping("/testBenches")
-    public String showTestBenches(@RequestParam(required = false) String id,
-                                  @RequestParam(required = false) String location,
-                                  @RequestParam(required = false) String status,
-                                  @RequestParam(required = false) String vehicleId,
-                                  @RequestParam(required = false) String userId,
-                                  Model model){
-
-        List<TestBench> testBenches = testBenchService.findTestBenchByEverything(
-                id == null || id.isEmpty() ? null : Integer.parseInt(id),
-                location,
-                status == null || status.isEmpty() ? null : Status.valueOf(status),
-                vehicleId == null || vehicleId.isEmpty() ? null : Integer.parseInt(vehicleId),
-                userId == null || userId.isEmpty() ? null : Integer.parseInt(userId));
-
-        model.addAttribute("testBenches", testBenches);
-
-        return "superAdmin/testBenches";
-    }
+//    @GetMapping("/testBenches")
+//    public String showTestBenches(@RequestParam(required = false) String id,
+//                                  @RequestParam(required = false) String location,
+//                                  @RequestParam(required = false) String status,
+//                                  @RequestParam(required = false) String vehicleId,
+//                                  @RequestParam(required = false) String userId,
+//                                  Model model){
+//
+//        List<TestBench> testBenches = testBenchService.findTestBenchByEverything(
+//                id == null || id.isEmpty() ? null : Integer.parseInt(id),
+//                location,
+//                status == null || status.isEmpty() ? null : Status.valueOf(status),
+//                vehicleId == null || vehicleId.isEmpty() ? null : Integer.parseInt(vehicleId),
+//                userId == null || userId.isEmpty() ? null : Integer.parseInt(userId));
+//
+//        model.addAttribute("testBenches", testBenches);
+//
+//        return "superAdmin/testBenches";
+//    }
 
     @GetMapping("/users/{id}")
     public String showUser(@PathVariable int id,
@@ -172,13 +172,13 @@ public class SuperAdminController {
         return "superAdmin/vehicleDetails";
     }
 
-    @GetMapping("/testBenches/{id}")
-    public String showTestBench(@PathVariable int id, Model model){
-        TestBench testBench = testBenchService.getTestBenchById(id);
-
-        model.addAttribute("testBench", testBench);
-        return "superAdmin/testBenchDetails";
-    }
+//    @GetMapping("/testBenches/{id}")
+//    public String showTestBench(@PathVariable int id, Model model){
+//        TestBench testBench = testBenchService.getTestBenchById(id);
+//
+//        model.addAttribute("testBench", testBench);
+//        return "superAdmin/testBenchDetails";
+//    }
 
     @PostMapping("/users/{id}")
     public String updateUser(@PathVariable int id,
