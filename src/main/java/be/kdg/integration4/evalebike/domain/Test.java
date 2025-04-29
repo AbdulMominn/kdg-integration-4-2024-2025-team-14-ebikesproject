@@ -34,8 +34,8 @@ public class Test {
 
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "userVehicle_id")
-    private Vehicle userVehicle;
+    @JoinColumn(name = "vehicle_id")
+    private Vehicle vehicle;
 
     @OneToMany(mappedBy = "test", cascade = CascadeType.ALL)
     private List<TestReport> testReports = new ArrayList<>();
@@ -53,9 +53,12 @@ public class Test {
         this.status = status;
     }
 
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
 
-    public Vehicle getUserVehicle() {
-        return userVehicle;
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
     }
 
     public List<TestReport> getTestReports() {
@@ -66,9 +69,6 @@ public class Test {
         this.testReports = testReports;
     }
 
-    public void setUserVehicle(Vehicle userVehicle) {
-        this.userVehicle = userVehicle;
-    }
 
     public TestType getTestType() {
         return testType;
