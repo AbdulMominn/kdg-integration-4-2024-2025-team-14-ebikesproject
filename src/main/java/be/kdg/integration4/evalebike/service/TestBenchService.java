@@ -5,12 +5,15 @@ import be.kdg.integration4.evalebike.domain.TestBench;
 import be.kdg.integration4.evalebike.domain.User;
 import be.kdg.integration4.evalebike.repository.TestBenchRepository;
 import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class TestBenchService {
+    private static final Logger logger = LoggerFactory.getLogger(TestBenchService.class);
     private final TestBenchRepository testBenchRepository;
 
     public TestBenchService(TestBenchRepository testBenchRepository) {
@@ -22,24 +25,29 @@ public class TestBenchService {
         return testBenchRepository.findAll();
     }
 
-//    @Transactional
-//    public TestBench getTestBenchById(int id) {
-//        TestBench t = testBenchRepository.findTestBenchById(id);
-//
-//        if (t.getTest() != null){
-//            t.getTest().forEach(test -> {
-//                test.getTestType();
-//            });
-//        }
-//        if (t.getUser() != null) {
-//            t.getUser().getName();
-//        }
-//        if (t.getVehicle() != null) {
-//            t.getVehicle().getModel();
-//        }
-//
-//        return t;
-//    }
+    @Transactional
+    public TestBench getTestBenchById(int id) {
+        TestBench t = testBenchRepository.findTestBenchById(id);
+
+        if (t.getTest() != null){
+            t.getTest().forEach(test -> {
+                test.getTestType();
+            });
+        }
+        if (t.getUser() != null) {
+            t.getUser().getName();
+        }
+        if (t.getTest() != null) {
+            t.getTest().forEach(te -> {
+                te.getId();
+                if (te.getVehicle() != null) {
+                    te.getVehicle().getId();
+                }
+            });
+        }
+
+        return t;
+    }
 
     @Transactional
     public TestBench createTestBench(TestBench testBench) {
@@ -65,22 +73,31 @@ public class TestBenchService {
         testBenchRepository.save(testBench);
     }
 
-//    @Transactional
-//    public List<TestBench> findTestBenchByEverything(Integer id, String location, Status status,
-//                                                     Integer userId, Integer vehicleId){
-//        List<TestBench> testBenches = testBenchRepository.findTestBenchesByFilters(id, location, status,
-//                userId, vehicleId);
-//
-//        testBenches.forEach( t -> {
-//            t.getTest().size();
-//            if (t.getUser() != null) {
-//                t.getUser().getName();
-//            }
-//            if (t.getVehicle() != null) {
-//                t.getVehicle().getModel();
-//            }
-//        });
+    @Transactional
+    public List<TestBench> findTestBenchByEverything(Integer id, String location, Status status,
+                                                     Integer userId, Integer testId){
+        List<TestBench> testBenches = testBenchRepository.findTestBenchesByFilters(id, location, status,
+                userId, testId);
 
-//        return testBenches;
-//    }
+        testBenches.forEach( t -> {
+            t.getTest().size();
+            if (t.getUser() != null) {
+                t.getUser().getName();
+            }
+            if (t.getTest() != null) {
+                t.getTest().forEach(te -> {
+                    te.getId();
+                    if (te.getVehicle() != null) {
+                        te.getVehicle().getId(); // safe
+                    }
+                });
+            }
+        });
+
+        if(testBenches.isEmpty()){
+            logger.error("No Test Benches found");
+        }
+
+        return testBenches;
+    }
 }

@@ -49,9 +49,12 @@
 
     <!-- Type -->
     <div class="mb-3">
-      <strong>Vehicle Type:</strong>
-      <span class="view-mode" th:text="${vehicle != null ? vehicle.vehicleType : 'N/A'}"></span>
-      <input type="text" class="form-control edit-mode d-none" th:field="*{vehicle.vehicleType}"/>
+      <strong>Tests:</strong>
+      <input list="testOptions" name="test" id="test" class="form-control">
+
+      <datalist id="testOptions">
+        <option th:each="t : ${testBench.test}" th:value="${t.id}" th:text="${t.id} + '.' + (${t.vehicle != null ? t.vehicle.model : 'No Vehicle'}) + '.' + ${t.testType}"></option>
+      </datalist>
     </div>
 
     <!-- Status -->

@@ -24,20 +24,20 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Integer> {
     TestBench findTestBenchesByUser(User user);
 
     List<TestBench> findAllByUser(User user);
-//
-//    @Query("SELECT tb FROM TestBench tb " +
-//            "LEFT JOIN tb.user u " +
-//            "LEFT JOIN tb.vehicle v " +
-//            "WHERE (:id IS NULL OR tb.id = :id) " +
-//            "AND (:location IS NULL OR LOWER(tb.location) LIKE LOWER(CAST(CONCAT('%', :location, '%') AS string)))" +
-//            "AND (:status IS NULL OR tb.status = :status) " +
-//            "AND (:userId IS NULL OR u.id = :userId) " +
-//            "AND (:vehicleId IS NULL OR v.id = :vehicleId)")
-//    List<TestBench> findTestBenchesByFilters(
-//            Integer id,
-//            String location,
-//            Status status,
-//            Integer userId,
-//            Integer vehicleId
-//    );
+
+    @Query("SELECT tb FROM TestBench tb " +
+            "LEFT JOIN tb.user u " +
+            "LEFT JOIN tb.test t " +
+            "WHERE (:id IS NULL OR tb.id = :id) " +
+            "AND (:location IS NULL OR LOWER(tb.location) LIKE LOWER(CAST(CONCAT('%', :location, '%') AS string)))" +
+            "AND (:status IS NULL OR tb.status = :status) " +
+            "AND (:userId IS NULL OR u.id = :userId) " +
+            "AND (:testId IS NULL OR t.id = :testId)")
+    List<TestBench> findTestBenchesByFilters(
+            Integer id,
+            String location,
+            Status status,
+            Integer userId,
+            Integer testId
+    );
 }
