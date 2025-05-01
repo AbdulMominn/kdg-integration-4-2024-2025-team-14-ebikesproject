@@ -27,15 +27,15 @@ public class Test {
     @Enumerated(EnumType.STRING)
     private Status status;
 
-
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "testbench_id", nullable = false)
     private TestBench testbench;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "uservehicle_id", nullable = false)
+    private UserVehicle userVehicle;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "vehicle_id")
-    private Vehicle vehicle;
+
 
     @OneToMany(mappedBy = "test", cascade = CascadeType.ALL)
     private List<TestReport> testReports = new ArrayList<>();
@@ -53,12 +53,12 @@ public class Test {
         this.status = status;
     }
 
-    public Vehicle getVehicle() {
-        return vehicle;
+    public UserVehicle getUserVehicle() {
+        return userVehicle;
     }
 
-    public void setVehicle(Vehicle vehicle) {
-        this.vehicle = vehicle;
+    public void setUserVehicle(UserVehicle userVehicle) {
+        this.userVehicle = userVehicle;
     }
 
     public List<TestReport> getTestReports() {

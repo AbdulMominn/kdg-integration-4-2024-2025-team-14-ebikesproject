@@ -5,6 +5,8 @@ import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "uservehicles",uniqueConstraints = {@UniqueConstraint(columnNames ={"user_id","vehicle_id","chassis_number"})})
@@ -27,6 +29,9 @@ public class UserVehicle {
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Vehicle vehicle;
 
+    @OneToMany(mappedBy = "userVehicle", cascade = CascadeType.ALL)
+    private List<Test> tests = new ArrayList<>();
+
 
     public UserVehicle() {
     }
@@ -37,6 +42,14 @@ public class UserVehicle {
         this.chassisNumber = chassisNumber;
         this.user = user;
         this.vehicle = vehicle;
+    }
+
+    public List<Test> getTests() {
+        return tests;
+    }
+
+    public void setTests(List<Test> tests) {
+        this.tests = tests;
     }
 
     public User getUser() {
