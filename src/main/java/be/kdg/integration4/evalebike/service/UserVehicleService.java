@@ -107,5 +107,8 @@ public class UserVehicleService {
         return userVehicles;
     }
 
+    public List<UserVehicle> getUserVehiclesByUserId(int userId) {
+        return userVehicleRepository.findUserVehiclesByUserId(userId);
+    }
 
 }

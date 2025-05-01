@@ -158,3 +158,8 @@ async function downloadReport(testId) {
         document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
     }
 }
+const customerID = document.getElementById('CustomerOptions')
+console.log(customerID)
+
+
+

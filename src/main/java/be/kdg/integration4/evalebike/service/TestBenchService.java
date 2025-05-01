@@ -25,6 +25,8 @@ public class TestBenchService {
         return testBenchRepository.findAll();
     }
 
+
+
     @Transactional
     public TestBench getTestBenchById(int id) {
         TestBench t = testBenchRepository.findTestBenchById(id);
@@ -40,8 +42,8 @@ public class TestBenchService {
         if (t.getTest() != null) {
             t.getTest().forEach(te -> {
                 te.getId();
-                if (te.getVehicle() != null) {
-                    te.getVehicle().getId();
+                if (te.getUserVehicle() != null) { //changed by momin cuz was a mistake in a repo by  hasham
+                    te.getUserVehicle().getId();
                 }
             });
         }
@@ -64,11 +66,6 @@ public class TestBenchService {
     }
 
     @Transactional
-    public List<TestBench> getTestBenchesByOwner(User user) {
-        return testBenchRepository.findAllByUser(user);
-    }
-
-    @Transactional
     public void save(TestBench testBench) {
         testBenchRepository.save(testBench);
     }
@@ -87,8 +84,8 @@ public class TestBenchService {
             if (t.getTest() != null) {
                 t.getTest().forEach(te -> {
                     te.getId();
-                    if (te.getVehicle() != null) {
-                        te.getVehicle().getId(); // safe
+                    if (te.getUserVehicle() != null) {
+                        te.getUserVehicle().getId(); // safe
                     }
                 });
             }
@@ -100,4 +97,9 @@ public class TestBenchService {
 
         return testBenches;
     }
+
+    public List<TestBench> getTestBenchesByUserId(int id ) {
+        return testBenchRepository.findTestBenchByUser_Id(id);
+    }
 }
+

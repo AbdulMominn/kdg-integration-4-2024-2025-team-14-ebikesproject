@@ -40,10 +40,10 @@ body{
     transition: color 1s ease;
 }
 .logo_sidebar:hover{
-    color:#5a9298;
+    color:#263e67;
 }
 .nav-item > a:hover{
-    background-color:#5a9298;
+    background-color:#263e67;
 }
 
 

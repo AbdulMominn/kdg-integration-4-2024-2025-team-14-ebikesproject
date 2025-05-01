@@ -124,7 +124,7 @@ public class User {
                 ", phoneNumber='" + phoneNumber + '\'' +
                 ", address='" + address + '\'' +
                 ", password='" + password + '\'' +
-                ", userVehicles=" + userVehicles +
+
                 '}';
     }
 }

@@ -116,7 +116,7 @@ VALUES
 INSERT INTO uservehicles (
     uservehicle_id, user_id, vehicle_id, mileage, chassis_number
 ) VALUES
-    (1, 1, 1, 1234, 'SN-0001');
+    (30, 1, 1, 1234, 'SN-0001');
 -- add more mappings as needed, just keep IDs unique
 
 -- 4) TESTBENCHES  ←── define each PK exactly once

@@ -6,6 +6,7 @@ import be.kdg.integration4.evalebike.domain.Roles;
 import be.kdg.integration4.evalebike.domain.Status;
 import be.kdg.integration4.evalebike.domain.TestBench;
 import be.kdg.integration4.evalebike.domain.User;
+import be.kdg.integration4.evalebike.service.AlertService;
 import be.kdg.integration4.evalebike.service.TestBenchService;
 import be.kdg.integration4.evalebike.service.UserService;
 import jakarta.servlet.http.HttpSession;
@@ -66,7 +67,6 @@ public class AdminController {
 
         if (tech_id != null) {
             User selectedTech = userService.findById(tech_id);
-            selectedTech.getTestBenches().size();
             model.addAttribute("SelectedTech", selectedTech);
         }
         System.out.println("SelectedTech: " + tech_id); // Check if it's null
@@ -75,32 +75,30 @@ public class AdminController {
         model.addAttribute("testBenches", testBenchService.getAllTestBenches());
 
 
-        List<User> technicians = userService.getAllByRole(Roles.TECHNICIAN);
-        for (User tech : technicians) {
-            tech.getTestBenches().size(); // Force load for each technician
-        }
+        List<User> technicians = userService.getRolesWithTestBenches(Roles.TECHNICIAN);
+//        for (User tech : technicians) {
+//            tech.getTestBenches().size(); // Force load for each technician
+//        }
         model.addAttribute("technicians", technicians);
-
 
 //        model.addAttribute("technicians", userService.getAllByRole(Roles.TECHNICIAN));
         return "administrator/TestBenchUsers";
     }
 
-//    @PostMapping("/assignTestBench")
-//    public String assignTestBench(@RequestParam int techId, @RequestParam int testBenchId , Model model) {
-//        var technician =  userService.findById(techId);
-//        var ownedTestBench = testBenchService.getTestBenchesByOwner(technician);
-//        var testbench = testBenchService.getTestBenchById(testBenchId);
-//        testbench.setUser(technician);
-//        testBenchService.save(testbench);
-//        technician.setTestBenches((List<TestBench>) testbench);
-//        System.out.println(technician);
-//
-//        userService.save(technician);
-//
-//
-//        return "redirect:/admin/testbenchusers";
-//    }
+    @PostMapping("/assignTestBench")
+    public String assignTestBench(@RequestParam int techId, @RequestParam int testBenchId , Model model) {
+        var technician =  userService.findById(techId);
+        var testBench = testBenchService.getTestBenchById(testBenchId);
+        testBench.setUser(technician);
+        testBenchService.save(testBench);
+        technician.getTestBenches().add(testBench);
+        System.out.println(technician);
+        userService.save(technician);
+
+
+
+        return "redirect:/admin/testbenchusers";
+    }
 
     @PostMapping("/removeOwnedBench")
     public String removeOwnedTestBench(@RequestParam int BENCH_ID, @RequestParam int techTestBenchDetails, Model model) {

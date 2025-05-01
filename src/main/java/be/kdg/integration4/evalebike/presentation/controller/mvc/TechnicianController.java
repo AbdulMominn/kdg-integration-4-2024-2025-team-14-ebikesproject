@@ -22,6 +22,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -35,15 +36,17 @@ public class TechnicianController {
     private final VehicleRepository vehicleRepository;
     private final TestReportService testReportService;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
+    private final TestBenchService testBenchService;
 
 
-    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, BCryptPasswordEncoder bCryptPasswordEncoder) {
+    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, BCryptPasswordEncoder bCryptPasswordEncoder, TestBenchService testBenchService) {
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
         this.vehicleRepository = vehicleRepository;
         this.testReportService = testReportService;
         this.bCryptPasswordEncoder = bCryptPasswordEncoder;
+        this.testBenchService = testBenchService;
     }
 
     @GetMapping("/home")
@@ -68,6 +71,8 @@ public class TechnicianController {
         return "redirect:/technician/home";
     }*/
 
+
+
     @GetMapping("/LiveData")
     public String showLivePage() {
 
@@ -75,15 +80,20 @@ public class TechnicianController {
     }
 
     @GetMapping("/testCheckPage")
-    public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,Model model) {
+    public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,@RequestParam(required = false) Integer selected_customer,Model model) {
         List<User> customers= userService.getAllCustomers();
-        List<Vehicle> vehicles= vehicleService.findAllVehicles();
+
+        List<UserVehicle> userVehicles = new ArrayList<>();
+        if (selected_customer != null) {
+            userVehicles= userVehicleService.getUserVehiclesByUserId(selected_customer);
+        }
         int testBenchId=technician.getId();
-        System.out.println(testBenchId + "TECH ID TEMP HUZAIFA PROB");
+        List<TestBench> testBench= testBenchService.getTestBenchesByUserId(testBenchId);
         model.addAttribute("customers", customers);
-        model.addAttribute("bikes", vehicles);
+        model.addAttribute("bikes", userVehicles);
         model.addAttribute("testTypes", TestType.values());
         model.addAttribute("activationData", new TestActivationViewModel());
+        model.addAttribute("TestBenches", testBench );
         logger.debug("Attributes loaded: {}", model);
         return "technician/testCheckPage";
     }
@@ -124,6 +134,7 @@ public class TechnicianController {
             logger.warn("Validation errors found during registration for email: {}", userViewModel.getEmail());
             return "technician/registerCustomer";
         }
+
         try {
             User user = new User();
             user.setName(userViewModel.getName());
@@ -154,6 +165,7 @@ public class TechnicianController {
         return "technician/registerBike";
     }
 
+
     @PostMapping("/registerBike")
     public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
                                BindingResult bindingResult,
@@ -183,13 +195,14 @@ public class TechnicianController {
         return "redirect:/technician/assignBikeToCustomer";
     }
 
+
+
     @GetMapping("/assignBikeToCustomer")
     public String assignBikeToCustomer(Model model) {
         model.addAttribute("bikes", vehicleService.findAllVehicles());
         model.addAttribute("customers", userService.getAllByRole(Roles.CUSTOMER));
         return "technician/AssignBikeToCustomer";
     }
-
     @PostMapping("/assignBikes")
     public String assignBikes(@RequestParam int SelectedCustomer, @RequestParam int bikeId, @RequestParam String chassisnumber, @RequestParam int mileage) {
         Vehicle bike = vehicleService.findById(bikeId);
@@ -202,4 +215,5 @@ public class TechnicianController {
         userVehicleService.save(vehicle);
         return "redirect:/technician/assignBikeToCustomer";
     }
+
 }

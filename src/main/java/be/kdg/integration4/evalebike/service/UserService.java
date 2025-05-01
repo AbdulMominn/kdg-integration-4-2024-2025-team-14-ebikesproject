@@ -141,6 +141,10 @@ public class UserService {
     }
 
 
+    @Transactional
+    public List<User> getRolesWithTestBenches(Roles role){
+        return userRepository.findUserWithTestBench(role);
+    }
 
 
 

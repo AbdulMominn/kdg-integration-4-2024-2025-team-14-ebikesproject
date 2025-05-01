@@ -16,8 +16,11 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Integer> {
 
     TestBench findTestBenchById(int id);
 
+    List<TestBench> findTestBenchByUser_Id(int id);
 
     void deleteTestBenchById(int id);
+
+    List<TestBench> findTestBenchesById(int id);
 
     TestBench findTestBenchByLocation(String location);
 
