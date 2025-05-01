@@ -100,11 +100,11 @@ public class UserVehicleService {
     }
 
     @Transactional
-    public List<Vehicle> getVehiclesByUserId(int userId) {
+    public List<UserVehicle> getVehiclesByUserId(int userId) {
         logger.debug("Fetching vehicles for user with ID: " + userId);
-        List<Vehicle> vehicles= userVehicleRepository.findVehiclesByUserId(userId);
-        logger.debug("Fetched " + vehicles.size() + " vehicles for user ID: " + userId);
-        return vehicles;
+        List<UserVehicle> userVehicles= userVehicleRepository.findVehiclesByUserId(userId);
+        logger.debug("Fetched " + userVehicles.size() + " vehicles for user ID: " + userId);
+        return userVehicles;
     }
 
 

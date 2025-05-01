@@ -58,16 +58,59 @@ VALUES
 
     ('Bob Brown', 'bob.brown@example.com', '444-789-0123', '101 Birch St', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER');
 
-INSERT INTO vehicles (brand, model, production_year, vehicle_type, motor_type, bike_size, gear_type, battery_capacity, max_support, engine_power_max, engine_power_nominal, engine_torque)
+INSERT INTO vehicles (brand, model, vehicle_type, motor_type, bike_size, gear_type, battery_capacity, max_support, engine_power_max, engine_power_nominal, engine_torque ,production_year)
 VALUES
-    ('Brand1', 'Model1',  2020, 'EBIKE', 'Electric', 'MEDIUM',  'Shimano', 500, 5, 250, 200, 40),
-    ('Brand2', 'Model2',  2019, 'SCOOTER', 'Gasoline', 'LARGE',  'SRAM', 400, 4, 300, 250, 50),
-    ('Brand3', 'Model3',  2021, 'EBIKE', 'Manual', 'SMALL',  'Campagnolo', 600, 6, 200, 150, 35),
-    ('Brand4', 'Model4',  2018, 'SCOOTER', 'Gasoline', 'MEDIUM',  'Shimano', 450, 3, 350, 300, 60),
-    ('Brand5', 'Model5',  2023, 'EBIKE', 'Electric', 'LARGE', 'SRAM', 550, 5, 280, 230, 45),
-    ('Brand6', 'Model6',  2022, 'SCOOTER', 'Electric', 'MEDIUM',  'Shimano', 500, 4, 320, 270, 55),
-    ('Brand7', 'Model7',  2024, 'SCOOTER', 'Electric', 'SMALL',  'Shimano', 500, 4, 320, 270, 55);;
+    ('Brand1', 'Model1' , 'EBIKE', 'Electric', 'MEDIUM',  'Shimano', 500, 5, 250, 200, 40,2020),
+    ('Brand2', 'Model2',   'SCOOTER', 'Gasoline', 'LARGE',  'SRAM', 400, 4, 300, 250, 50,2019),
+    ('Brand3', 'Model3',   'EBIKE', 'Manual', 'SMALL',  'Campagnolo', 600, 6, 200, 150, 35,2021),
+    ('Brand4', 'Model4', 'SCOOTER', 'Gasoline', 'MEDIUM',  'Shimano', 450, 3, 350, 300, 60,  2018),
+    ('Brand5', 'Model5', 'EBIKE', 'Electric', 'LARGE', 'SRAM', 550, 5, 280, 230, 45,  2023),
+    ('Brand6', 'Model6', 'SCOOTER', 'Electric', 'MEDIUM',  'Shimano', 500, 4, 320, 270, 55,  2022),
+    ('Brand7', 'Model7', 'SCOOTER', 'Electric', 'SMALL',  'Shimano', 500, 4, 320, 270, 55,  2024),
+    ('Brand8', 'Model8', 'EBIKE', 'Electric', 'LARGE',  'Buniya', 500, 4, 320, 270, 55,  2024);;;;
 
+INSERT INTO uservehicles (user_id, vehicle_id, chassis_number, mileage)
+VALUES
+    (
+        (SELECT user_id FROM users WHERE email = 'john.doe@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand1'),
+        'JD-001', 1200
+    ),
+    (
+        (SELECT user_id FROM users WHERE email = 'jane.smith@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand2'),
+        'JS-002', 850
+    ),
+    (
+        (SELECT user_id FROM users WHERE email = 'alice.johnson@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand3'),
+        'AJ003', 950
+    ),
+    (
+        (SELECT user_id FROM users WHERE email = 'bob.brown@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand4'),
+        'BB004', 1330
+    ),
+    (
+        (SELECT user_id FROM users WHERE email = 'bob.brown@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand8'),
+        'XX004', 130
+    ),
+    (
+        (SELECT user_id FROM users WHERE email = 'john.doe@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand5'),
+        'JD005', 2200
+    ),
+    (
+        (SELECT user_id FROM users WHERE email = 'jane.smith@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand6'),
+        'JS006', 1700
+    ),
+    (
+        (SELECT user_id FROM users WHERE email = 'alice.johnson@example.com'),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand7'),
+        'AJ007', 1050
+    );
 
 
 -- INSERT INTO uservehicles (user_id, vehicle_id)

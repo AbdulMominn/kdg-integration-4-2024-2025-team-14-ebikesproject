@@ -38,6 +38,6 @@ public interface UserVehicleRepository extends JpaRepository<UserVehicle, Long> 
     void deleteById(int id);
 
     //Get bikes for the user by user id
-    @Query("SELECT uv.vehicle FROM UserVehicle uv WHERE uv.user.id = :userId")
-    List<Vehicle> findVehiclesByUserId(@Param("userId") int userId);
+    @Query("SELECT uv  FROM UserVehicle uv  JOIN FETCH  uv.vehicle v WHERE uv.user.id = :userId")
+    List<UserVehicle> findVehiclesByUserId(@Param("userId") int userId);
 }
