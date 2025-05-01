@@ -19,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestTemplate;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.security.core.context.SecurityContextHolder;
 
@@ -177,5 +178,22 @@ public class TestService {
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=report.csv")
                 .contentType(MediaType.parseMediaType("text/csv"))
                 .body(resource);
+    }
+
+    @Transactional
+    public List<Test> findTestByEverything(Integer testId,
+                                     String externalTestId,
+                                     Timestamp startTimestamp,
+                                     Timestamp endTimestamp,
+                                     TestType testType,
+                                     Status status,
+                                     Integer testBenchId){
+        List<Test> tests = testRepository.findTestsByFilters(testId, externalTestId, startTimestamp, endTimestamp, testType, status, testBenchId);
+
+        tests.forEach(t -> {
+            t.getTestbench().getId();
+        });
+
+        return tests;
     }
 }

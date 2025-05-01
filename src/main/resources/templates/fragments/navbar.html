@@ -96,25 +96,25 @@
                 <a href="/superAdmin/testBenches" class="nav-link text-white ">Test Benches</a>
             </li>
 
-            <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Reports & Analytics</div>
+            <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Tests & Reports</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Usage Reports</a>
+                <a href="/superAdmin/tests" class="nav-link text-white ">Tests</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Performance Reports</a>
+                <a href="/superAdmin/testReports" class="nav-link text-white ">Test Reports</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">SuperAdmin</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Messages</a>
+                <a href="/" class="nav-link text-white ">Notifications</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
                 <a href="/" class="nav-link text-white ">Logs</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Actions</a>
+                <a href="/" class="nav-link text-white ">Actions</a> <!-- Idk what i wanted to do with this-->
             </li>
 
         </ul>

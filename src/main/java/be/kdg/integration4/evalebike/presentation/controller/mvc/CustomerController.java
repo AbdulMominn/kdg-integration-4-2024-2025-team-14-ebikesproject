@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
 import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
-import be.kdg.integration4.evalebike.domain.User;
 import be.kdg.integration4.evalebike.domain.UserVehicle;
 import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.repository.UserRepository;
@@ -38,25 +37,20 @@ public class CustomerController {
     public String customerDashboard(@AuthenticationPrincipal CustomUserDetails customUserDetails, Model model) {
         int id = customUserDetails.getId();
         System.out.println(id);
-        List<Vehicle> vehicles = userVehicleService.getVehiclesByUserId(id);
-        System.out.println(vehicles);
+        List<UserVehicle> userVehicles = userVehicleService.getVehiclesByUserId(id);
+//        System.out.println();
         model.addAttribute("userDetails", customUserDetails);
-        model.addAttribute("vehicles", vehicles);
+        model.addAttribute("userVehicles", userVehicles);
         return "customer/customerDashboard";
     }
 
-//    @GetMapping("reportOverview")
-//    public String reportOverview(Model model) {
-//        return "customer/reportOverview";
-//    }
 @GetMapping("reportOverview")
 public String reportOverview(@AuthenticationPrincipal CustomUserDetails customUserDetails, Model model) {
          int id = customUserDetails.getId();
          System.out.println(id);
-         List<Vehicle> vehicles = userVehicleService.getVehiclesByUserId(id);
-        System.out.println(vehicles);
-         model.addAttribute("vehicles", vehicles);
-
+         List<UserVehicle> userVehicles = userVehicleService.getVehiclesByUserId(id);
+         System.out.println(userVehicles);
+         model.addAttribute("userVehicles", userVehicles);
          return "customer/reportOverview";
 
 }

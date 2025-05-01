@@ -84,7 +84,7 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 540px) {
     .navbar-brand {
         font-size: 1.5rem;
         transition: all 0.3s ease;
@@ -112,7 +112,7 @@
  :root {
      --primary-color: #FFA500;
      --secondary-color: #28a745;
-     --dark-overlay: rgba(0, 0, 0, 0.65);
+     --dark-overlay: rgba(0, 0, 0, 0.1);
  }
 
 body {
@@ -160,7 +160,8 @@ body {
 }
 
 .bike-specs {
-    background-color: rgba(0, 0, 0, 0.3);
+background-color: rgba(255, 165, 0, 0.5); /* 10% visible orange */;
+    /*background-color: rgba(0, 0, 0, 0.2);*/
     border-radius: 8px;
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
@@ -248,7 +249,7 @@ body {
     margin-top: 10px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 540px) {
     body {
         margin-right: 40px;
         overflow-x: hidden;

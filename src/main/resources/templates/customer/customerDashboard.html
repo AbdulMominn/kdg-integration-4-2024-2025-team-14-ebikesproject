@@ -26,21 +26,22 @@
     <div class="container-fluid bike-carousel-container">
         <div id="bikeCarousel" class="carousel slide h-100" data-bs-ride="carousel" data-bs-interval="8000">
             <div class="carousel-inner h-100">
-                <div class="carousel-item h-100" th:classappend="${iterStat.index == 0} ? 'active'" th:each="v, iterStat : ${vehicles}">
+                <div class="carousel-item h-100" th:classappend="${iterStat.index == 0} ? 'active'" th:each="v, iterStat : ${userVehicles}">
                     <div class="row h-100">
                         <div class="col-md-6"></div>
                         <div class="col-md-6  align-items-center justify-content-center">
                             <div class="bike-info-card">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <div>
-                                        <h1 class="bike-model" th:text="${v.model}">Model</h1>
-                                        <div class="bike-brand" th:text="${v.brand}">Brand</div>
+                                        <h1 class="bike-model" th:text="${v.vehicle.model}">Model</h1>
+                                        <div class="bike-brand" th:text="${v.vehicle.brand}">Brand</div>
+                                        <div class="QRCode bi-qr-code-scan container justify-content-end " style="width: 80px;height: 80px;"> QR Code</div>
                                     </div>
 
                                 </div>
                                 <div class="size-btn-container">
                                     <span class="fw-bold me-1">Size:</span>
-                                    <div class="size-badge" th:text="${v.bikeSize}"></div>
+                                    <div class="size-badge" th:text="${v.vehicle.bikeSize}"></div>
                                 </div>
 
                                 <div class="bike-specs">
@@ -53,17 +54,17 @@
                                         <div class="spec-item">
                                             <i class="bi bi-calendar-event"></i>
                                             <span class="spec-label">Year:</span>
-                                            <span th:text="${v.productionYear}"></span>
+                                            <span th:text="${v.vehicle.productionYear}"></span>
                                         </div>
                                         <div class="spec-item">
                                             <i class="bi bi-bicycle"></i>
                                             <span class="spec-label">Type:</span>
-                                            <span th:text="${v.vehicleType}"></span>
+                                            <span th:text="${v.vehicle.vehicleType}"></span>
                                         </div>
                                         <div class="spec-item">
                                             <i class="bi bi-lightning-charge"></i>
                                             <span class="spec-label">Motor:</span>
-                                            <span th:text="${v.motorType}"></span>
+                                            <span th:text="${v.vehicle.motorType}"></span>
                                         </div>
                                         <div class="spec-item" style="grid-column: span 2;">
                                             <i class="bi bi-speedometer2"></i>

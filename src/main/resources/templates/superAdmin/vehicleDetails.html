@@ -77,16 +77,6 @@
         <hr>
 
         <div class="mb-3">
-            <strong>Mileage:</strong>
-            <span class="view-mode" th:text="${vehicle.mileage}"></span>
-            <input type="number" class="form-control edit-mode d-none" th:field="*{mileage}"/>
-        </div>
-        <div class="mb-3">
-            <strong>Chassis Number:</strong>
-            <span class="view-mode" th:text="${vehicle.chassisNumber}"></span>
-            <input type="text" class="form-control edit-mode d-none" th:field="*{chassisNumber}"/>
-        </div>
-        <div class="mb-3">
             <strong>Battery Capacity (Wh):</strong>
             <span class="view-mode" th:text="*{batteryCapacity}"></span>
             <input type="number" class="form-control edit-mode d-none" th:field="*{batteryCapacity}" />
@@ -124,12 +114,6 @@
             <input type="text" class="form-control edit-mode d-none" th:field="*{gearType}" />
         </div>
         <hr>
-
-        <div class="mb-3">
-            <strong>Test Bench ID:</strong>
-            <span th:if="${vehicle.testBench != null}" th:href="@{'/superAdmin/testBench/' + ${vehicle.testBench.id}}" th:text="${vehicle.testBench.location}"></span>
-            <span th:if="${vehicle.testBench == null}">No Test Bench Assigned</span>
-        </div>
 
         <div class="mb-3">
             <strong>Owner(s):</strong>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Tests</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/superAdmin.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div class="d-flex flex-row">
+    <div th:include="fragments/navbar :: navbar" style="position: fixed;"></div>
+
+    <div class="container mt-4">
+        <div class="d-flex justify-content-center my-4">
+            <a href="#" class="btn btn-secondary filter-button" data-bs-toggle="modal" data-bs-target="#filterModal">Filter</a>
+        </div>
+
+        <table class="table table-striped mt-4">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>External ID</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Test Type</th>
+                <th>Status</th>
+                <th>Test Bench ID</th>
+                <th>Details</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="test : ${tests}">
+                <td th:text="${test.id}"></td>
+                <td th:text="${test.externalTestId}"></td>
+                <td th:text="${#dates.format(test.startTimestamp, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                <td th:text="${#dates.format(test.endTimestamp, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                <td th:text="${test.testType}"></td>
+                <td th:text="${test.status}"></td>
+                <td th:text="${test.testbench.id}"></td>
+                <td>
+                    <a th:href="@{/superAdmin/tests/{id}(id=${test.id})}" class="btn btn-sm btn-primary">View</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal for filtering -->
+    <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form method="get" action="/superAdmin/tests">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="filterModalLabel">Filter Tests</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="testId" class="form-label">Test ID</label>
+                                <input id="testId" name="testId" type="number" class="form-control" placeholder="Enter Test ID">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="externalTestId" class="form-label">External Test ID</label>
+                                <input id="externalTestId" name="externalTestId" type="text" class="form-control" placeholder="External Test ID">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="startTimestamp" class="form-label">Start Timestamp</label>
+                                <input id="startTimestamp" name="startTimestamp" type="datetime-local" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="endTimestamp" class="form-label">End Timestamp</label>
+                                <input id="endTimestamp" name="endTimestamp" type="datetime-local" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="testType" class="form-label">Test Type</label>
+                                <select id="testType" name="testType" class="form-control">
+                                    <option value="">-- Select Test Type --</option>
+                                    <option value="TYPE1">TYPE1</option>
+                                    <option value="TYPE2">TYPE2</option>
+                                    <!-- Update with your real enum values -->
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="status" class="form-label">Status</label>
+                                <select id="status" name="status" class="form-control">
+                                    <option value="">-- Select Status --</option>
+                                    <option value="STARTED">STARTED</option>
+                                    <option value="COMPLETED">COMPLETED</option>
+                                    <option value="FAILED">FAILED</option>
+                                    <!-- Update with your real Status enums -->
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="testbenchId" class="form-label">Test Bench ID</label>
+                                <input id="testbenchId" name="testbenchId" type="number" class="form-control" placeholder="Test Bench ID">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Apply Filters</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
