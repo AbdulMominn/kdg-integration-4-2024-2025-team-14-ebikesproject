@@ -55,7 +55,7 @@ public class TechnicianController {
         return "technician/Home";
     }
 
-    /*@PostMapping("/uploadCSV")
+    @PostMapping("/uploadCSV")
     public String uploadCSV(@RequestParam("csvFile") MultipartFile file) {
         System.out.println("Received file upload request for file: " + file.getOriginalFilename());
         if (file.isEmpty()) {
@@ -69,7 +69,7 @@ public class TechnicianController {
             e.printStackTrace();
         }
         return "redirect:/technician/home";
-    }*/
+    }
 
 
 
