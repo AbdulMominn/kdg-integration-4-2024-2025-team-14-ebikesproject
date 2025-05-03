@@ -246,6 +246,12 @@ public class SuperAdminController {
         return "redirect:/superAdmin/vehicles";
     }
 
+    @PostMapping("/testBenches/{id}/delete")
+    public String deleteTestBench(@PathVariable int id){
+        testBenchService.deleteTestBenchById(id);
+        return "redirect:/superAdmin/testBenches";
+    }
+
     @GetMapping("/users/add")
     public String addUser(Model model){
         model.addAttribute("user", new User());

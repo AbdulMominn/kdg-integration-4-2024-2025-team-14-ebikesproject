@@ -30,8 +30,7 @@ VALUES
     ('Technician 24', 'technician24@example.com', '555-000-0024', '24 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 25', 'technician25@example.com', '555-000-0025', '25 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 26', 'technician26@example.com', '555-000-0026', '26 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
-    ('Technician' ||
-     ' 27', 'technician27@example.com', '555-000-0027', '27 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
+    ('Technician 27', 'technician27@example.com', '555-000-0027', '27 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 28', 'technician28@example.com', '555-000-0028', '28 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 29', 'technician29@example.com', '555-000-0029', '29 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 30', 'technician30@example.com', '555-000-0030', '30 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
@@ -72,51 +71,51 @@ VALUES
 INSERT INTO uservehicles (user_id, vehicle_id, chassis_number, mileage)
 VALUES
     (
-        (SELECT user_id FROM users WHERE email = 'john.doe@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand1'),
+        (SELECT user_id FROM users WHERE email = 'john.doe@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand1' LIMIT 1),
         'JD-001', 1200
     ),
     (
-        (SELECT user_id FROM users WHERE email = 'jane.smith@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand2'),
+        (SELECT user_id FROM users WHERE email = 'jane.smith@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand2' LIMIT 1),
         'JS-002', 850
     ),
     (
-        (SELECT user_id FROM users WHERE email = 'alice.johnson@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand3'),
+        (SELECT user_id FROM users WHERE email = 'alice.johnson@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand3' LIMIT 1),
         'AJ003', 950
     ),
     (
-        (SELECT user_id FROM users WHERE email = 'bob.brown@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand4'),
+        (SELECT user_id FROM users WHERE email = 'bob.brown@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand4' LIMIT 1),
         'BB004', 1330
     ),
     (
-        (SELECT user_id FROM users WHERE email = 'bob.brown@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand8'),
+        (SELECT user_id FROM users WHERE email = 'bob.brown@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand8' LIMIT 1),
         'XX004', 130
     ),
     (
-        (SELECT user_id FROM users WHERE email = 'john.doe@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand5'),
+        (SELECT user_id FROM users WHERE email = 'john.doe@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand5' LIMIT 1),
         'JD005', 2200
     ),
     (
-        (SELECT user_id FROM users WHERE email = 'jane.smith@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand6'),
+        (SELECT user_id FROM users WHERE email = 'jane.smith@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand6' LIMIT 1),
         'JS006', 1700
     ),
     (
-        (SELECT user_id FROM users WHERE email = 'alice.johnson@example.com'),
-        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand7'),
+        (SELECT user_id FROM users WHERE email = 'alice.johnson@example.com' LIMIT 1),
+        (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand7' LIMIT 1),
         'AJ007', 1050
     );
 
 -- 3) USERVEHICLES  ←── must come *before* TESTS
-INSERT INTO uservehicles (
-    uservehicle_id, user_id, vehicle_id, mileage, chassis_number
-) VALUES
-    (30, 1, 1, 1234, 'SN-0001');
+--INSERT INTO uservehicles (
+--    uservehicle_id, user_id, vehicle_id, mileage, chassis_number
+--) VALUES
+--    (30, 1, 1, 1234, 'SN-0001');
 -- add more mappings as needed, just keep IDs unique
 
 -- 4) TESTBENCHES  ←── define each PK exactly once

@@ -1,0 +1,49 @@
+variables:
+  SPRING_PROFILES_ACTIVE: prod
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  AZURE_USER: $AZURE_USER
+  AZURE_HOST: $AZURE_HOST
+  AZURE_RESOURCE_GROUP: $AZURE_RESOURCE_GROUP
+  AZURE_DB_CONNECTION: $AZURE_DB_CONNECTION
+
+stages:
+  - build
+  - test
+  - deploy
+  - destroy
+
+cache:
+  paths:
+    - .gradle/
+
+build:
+  stage: build
+  script:
+    - ./gradlew clean build
+
+test:
+  stage: test
+  script:
+    - ./gradlew test
+  artifacts:
+    reports:
+      junit: build/test-results/test/TEST-*.xml
+    when: always
+
+deploy:
+  stage: deploy
+  script:
+    - chmod +x infrastructure/deploy.sh
+    - ./infrastructure/deploy.sh
+  only:
+    - main
+
+destroy:
+  stage: destroy
+  image: mcr.microsoft.com/azure-cli
+  script:
+    - chmod +x infrastructure/destroy.sh
+    - ./infrastructure/destroy.sh
+  when: manual
+  only:
+    - main
