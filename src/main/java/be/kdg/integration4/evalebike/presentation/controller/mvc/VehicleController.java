@@ -1,6 +1,6 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
-import be.kdg.integration4.evalebike.presentation.controller.api.dtos.BikeDTO;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.BikeDTO;
 import be.kdg.integration4.evalebike.service.VehicleService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

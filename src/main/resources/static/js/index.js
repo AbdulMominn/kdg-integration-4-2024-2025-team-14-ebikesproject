@@ -158,8 +158,43 @@ async function downloadReport(testId) {
         document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
     }
 }
-const customerID = document.getElementById('CustomerOptions')
-console.log(customerID)
+
+
+$(document).ready(function () {
+    console.log("DOM loaded");
+
+    // Delegated event binding
+    $(document).on('change', '#CustomerOptions', function () {
+        console.log("Dropdown changed!");
+        const customerId = $(this).val();
+        console.log("Selected customer ID:", customerId);
+
+        if (!customerId) return;
+
+        $.ajax({
+            url: `/technician/userbikes?userId=${customerId}`,
+            method: 'GET',
+            success: function (bikes) {
+                console.log("Bikes received:", bikes);
+                const $bikeSelect = $('#BikeOptions');
+                $bikeSelect.empty();
+
+                if (bikes.length === 0) {
+                    $bikeSelect.append('<option disabled selected>No bikes available</option>');
+                    return;
+                }
+
+                $bikeSelect.append('<option disabled selected>Select a bike</option>');
+                bikes.forEach(bike => {
+                    $bikeSelect.append(`<option value="${bike.id}">${bike.chassisNumber}</option>`);
+                });
+            },
+            error: function () {
+                alert("Failed to load bikes");
+            }
+        });
+    });
+});
 
 
 

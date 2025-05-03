@@ -1,8 +1,8 @@
 package be.kdg.integration4.evalebike.service;
 
 import be.kdg.integration4.evalebike.domain.*;
-import be.kdg.integration4.evalebike.presentation.controller.api.dtos.StartTestDto;
-import be.kdg.integration4.evalebike.presentation.controller.api.dtos.TestDto;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.StartTestDto;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.TestDto;
 import be.kdg.integration4.evalebike.repository.TestBenchRepository;
 import be.kdg.integration4.evalebike.repository.TestRepository;
 import be.kdg.integration4.evalebike.repository.UserRepository;

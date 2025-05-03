@@ -1,14 +1,10 @@
 package be.kdg.integration4.evalebike.domain;
 
-import be.kdg.integration4.evalebike.presentation.controller.api.dtos.StartTestDto;
 import jakarta.persistence.*;
 
 import java.sql.Timestamp;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
-import be.kdg.integration4.evalebike.domain.TestBench;
 
 @Entity
 @Table(name = "tests")

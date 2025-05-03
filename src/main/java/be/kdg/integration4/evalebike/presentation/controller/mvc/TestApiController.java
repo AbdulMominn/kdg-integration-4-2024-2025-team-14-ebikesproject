@@ -1,7 +1,7 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
-import be.kdg.integration4.evalebike.presentation.controller.api.dtos.StartTestDto;
-import be.kdg.integration4.evalebike.presentation.controller.api.dtos.TestDto;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.StartTestDto;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.TestDto;
 import be.kdg.integration4.evalebike.service.TestService;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;

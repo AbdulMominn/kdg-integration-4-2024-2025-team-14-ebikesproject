@@ -39,7 +39,7 @@
 
         <h2>TechBench <span style="color:#263e67">Users</span></h2>
         <p>These are all the technicians managing the test benches. You can see all the details <br>
-        by clicking on the button below.</p>
+        by clicking on the button below. <br> You can assign test benches to all the technicians</p>
 
         <div class="modal fade" id="AssignTestBenchModal" tabindex="-1" aria-labelledby="AssignTestBenchModalLabel" aria-hidden="true">
             <div class="modal-dialog">
@@ -71,30 +71,18 @@
                         <h5 class="text-success d-flex justify-content-center">Assigned Bench</h5>
 
 
-<!--                        <form action="/admin/removeOwnedBench" method="post">-->
-<!--                            <table class="table mt-4 table-dark  table-hover"  id="ownedBenchTable"  >-->
+                        <table class="table table-dark table-hover" id="benchTable">
+                            <thead>
+                            <tr>
+                                <th>Bench ID</th>
+                                <th>Location</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody id="benchTableBody">
 
-<!--                                <thead>-->
-<!--                                <tr>-->
-<!--                                    <th scope="col">BenchId</th>-->
-<!--                                    <th scope="col">Location</th>-->
-<!--                                    <th scope="col"></th>-->
-<!--                                </tr>-->
-<!--                                </thead>-->
-<!--                                <tbody>-->
-<!--                                <tr>-->
-<!--                                    <td th:text="${SelectedTech != null && SelectedTech.testBench != null ? SelectedTech.testBench.id : 'N/A'}"></td>-->
-<!--                                    <td th:text="${SelectedTech != null && SelectedTech.testBench != null ? SelectedTech.testBench.location : 'N/A'}"></td>-->
-<!--                                    <td>-->
-<!--                                        <button type="submit" class="btn btn-outline-danger" name="BENCH_ID" th:value="${SelectedTech != null ? SelectedTech.id : 'default'}">Delete</button>-->
-<!--                                    </td>-->
-<!--                                </tr>-->
-<!--                                </tbody>-->
-
-
-<!--                            </table>-->
-<!--                        </form>-->
-
+                            </tbody>
+                        </table>
 
                     </div>
                     <div class="modal-footer">
@@ -114,7 +102,7 @@
             <th scope="col">Name</th>
             <th scope="col">Email</th>
             <th scope="col">Address</th>
-            <th scope="col">TestBenches_ID</th>
+            <th scope="col">TestBenches Assigned</th>
             <th scope="col"></th>
         </tr>
         </thead>
@@ -126,7 +114,7 @@
             <td th:text="${tech.address}"></td>
             <td th:text="${tech.testBenches != null ? tech.testBenches.size() : 'No TestBench'}"></td>
             <td>
-                <button type="button" class="btn assign-button btn-outline-danger" data-bs-toggle="modal" data-bs-target="#AssignTestBenchModal" th:attr="data-techid=${tech.id}">+/- Bench</button>
+                <button type="button" class="btn assign-button btn-outline-primary" data-bs-toggle="modal" data-bs-target="#AssignTestBenchModal" th:attr="data-techid=${tech.id}">+/- Bench</button>
 
             </td>
 

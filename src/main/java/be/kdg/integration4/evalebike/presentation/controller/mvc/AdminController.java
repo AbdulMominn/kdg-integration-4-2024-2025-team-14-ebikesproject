@@ -10,13 +10,11 @@ import be.kdg.integration4.evalebike.service.AlertService;
 import be.kdg.integration4.evalebike.service.TestBenchService;
 import be.kdg.integration4.evalebike.service.UserService;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
@@ -69,19 +67,13 @@ public class AdminController {
             User selectedTech = userService.findById(tech_id);
             model.addAttribute("SelectedTech", selectedTech);
         }
-        System.out.println("SelectedTech: " + tech_id); // Check if it's null
-
 
         model.addAttribute("testBenches", testBenchService.getAllTestBenches());
 
 
         List<User> technicians = userService.getRolesWithTestBenches(Roles.TECHNICIAN);
-//        for (User tech : technicians) {
-//            tech.getTestBenches().size(); // Force load for each technician
-//        }
         model.addAttribute("technicians", technicians);
 
-//        model.addAttribute("technicians", userService.getAllByRole(Roles.TECHNICIAN));
         return "administrator/TestBenchUsers";
     }
 
@@ -100,11 +92,33 @@ public class AdminController {
         return "redirect:/admin/testbenchusers";
     }
 
-    @PostMapping("/removeOwnedBench")
-    public String removeOwnedTestBench(@RequestParam int BENCH_ID, @RequestParam int techTestBenchDetails, Model model) {
+    @GetMapping("/techbenches")
+    @ResponseBody
+    public ResponseEntity<?> getTechBenches(@RequestParam int techId) {
+        System.out.println("Fetching benches for tech ID: " + techId);
 
-        return "redirect:/admin/testbenchusers";
+        User tech = userService.findById(techId);
+        if (tech == null) {
+            System.out.println("Tech not found.");
+            return ResponseEntity.notFound().build();
+        }
+
+        System.out.println("Benches: " + tech.getTestBenches());
+        return ResponseEntity.ok(tech.getTestBenches());
     }
+
+
+    @DeleteMapping("/removeOwnedBench")
+    public ResponseEntity<?> removeOwnedBenchAjax(@RequestParam int benchId) {
+        TestBench bench = testBenchService.getTestBenchById(benchId);
+        if (bench == null || bench.getUser() == null) return ResponseEntity.notFound().build();
+
+        bench.setUser(null);
+        testBenchService.save(bench);
+
+        return ResponseEntity.ok().build();
+    }
+
 
     @GetMapping("/testbenchdetails")
     public String showTestBenchDetailsPage(Model model) {

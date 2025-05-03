@@ -3,7 +3,7 @@ package be.kdg.integration4.evalebike.service;
 import be.kdg.integration4.evalebike.domain.BikeSize;
 import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.domain.VehicleType;
-import be.kdg.integration4.evalebike.presentation.controller.api.dtos.BikeDTO;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.BikeDTO;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
