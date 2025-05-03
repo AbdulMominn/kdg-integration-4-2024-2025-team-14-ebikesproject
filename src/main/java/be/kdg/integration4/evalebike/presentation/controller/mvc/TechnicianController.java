@@ -79,41 +79,6 @@ public class TechnicianController {
         return "technician/LiveData";
     }
 
-    @GetMapping("/testCheckPage")
-    public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,@RequestParam(required = false) Integer selected_customer,Model model) {
-        List<User> customers= userService.getAllCustomers();
-
-        List<UserVehicle> userVehicles = new ArrayList<>();
-        if (selected_customer != null) {
-            userVehicles= userVehicleService.getUserVehiclesByUserId(selected_customer);
-        }
-        int testBenchId=technician.getId();
-        List<TestBench> testBench= testBenchService.getTestBenchesByUserId(testBenchId);
-        model.addAttribute("customers", customers);
-        model.addAttribute("bikes", userVehicles);
-        model.addAttribute("testTypes", TestType.values());
-        model.addAttribute("activationData", new TestActivationViewModel());
-        model.addAttribute("TestBenches", testBench );
-        logger.debug("Attributes loaded: {}", model);
-        return "technician/testCheckPage";
-    }
-
-    @PostMapping("/testCheckPage")
-    public String showCheckPage(@ModelAttribute TestActivationViewModel viewModel) {
-        logger.debug("Customer ID: " + viewModel.getCustomerId());
-        logger.debug("Bike ID: " + viewModel.getBikeId());
-        logger.debug("Test Type: " + viewModel.getTestType());
-        return "redirect:/technician/testCheckPage";
-    }
-
-    @GetMapping("/api/bikes")
-    @ResponseBody
-    public List<UserVehicle> getBikesForCustomer(@RequestParam int userId) {
-        logger.debug("Get bikes for customer");
-        logger.debug("Customer ID: " + userId);
-        return userVehicleService.getBikesByUserId(userId);
-    }
-
     @GetMapping("/registerCustomer")
     public String registerCustomer(Model model) {
         logger.info("Displaying customer registration form.");
@@ -165,7 +130,6 @@ public class TechnicianController {
         return "technician/registerBike";
     }
 
-
     @PostMapping("/registerBike")
     public String registerBike(@ModelAttribute("bike") @Valid BikeViewModel bikeViewModel,
                                BindingResult bindingResult,
@@ -195,8 +159,6 @@ public class TechnicianController {
         return "redirect:/technician/assignBikeToCustomer";
     }
 
-
-
     @GetMapping("/assignBikeToCustomer")
     public String assignBikeToCustomer(Model model) {
         model.addAttribute("bikes", vehicleService.findAllVehicles());
@@ -214,6 +176,41 @@ public class TechnicianController {
         vehicle.setMileage(mileage);
         userVehicleService.save(vehicle);
         return "redirect:/technician/assignBikeToCustomer";
+    }
+
+    @GetMapping("/testCheckPage")
+    public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,@RequestParam(required = false) Integer selected_customer,Model model) {
+        List<User> customers= userService.getAllCustomers();
+
+        List<UserVehicle> userVehicles = new ArrayList<>();
+        if (selected_customer != null) {
+            userVehicles= userVehicleService.getUserVehiclesByUserId(selected_customer);
+        }
+        int testBenchId=technician.getId();
+        List<TestBench> testBench= testBenchService.getTestBenchesByUserId(testBenchId);
+        model.addAttribute("customers", customers);
+        model.addAttribute("bikes", userVehicles);
+        model.addAttribute("testTypes", TestType.values());
+        model.addAttribute("activationData", new TestActivationViewModel());
+        model.addAttribute("TestBenches", testBench );
+        logger.debug("Attributes loaded: {}", model);
+        return "technician/testCheckPage";
+    }
+
+    @PostMapping("/testCheckPage")
+    public String showCheckPage(@ModelAttribute TestActivationViewModel viewModel) {
+        logger.debug("Customer ID: " + viewModel.getCustomerId());
+        logger.debug("Bike ID: " + viewModel.getBikeId());
+        logger.debug("Test Type: " + viewModel.getTestType());
+        return "redirect:/technician/testCheckPage";
+    }
+
+    @GetMapping("/api/bikes")
+    @ResponseBody
+    public List<UserVehicle> getBikesForCustomer(@RequestParam int userId) {
+        logger.debug("Get bikes for customer");
+        logger.debug("Customer ID: " + userId);
+        return userVehicleService.getBikesByUserId(userId);
     }
 
 }

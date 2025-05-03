@@ -16,7 +16,7 @@ public class UserVehicle {
     @Column(name = "uservehicle_id")
     private int id;
     private int mileage;
-    @Column(name = "chassis_number", nullable = false)
+    @Column(name = "chassis_number", nullable = false, unique = true)
     private String chassisNumber;
 
     @ManyToOne(optional = false,fetch = FetchType.LAZY)
