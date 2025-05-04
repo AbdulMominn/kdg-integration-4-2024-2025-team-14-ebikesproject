@@ -38,7 +38,8 @@ test:
     - docker-compose up -d
     - sleep 30  # wait for db
       # Check if DB is ready
-    - until docker exec postgres_eBikes_db pg_isready -U Team14; do echo "Waiting for DB..."; sleep 5; done
+    - CONTAINER_ID=$(docker ps -qf "ancestor=postgres:17.2-alpine")
+    - until docker exec "$CONTAINER_ID" pg_isready -U Team14; do echo "Waiting for DB..."; sleep 5; done
     - curl -s "https://get.sdkman.io" | bash
     - source "$HOME/.sdkman/bin/sdkman-init.sh"
     - sdk install gradle 8.12.1
