@@ -1,0 +1,39 @@
+package be.kdg.integration4.evalebike.presentation.controller.mvc;
+
+import be.kdg.integration4.evalebike.domain.Vehicle;
+import be.kdg.integration4.evalebike.service.QRCodeService;
+import be.kdg.integration4.evalebike.service.VehicleService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+
+@RestController
+@RequestMapping("/qr")
+public class QRCodeController {
+
+    private final QRCodeService qrCodeService;
+    private final VehicleService vehicleService;
+
+    @Autowired
+    public QRCodeController(QRCodeService qrCodeService, VehicleService vehicleService) {
+        this.qrCodeService = qrCodeService;
+        this.vehicleService = vehicleService;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<byte[]> getQRCode(@PathVariable int id) throws Exception {
+        Vehicle vehicle = vehicleService.findById(id);
+        if (vehicle == null) return ResponseEntity.notFound().build();
+
+        byte[] qrCodeBytes = qrCodeService.generateQRCodeBytes(String.valueOf(vehicle.getId()));
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_TYPE, "image/png")
+                .body(qrCodeBytes);
+    }
+
+}

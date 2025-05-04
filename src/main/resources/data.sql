@@ -57,7 +57,7 @@ VALUES
     (
         (SELECT user_id FROM users WHERE email = 'jane.smith@example.com' LIMIT 1),
         (SELECT vehicle_id FROM vehicles WHERE brand = 'Brand2' LIMIT 1),
-        'JS-002', 850
+        'JS002', 850
     ),
     (
         (SELECT user_id FROM users WHERE email = 'alice.johnson@example.com' LIMIT 1),

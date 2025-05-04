@@ -55,7 +55,8 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/Login", "/Signup", "/webjars/**", "/css/**", "/js/**").permitAll()
-
+                        .requestMatchers("/public/**", "/webjars/**", "/css/**", "/js/**").permitAll() /// Public Access page anyone can access this page
+                        .requestMatchers("/qr/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
                         // ADD OTHER ROLES OVER HERE LIKE SUPER_ADMIN, FOLLOW THE PATTERN ABOVE SO THAT /superadmin/**. hasRole("SUPERADMIN")
