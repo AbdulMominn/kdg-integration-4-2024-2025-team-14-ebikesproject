@@ -31,7 +31,7 @@ test:
     DOCKER_HOST: tcp://docker:2375/
     SPRING_PROFILES_ACTIVE: dev
   before_script:
-    - apt-get update && apt-get install -y docker-compose curl unzip
+    - apt-get update && apt-get install -y docker-compose curl unzip python3-distutils
     - docker-compose up -d
     - sleep 15 # wait for DB
     - curl -s "https://get.sdkman.io" | bash
