@@ -1,16 +1,20 @@
 package be.kdg.integration4.evalebike.service;
 
 import be.kdg.integration4.evalebike.domain.BikeSize;
+import be.kdg.integration4.evalebike.domain.UserVehicle;
 import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.domain.VehicleType;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.BikeDTO;
+import be.kdg.integration4.evalebike.repository.UserVehicleRepository;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class VehicleService {
@@ -18,9 +22,11 @@ public class VehicleService {
     private static final Logger logger = LoggerFactory.getLogger(VehicleService.class);
 
     private final VehicleRepository vehicleRepository;
+    private final UserVehicleRepository userVehicleRepository;
 
-    public VehicleService(VehicleRepository vehicleRepository) {
+    public VehicleService(VehicleRepository vehicleRepository, UserVehicleRepository userVehicleRepository) {
         this.vehicleRepository = vehicleRepository;
+        this.userVehicleRepository = userVehicleRepository;
     }
 
     @Transactional
@@ -95,9 +101,36 @@ public class VehicleService {
         return vehicles;
     }
 
+//    @Transactional
+//    public BikeDTO getVehicleById(int id) {
+//        Vehicle vehicle = vehicleRepository.findById(id);
+//        BikeDTO bikeDTO = new BikeDTO();
+//        bikeDTO.setId(vehicle.getId());
+//        bikeDTO.setBrand(vehicle.getBrand());
+//        bikeDTO.setBatteryCapacity(vehicle.getBatteryCapacity());
+//        bikeDTO.setMaxSupport(vehicle.getMaxSupport());
+//        bikeDTO.setEnginePowerMax(vehicle.getEnginePowerMax());
+//        bikeDTO.setEnginePowerNominal(vehicle.getEnginePowerNominal());
+//        bikeDTO.setEngineTorque(vehicle.getEngineTorque());
+//        return bikeDTO;
+//    }
+
     @Transactional
-    public BikeDTO getVehicleById(int id) {
-        Vehicle vehicle = vehicleRepository.findById(id);
+    public BikeDTO getVehicleByUserVehicleId(int userVehicleId) {
+        // Find UserVehicle by ID
+        UserVehicle userVehicle = userVehicleRepository.findById(userVehicleId);
+        if (userVehicle == null) {
+            throw new EntityNotFoundException("UserVehicle with ID " + userVehicleId + " not found.");
+        }
+
+        // Get the Vehicle object from UserVehicle
+        Vehicle vehicle = userVehicle.getVehicle();
+
+        if (vehicle == null) {
+            throw new EntityNotFoundException("Vehicle associated with UserVehicle ID " + userVehicleId + " not found.");
+        }
+
+        // Convert the Vehicle entity to a DTO (BikeDTO in this case)
         BikeDTO bikeDTO = new BikeDTO();
         bikeDTO.setId(vehicle.getId());
         bikeDTO.setBrand(vehicle.getBrand());
@@ -106,6 +139,12 @@ public class VehicleService {
         bikeDTO.setEnginePowerMax(vehicle.getEnginePowerMax());
         bikeDTO.setEnginePowerNominal(vehicle.getEnginePowerNominal());
         bikeDTO.setEngineTorque(vehicle.getEngineTorque());
+
         return bikeDTO;
     }
+
+
+
+
+
 }

@@ -63,7 +63,7 @@ async function startTest(event) {
     };
 
     try {
-        const response = await fetch(`/api/test?bikeId=${bikeId}&customerId=${customerId}`, {
+        const response = await fetch(`/api/test?userVehicleId=${bikeId}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

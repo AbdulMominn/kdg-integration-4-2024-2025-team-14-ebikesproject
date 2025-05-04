@@ -23,15 +23,16 @@ public class TestApiController {
 
     @PostMapping
     public ResponseEntity<TestDto> startTest(
-            @RequestParam("bikeId") int bikeId,
-            @RequestParam("customerId") int customerId,
+            @RequestParam("userVehicleId") int userVehicleId,
             @RequestBody StartTestDto startTestDto) {
 
-        logger.debug("Starting test for bikeId={}, customerId={}", bikeId, customerId);
+        logger.debug("Starting test for userVehicleId={}", userVehicleId);
+        System.out.println("Starting test for userVehicleId=" + userVehicleId);
         logger.debug("StartTestDto: {}", startTestDto);
+        System.out.println("StartTestDto: " + startTestDto);
 
         try {
-            TestDto testDto = testService.startTest(bikeId, customerId, startTestDto);
+            TestDto testDto = testService.startTest(userVehicleId, startTestDto);
             return ResponseEntity.status(HttpStatus.CREATED).body(testDto);
         } catch (Exception e) {
             logger.error("Error starting test", e);

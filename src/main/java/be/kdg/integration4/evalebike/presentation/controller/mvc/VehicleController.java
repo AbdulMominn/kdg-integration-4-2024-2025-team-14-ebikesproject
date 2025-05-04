@@ -21,10 +21,12 @@ public class VehicleController {
         this.vehicleService = vehicleService;
     }
 
-    @GetMapping("/{bikeId}")
-    public ResponseEntity<BikeDTO> getBikeById(@PathVariable int bikeId) {
-        logger.debug("Getting bike details for bikeId={}", bikeId);
-        BikeDTO bikeDTO = vehicleService.getVehicleById(bikeId);
+    @GetMapping("/{userVehicleId}")
+    public ResponseEntity<BikeDTO> getBikeByUserVehicleId(@PathVariable int userVehicleId) {
+        logger.debug("Getting bike details for userVehicleId={}", userVehicleId);
+        BikeDTO bikeDTO = vehicleService.getVehicleByUserVehicleId(userVehicleId);
         return ResponseEntity.ok(bikeDTO);
     }
+
+
 }

@@ -42,4 +42,5 @@ public interface VehicleRepository extends JpaRepository<Vehicle, Integer> {
     void deleteById(int id);
    // Vehicle findByChassisNumber(String chassisNumber);
 
+
 }

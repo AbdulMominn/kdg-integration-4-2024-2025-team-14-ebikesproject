@@ -3,10 +3,7 @@ package be.kdg.integration4.evalebike.service;
 import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.StartTestDto;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.TestDto;
-import be.kdg.integration4.evalebike.repository.TestBenchRepository;
-import be.kdg.integration4.evalebike.repository.TestRepository;
-import be.kdg.integration4.evalebike.repository.UserRepository;
-import be.kdg.integration4.evalebike.repository.VehicleRepository;
+import be.kdg.integration4.evalebike.repository.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,6 +17,7 @@ import org.springframework.web.client.RestTemplate;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.security.core.context.SecurityContextHolder;
 
@@ -32,46 +30,117 @@ public class TestService {
     private final VehicleRepository vehicleRepository;
     private final UserRepository userRepository;
     private final TestBenchRepository testBenchRepository;
+    private final UserVehicleRepository userVehicleRepository;
 
     @Value("${api.key}")
     private String apiKey;
     private static final String API_URL = "https://testbench.raoul.dev/api/test";
 
-    public TestService(RestTemplate restTemplate,
-                       TestRepository testRepository,
-                       VehicleRepository vehicleRepository,
-                       UserRepository userRepository,
-                       TestBenchRepository testBenchRepository) {
+    public TestService(RestTemplate restTemplate, TestRepository testRepository, VehicleRepository vehicleRepository, UserRepository userRepository, TestBenchRepository testBenchRepository, UserVehicleRepository userVehicleRepository) {
         this.restTemplate = restTemplate;
         this.testRepository = testRepository;
         this.vehicleRepository = vehicleRepository;
         this.userRepository = userRepository;
         this.testBenchRepository = testBenchRepository;
+        this.userVehicleRepository = userVehicleRepository;
     }
 
+    //    @Transactional
+//    public TestDto startTest(int vehicleId, int customerId, StartTestDto startTestDto) {
+//
+//        User user = userRepository.findById(customerId)
+//                .orElseThrow(() -> new RuntimeException("User not found"));
+//
+//        Vehicle vehicle = vehicleRepository.findById(vehicleId);
+//        if (vehicle == null) throw new RuntimeException("Vehicle not found");
+//
+//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//        String email = authentication.getName();
+//        User technician = userRepository.findByEmail(email);
+//
+//        TestBench testBench = testBenchRepository.findTestBenchById(technician.getId());
+//
+//        if (testBench == null) {
+//            throw new RuntimeException("Test bench not found for technician");
+//        }
+//
+//
+//
+//        StartTestDto requestDto = new StartTestDto(
+//                startTestDto.type(),
+//                vehicle.getBatteryCapacity(),
+//                vehicle.getMaxSupport(),
+//                vehicle.getEnginePowerMax(),
+//                vehicle.getEnginePowerNominal(),
+//                vehicle.getEngineTorque()
+//        );
+//
+//        logger.debug("Sending test start request: {}", requestDto);
+//
+//        HttpHeaders headers = new HttpHeaders();
+//        headers.set("X-Api-Key", apiKey);
+//
+//        ResponseEntity<TestDto> response = restTemplate.exchange(
+//                API_URL,
+//                HttpMethod.POST,
+//                new HttpEntity<>(requestDto, headers),
+//                TestDto.class
+//        );
+//
+//        if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null || response.getBody().id() == null) {
+//            throw new RuntimeException("Failed to start test on the test bench");
+//        }
+//
+//        String externalId = response.getBody().id();
+//        logger.info("Test started with external ID: {}", externalId);
+//
+//        Test test = new Test();
+//        test.setTestbench(testBench);
+//        test.setStartTimestamp(Timestamp.valueOf(LocalDateTime.now()));
+//        test.setTestType(TestType.valueOf(startTestDto.type()));
+//        test.setStatus(Status.PENDING);
+//        test.setExternalTestId(externalId);
+//
+//        Test savedTest = testRepository.save(test);
+//
+//        startPollingTestStatus(savedTest);
+//
+//        return response.getBody();
+//    }
+
     @Transactional
-    public TestDto startTest(int vehicleId, int customerId, StartTestDto startTestDto) {
-        Vehicle vehicle = vehicleRepository.findById(vehicleId);
-        if (vehicle == null) throw new RuntimeException("Vehicle not found");
+    public TestDto startTest(int userVehicleId, StartTestDto startTestDto) {
+        // Fetch UserVehicle based on the provided userVehicleId
+        UserVehicle userVehicle = userVehicleRepository.findById(userVehicleId);
+        if (userVehicle == null) {
+            throw new RuntimeException("UserVehicle not found with ID: " + userVehicleId);
+        }
 
-        User user = userRepository.findById(customerId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        // Get user and vehicle from UserVehicle
+        User user = userVehicle.getUser();
+        if (user == null) {
+            throw new RuntimeException("User not found for UserVehicle ID: " + userVehicleId);
+        }
 
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName();
-        User technician = userRepository.findByEmail(email);
+        Vehicle vehicle = userVehicle.getVehicle();
+        if (vehicle == null) {
+            throw new RuntimeException("Vehicle not found for UserVehicle ID: " + userVehicleId);
+        }
 
+        // Get currently authenticated technician
+        String technicianEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+        User technician = userRepository.findByEmail(technicianEmail);
+        if (technician == null) {
+            throw new RuntimeException("Technician not found with email: " + technicianEmail);
+        }
 
+        // Fetch the test bench for the technician
+         TestBench testBench = testBenchRepository.findByUser_Id(technician.getId());
+        if (testBench == null) {
+            throw new RuntimeException("Test bench not found for technician with ID: " + technician.getId());
+        }
 
-//        TestBench testBench = testBenchRepository.findByUser_IdAndVehicle_Id(customerId, vehicleId)
-//                .orElseGet(() -> {
-//                    logger.warn("No existing test bench found. Creating new one...");
-//                    TestBench newBench = new TestBench();
-//                    newBench.setUser(technician);
-//                    newBench.setVehicle(vehicle);
-//                    return testBenchRepository.save(newBench);
-//                });
-
+        // Prepare DTO to send to the external API
         StartTestDto requestDto = new StartTestDto(
                 startTestDto.type(),
                 vehicle.getBatteryCapacity(),
@@ -83,9 +152,11 @@ public class TestService {
 
         logger.debug("Sending test start request: {}", requestDto);
 
+        // Set up request headers
         HttpHeaders headers = new HttpHeaders();
         headers.set("X-Api-Key", apiKey);
 
+        // Send request to external API
         ResponseEntity<TestDto> response = restTemplate.exchange(
                 API_URL,
                 HttpMethod.POST,
@@ -94,21 +165,24 @@ public class TestService {
         );
 
         if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null || response.getBody().id() == null) {
-            throw new RuntimeException("Failed to start test on the test bench");
+            throw new RuntimeException("Failed to start test on the test bench.");
         }
 
         String externalId = response.getBody().id();
         logger.info("Test started with external ID: {}", externalId);
 
+        // Create and save the new test
         Test test = new Test();
-        //test.setTestbench(testBench);
+        test.setTestbench(testBench);
         test.setStartTimestamp(Timestamp.valueOf(LocalDateTime.now()));
         test.setTestType(TestType.valueOf(startTestDto.type()));
         test.setStatus(Status.PENDING);
         test.setExternalTestId(externalId);
+        test.setUserVehicle(userVehicle);
 
         Test savedTest = testRepository.save(test);
 
+        // Start polling status
         startPollingTestStatus(savedTest);
 
         return response.getBody();

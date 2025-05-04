@@ -31,8 +31,6 @@ public class Vehicle {
     @OneToMany(mappedBy = "vehicle",orphanRemoval = true, fetch = FetchType.LAZY)
     private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
 
-
-
     public Vehicle() {
     }
 

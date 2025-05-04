@@ -12,15 +12,14 @@ import java.util.Optional;
 
 @Repository
 public interface TestBenchRepository extends JpaRepository<TestBench, Integer> {
-//    Optional<TestBench> findByUser_IdAndVehicle_Id(Integer userId, Integer vehicleId);
 
     TestBench findTestBenchById(int id);
 
     List<TestBench> findTestBenchByUser_Id(int id);
+    TestBench findByUser_Id(int id);
 
     void deleteTestBenchById(int id);
 
-    List<TestBench> findTestBenchesById(int id);
 
     TestBench findTestBenchByLocation(String location);
 
