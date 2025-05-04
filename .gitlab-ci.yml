@@ -20,7 +20,7 @@ build:
   stage: build
   image: gradle:8.5-jdk21
   script:
-    - ./gradlew clean build
+    - ./gradlew --info clean assemble
 
 test:
   stage: test
