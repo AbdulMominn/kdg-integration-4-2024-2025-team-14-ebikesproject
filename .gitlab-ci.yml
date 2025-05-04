@@ -26,20 +26,15 @@ test:
   stage: test
   image: eclipse-temurin:21-jdk
   services:
-    - docker:dind
+    - name: postgres:17.2-alpine
+      alias: postgres_eBikes_db
   variables:
-    DOCKER_HOST: tcp://docker:2375/
     SPRING_PROFILES_ACTIVE: git
+    POSTGRES_DB: eVALeBike
+    POSTGRES_USER: Team14
+    POSTGRES_PASSWORD: ebike123
   before_script:
-    - apt-get update && apt-get install -y curl unzip docker.io zip
-    - curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
-    - chmod +x /usr/local/bin/docker-compose
-    - docker-compose version
-    - docker-compose up -d
-    - sleep 30  # wait for db
-      # Check if DB is ready
-    - CONTAINER_ID=$(docker ps -qf "ancestor=postgres:17.2-alpine")
-    - until docker exec "$CONTAINER_ID" pg_isready -U Team14; do echo "Waiting for DB..."; sleep 5; done
+    - apt-get update && apt-get install -y curl unzip zip
     - curl -s "https://get.sdkman.io" | bash
     - source "$HOME/.sdkman/bin/sdkman-init.sh"
     - sdk install gradle 8.12.1
