@@ -18,13 +18,13 @@ cache:
 
 build:
   stage: build
-  image: gradle:8.5-jdk17
+  image: gradle:8.5-jdk21
   script:
     - ./gradlew clean build
 
 test:
   stage: test
-  image: gradle:8.5-jdk17
+  image: gradle:8.5-jdk21
   script:
     - ./gradlew test
   artifacts:
