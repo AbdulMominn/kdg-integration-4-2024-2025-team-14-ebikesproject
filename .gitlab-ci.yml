@@ -29,7 +29,7 @@ test:
     - docker:dind
   variables:
     DOCKER_HOST: tcp://docker:2375/
-    SPRING_PROFILES_ACTIVE: dev
+    SPRING_PROFILES_ACTIVE: git
   before_script:
     - apt-get update && apt-get install -y curl unzip docker.io zip
     - curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/bin/docker-compose
