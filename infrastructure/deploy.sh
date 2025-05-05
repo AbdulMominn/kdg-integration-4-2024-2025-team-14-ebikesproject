@@ -8,17 +8,21 @@ echo "Starting deployment..."
 APP_NAME="eVALeBike_Project"
 JAR_FILE=$(ls -t build/libs/*.jar | grep -v 'plain' | head -n 1)  # Excludes *-plain.jar
 
-echo "Setting SSH key permissions..."
-chmod 600 "$AZURE_SSH_KEY"
+if [ ! -f "$JAR_FILE" ]; then
+  echo "Error: JAR file not found!"
+  exit 1
+fi
 
-echo "Uploading application JAR to Azure VM..."
-scp -i $AZURE_SSH_KEY "$JAR_FILE" $AZURE_USER@$AZURE_HOST:/home/$AZURE_USER/eVALeBike.jar
+echo "Setting up FTPS connection details..."
+FTP_HOST=$AZURE_WEBAPP_FTP_HOST
+FTP_USER=$AZURE_WEBAPP_FTP_USER
+FTP_PASS=$AZURE_WEBAPP_FTP_PASSWORD
 
-echo "Connecting via SSH to restart app..."
-ssh -i $AZURE_SSH_KEY $AZURE_USER@$AZURE_HOST <<EOF
-  sudo systemctl stop $APP_NAME || true
-  nohup java -jar /home/$AZURE_USER/eVALeBike.jar --spring.datasource.url=$AZURE_DB_CONNECTION > eVALeBike.log 2>&1 &
-  sudo systemctl start $APP_NAME
-EOF
+echo "Checking FTPS"
+lftp -u $FTP_USER,$FTP_PASS -e "ls" $FTP_HOST || { echo "Error: FTPS connection failed!"; exit 1; }
+
+echo "Uploading application JAR to Azure Web App via FTP..."
+# Use lftp to upload the JAR file to Azure Web App
+lftp -u $FTP_USER,$FTP_PASS -e "mirror -R $JAR_FILE /site/wwwroot/test; quit" $FTP_HOST || { echo "Error: File upload failed!"; exit 1; }
 
 echo "Deployment complete."
