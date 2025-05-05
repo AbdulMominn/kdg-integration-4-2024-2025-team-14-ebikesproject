@@ -22,27 +22,8 @@ FTP_PASS=$AZURE_WEBAPP_FTP_PASSWORD
 echo "Checking FTPS"
 lftp -u $FTP_USER,$FTP_PASS -e "ls" $FTP_HOST || { echo "Error: FTPS connection failed!"; exit 1; }
 
-TIMESTAMP=$(date +%Y%m%d%H%M%S)
-REMOTE_DIR="/site/wwwroot"
-BACKUP_DIR="/site/wwwroot/backup"
-REMOTE_JAR_NAME=$(basename "$JAR_FILE")
-
 echo "Uploading application JAR to Azure Web App via FTP..."
-
-lftp -u $FTP_USER,$FTP_PASS $FTP_HOST <<EOF
-set ftp:ssl-allow true
-cd $REMOTE_DIR
-
-# Create backup dir if not exists
-mkdir -p $BACKUP_DIR
-
-# Check if the remote JAR file exists and back it up
-cls -1 | grep -w $REMOTE_JAR_NAME && mv $REMOTE_JAR_NAME $BACKUP_DIR/$BACKUP_JAR_NAME
-
-# Upload the new JAR
-put $JAR_FILE
-
-quit
-EOF
+# Use lftp to upload the JAR file to Azure Web App
+lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $FTP_HOST || { echo "Error: File upload failed!"; exit 1; }
 
 echo "Deployment complete."
