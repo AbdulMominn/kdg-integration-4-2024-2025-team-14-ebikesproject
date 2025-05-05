@@ -21,6 +21,11 @@ build:
   image: gradle:8.5-jdk21
   script:
     - ./gradlew --info clean assemble
+    - ./gradlew bootJar
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 hour
 
 test:
   stage: test
