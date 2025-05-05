@@ -19,9 +19,6 @@ FTP_USER=$AZURE_WEBAPP_FTP_USER
 FTP_HOST=$AZURE_WEBAPP_FTP_HOST
 FTP_PASS=$AZURE_WEBAPP_FTP_PASSWORD
 
-echo "FTP_USER: $FTP_USER"
-echo "FTP_HOST: $FTP_HOST"
-
 echo "Checking FTPS"
 lftp -u $FTP_USER,$FTP_PASS -e "ls" $FTP_HOST || { echo "Error: FTPS connection failed!"; exit 1; }
 
