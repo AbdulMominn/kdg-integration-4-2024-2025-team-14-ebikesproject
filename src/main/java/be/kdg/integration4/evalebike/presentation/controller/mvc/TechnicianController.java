@@ -122,15 +122,7 @@ public class TechnicianController {
         font-family: Arial, sans-serif;
         background-color: #f4f4f4;
         margin: 0;
-        padding: 0;
-      }
-      .container {
-        background-color: #ffffff;
-        margin: 30px auto;
         padding: 20px;
-        max-width: 600px;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0,0,0,0.1);
       }
       h3 {
         color: #333333;
@@ -157,19 +149,17 @@ public class TechnicianController {
     </style>
   </head>
   <body>
-    <div class="container">
-      <h3>Welcome, %s!</h3>
-      <p>Your registration was successful. Thank you for joining us!</p>
-      <p>Your password is:</p>
-      <div class="password-box">%s</div>
-      <div class="footer">
-        Please change your password after your first login.
-      </div>
+    <h3>Welcome, %s!</h3>
+    <p>Your registration was successful. Thank you for joining us!</p>
+    <p>Your password is:</p>
+    <div class="password-box">%s</div>
+    <div class="footer">
+    Please change your password after your first login.<br>
+    &copy; 2025 EValBike. All rights reserved.
     </div>
   </body>
 </html>
-""".formatted(user.getName(), rawPassword); // use plain password
-
+""".formatted(user.getName(), rawPassword);
             mailService.sendEmail(email, "Welcome to Our EValBike Service", emailBody, true);
 
         } catch (Exception e) {
