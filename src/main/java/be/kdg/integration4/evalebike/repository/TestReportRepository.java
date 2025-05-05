@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebike.repository;
 import be.kdg.integration4.evalebike.domain.TestReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.sql.Timestamp;
@@ -59,4 +60,14 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
             Boolean statusPlug,
             Integer testId
     );
+    @Query(value = """
+    SELECT tr.*
+    FROM testreports tr
+    JOIN  tests t ON tr.test_id = t.test_id
+    JOIN uservehicles uv ON t.uservehicle_id = uv.uservehicle_id
+    WHERE uv.vehicle_id = :vehicleId
+    ORDER BY tr.timestamp DESC
+""", nativeQuery = true)
+    List<TestReport> findReportsByVehicleId(@Param("vehicleId") int vehicleId);
+
 }

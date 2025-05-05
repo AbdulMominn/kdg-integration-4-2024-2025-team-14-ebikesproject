@@ -1,9 +1,11 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
 import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
+import be.kdg.integration4.evalebike.domain.TestReport;
 import be.kdg.integration4.evalebike.domain.UserVehicle;
 import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.repository.UserRepository;
+import be.kdg.integration4.evalebike.service.TestReportService;
 import be.kdg.integration4.evalebike.service.UserService;
 import be.kdg.integration4.evalebike.service.UserVehicleService;
 import be.kdg.integration4.evalebike.service.VehicleService;
@@ -13,8 +15,10 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/customer")
@@ -25,12 +29,14 @@ public class CustomerController {
     private final UserVehicleService userVehicleService;
     private static final Logger logger = LoggerFactory.getLogger(CustomerController.class);
     private final UserRepository userRepository;
+    private final TestReportService testReportService;
 
-    public CustomerController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, UserRepository userRepository) {
+    public CustomerController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, UserRepository userRepository, TestReportService testReportService) {
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
         this.userRepository = userRepository;
+        this.testReportService = testReportService;
     }
 
     @GetMapping("customerDashboard")
@@ -38,22 +44,11 @@ public class CustomerController {
         int id = customUserDetails.getId();
         System.out.println(id);
         List<UserVehicle> userVehicles = userVehicleService.getVehiclesByUserId(id);
-//        System.out.println();
         model.addAttribute("userDetails", customUserDetails);
         model.addAttribute("userVehicles", userVehicles);
         return "customer/customerDashboard";
     }
 
-@GetMapping("reportOverview")
-public String reportOverview(@AuthenticationPrincipal CustomUserDetails customUserDetails, Model model) {
-         int id = customUserDetails.getId();
-         System.out.println(id);
-         List<UserVehicle> userVehicles = userVehicleService.getVehiclesByUserId(id);
-         System.out.println(userVehicles);
-         model.addAttribute("userVehicles", userVehicles);
-         return "customer/reportOverview";
-
-}
 
     @GetMapping("reportDetail")
     public String reportDetail(Model model) {
