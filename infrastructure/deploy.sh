@@ -23,7 +23,7 @@ echo "Checking FTPS"
 lftp -u $FTP_USER,$FTP_PASS -e "ls" $FTP_HOST || { echo "Error: FTPS connection failed!"; exit 1; }
 
 TIMESTAMP=$(date +%Y%m%d%H%M%S)
-REMOTE_DIR="/site/wwwroot/test"
+REMOTE_DIR="/site/wwwroot"
 BACKUP_DIR="/site/wwwroot/backup"
 REMOTE_JAR_NAME=$(basename "$JAR_FILE")
 
