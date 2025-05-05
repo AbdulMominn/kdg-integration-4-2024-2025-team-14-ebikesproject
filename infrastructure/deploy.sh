@@ -28,19 +28,18 @@ BACKUP_DIR="/site/wwwroot/backup"
 REMOTE_JAR_NAME=$(basename "$JAR_FILE")
 
 echo "Uploading application JAR to Azure Web App via FTP..."
-lftp -u $FTP_USER,$FTP_PASS <<EOF || { echo "Error: File upload failed!"; exit 1; }
+
+lftp -u $FTP_USER,$FTP_PASS $FTP_HOST <<EOF
 set ftp:ssl-allow true
 cd $REMOTE_DIR
 
 # Create backup dir if not exists
 mkdir -p $BACKUP_DIR
 
-# Backup old jar if it exists
-if [ -e $REMOTE_JAR_NAME ]; then
-  mv $REMOTE_JAR_NAME $BACKUP_DIR/${APP_NAME}_${TIMESTAMP}.jar
-fi
+# Check if the remote JAR file exists and back it up
+cls -1 | grep -w $REMOTE_JAR_NAME && mv $REMOTE_JAR_NAME $BACKUP_DIR/$BACKUP_JAR_NAME
 
-# Upload new jar
+# Upload the new JAR
 put $JAR_FILE
 
 quit
