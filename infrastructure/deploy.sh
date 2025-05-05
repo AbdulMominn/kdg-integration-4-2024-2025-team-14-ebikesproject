@@ -15,11 +15,13 @@ fi
 
 echo "Setting up FTPS connection details..."
 
-echo "$AZURE_WEBAPP_FTP_USER"
 FTP_USER=$AZURE_WEBAPP_FTP_USER
-echo "$AZURE_WEBAPP_FTP_HOST"
 FTP_HOST=$AZURE_WEBAPP_FTP_HOST
 FTP_PASS=$AZURE_WEBAPP_FTP_PASSWORD
+
+echo "Host: $FTP_HOST"
+echo "User: $FTP_USER"
+echo "password: $FTP_PASS"
 
 echo "Checking FTPS"
 lftp -u $FTP_USER,$FTP_PASS -e "ls" $FTP_HOST || { echo "Error: FTPS connection failed!"; exit 1; }
