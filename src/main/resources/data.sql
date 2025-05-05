@@ -28,10 +28,10 @@ VALUES
     ('Technician 22', 'technician22@example.com', '555-000-0022', '22 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 23', 'technician23@example.com', '555-000-0023', '23 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
     ('Technician 24', 'technician24@example.com', '555-000-0024', '24 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
-    ('Technician 25', 'technician25@example.com', '555-000-0025', '25 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
-    ('Technician 26', 'technician26@example.com', '555-000-0026', '26 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
-    ('Technician 27', 'technician27@example.com', '555-000-0027', '27 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
-    ('Customer 2', 'customer2@example.com', '555-000-0028', '28 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
+    ('Customer 25', 'customer25@example.com', '555-100-0025', '25 Customer Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
+    ('Customer 26', 'customer26@example.com', '555-100-0026', '26 Customer Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
+    ('Customer 27', 'customer27@example.com', '555-100-0027', '27 Customer Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
+    ('Customer 28', 'customer28@example.com', '555-100-0028', '28 Customer Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER'),
     ('Techyyy', 'technician45@example.com', '555-000-0045', '45 Tech Lane', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'TECHNICIAN'),
 
     ('Bob Brown', 'bob.brown@example.com', '444-789-0123', '101 Birch St', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER');

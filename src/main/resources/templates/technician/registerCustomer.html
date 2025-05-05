@@ -34,29 +34,29 @@
 
     <div class="p-4">
       <form th:action="@{/technician/registerCustomer}" method="post" th:object="${user}" class=" row g-3">
-        <div class="col-md-6 ">tests
+        <div class="col-md-6 ">
           <label for="inputEmailCustomer" class="form-label">Email</label>
-          <input type="email" class="form-control" id="inputEmailCustomer" th:field="*{email}" required>
+          <input type="email" class="form-control text-white" id="inputEmailCustomer" th:field="*{email}" required>
           <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
         </div>
         <div class="col-md-6">
           <label for="CustomerName" class="form-label">Customer Name</label>
-          <input type="text" class="form-control" id="CustomerName" th:field="*{name}">
+          <input type="text" class="form-control text-white" id="CustomerName" th:field="*{name}">
           <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
         </div>
         <div class="col-12">
           <label for="inputAddressCustomer" class="form-label">Address</label>
-          <input type="text" class="form-control" id="inputAddressCustomer" placeholder="MainStraat 1234" th:field="*{address}">
+          <input type="text" class="form-control text-white" id="inputAddressCustomer" placeholder="MainStraat 1234" th:field="*{address}">
           <div class="text-danger" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
         </div>
         <div class="col-md-6">
           <label for="CustomerNumber" class="form-label">Customer Contact Number</label>
-          <input type="text" class="form-control" id="CustomerNumber" th:field="*{phoneNumber}">
+          <input type="text" class="form-control text-white" id="CustomerNumber" th:field="*{phoneNumber}">
           <div class="text-danger" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></div>
         </div>
         <div class="col-md-7">
           <label for="CustomerTempPass" class="form-label">Temporary Password</label>
-          <input type="text" class="form-control" id="CustomerTempPass" th:field="*{password}">
+          <input type="text" class="form-control text-white" id="CustomerTempPass" th:field="*{password}">
           <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
         </div>
 
