@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bike Reports</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1 th:text="'Test Reports for Bike #' + ${bike.id}"></h1>
+
+<p><strong>Model:</strong> <span th:text="${bike.model}"></span></p>
+<!--<p><strong>Frame Number:</strong> <span th:text="${bike.frameNumber}"></span></p>-->
+
+<hr/>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Date & Time</th>
+        <th>Assistance Level</th>
+        <th>Battery Voltage (V)</th>
+        <th>Engine Power (W)</th>
+        <th>Report Detail</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="report : ${reports}">
+        <td th:text="${#dates.format(report.timestamp, 'yyyy-MM-dd HH:mm')}"></td>
+        <td th:text="${report.assistanceLevel}"></td>
+        <td th:text="${report.batteryVoltage}"></td>
+        <td th:text="${report.enginePowerWatt}"></td>
+<!--        <td>-->
+<!--            <a th:href="@{/public/reportDetail/{id}(id=${report.testid})}">-->
+<!--                See Report-->
+<!--            </a>-->
+<!--        </td>-->
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

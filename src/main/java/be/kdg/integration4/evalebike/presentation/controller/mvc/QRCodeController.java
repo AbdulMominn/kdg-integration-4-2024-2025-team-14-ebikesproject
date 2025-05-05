@@ -30,10 +30,13 @@ public class QRCodeController {
         Vehicle vehicle = vehicleService.findById(id);
         if (vehicle == null) return ResponseEntity.notFound().build();
 
-        byte[] qrCodeBytes = qrCodeService.generateQRCodeBytes(String.valueOf(vehicle.getId()));
+        String url = "localhost:8080/public/bikes/" + vehicle.getId() + "/reports";
+        byte[] qrCodeBytes = qrCodeService.generateQRCodeBytes(url);
+
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_TYPE, "image/png")
                 .body(qrCodeBytes);
     }
+
 
 }

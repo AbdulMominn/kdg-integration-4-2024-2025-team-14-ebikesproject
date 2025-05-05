@@ -104,4 +104,11 @@ public class TestReportService {
             throw new IllegalArgumentException("Invalid timestamp format: " + csvTimestamp, e);
         }
     }
+    public List<TestReport> findReportsByVehicleId(int vehicleId) {
+        return testReportRepository.findReportsByVehicleId(vehicleId);
+    }
+
+    public Optional<TestReport> findReportById(int reportId) {
+        return testReportRepository.findById(reportId);
+    }
 }
