@@ -154,7 +154,8 @@ public class TechnicianController {
     <p>Your password is:</p>
     <div class="password-box">%s</div>
     <div class="footer">
-      Please change your password after your first login.
+    Please change your password after your first login.<br>
+    &copy; 2025 EValBike. All rights reserved.
     </div>
   </body>
 </html>
