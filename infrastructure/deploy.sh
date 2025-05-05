@@ -15,7 +15,7 @@ fi
 
 echo "Setting up FTPS connection details..."
 
-FTP_USER=$AZURE_WEBAPP_FTP_USER
+FTP_USER='wa-integration4\$wa-integration4'
 FTP_HOST=$AZURE_WEBAPP_FTP_HOST
 FTP_PASS=$AZURE_WEBAPP_FTP_PASSWORD
 
