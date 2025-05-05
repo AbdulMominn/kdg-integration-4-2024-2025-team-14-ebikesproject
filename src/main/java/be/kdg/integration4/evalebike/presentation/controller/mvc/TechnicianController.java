@@ -38,9 +38,10 @@ public class TechnicianController {
     private final TestReportService testReportService;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final TestBenchService testBenchService;
+    private final MailService mailService;
 
 
-    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, BCryptPasswordEncoder bCryptPasswordEncoder, TestBenchService testBenchService) {
+    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, BCryptPasswordEncoder bCryptPasswordEncoder, TestBenchService testBenchService, MailService mailService) {
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
@@ -48,6 +49,7 @@ public class TechnicianController {
         this.testReportService = testReportService;
         this.bCryptPasswordEncoder = bCryptPasswordEncoder;
         this.testBenchService = testBenchService;
+        this.mailService = mailService;
     }
 
     @GetMapping("/home")
@@ -82,37 +84,103 @@ public class TechnicianController {
     @PostMapping("/registerCustomer")
     public String registerCustomer(@ModelAttribute("user") @Valid UserViewModel userViewModel,
                                    BindingResult bindingResult) {
-        logger.debug("Received customer registration request with email: {}", userViewModel.getEmail());  // Log submitted data at debug level
-        User existingUser = userService.getUserByEmail(userViewModel.getEmail());
+        String email = userViewModel.getEmail();
+        logger.debug("Received customer registration request with email: {}", email);
+
+        User existingUser = userService.getUserByEmail(email);
         if (existingUser != null) {
-            logger.warn("Email already exists: {}", userViewModel.getEmail());
+            logger.warn("Email already exists: {}", email);
             bindingResult.rejectValue("email", "error.user", "Email already exists");
         }
+
         if (bindingResult.hasErrors()) {
-            logger.warn("Validation errors found during registration for email: {}", userViewModel.getEmail());
+            logger.warn("Validation errors found during registration for email: {}", email);
             return "technician/registerCustomer";
         }
 
         try {
             User user = new User();
             user.setName(userViewModel.getName());
-            user.setEmail(userViewModel.getEmail());
+            user.setEmail(email);
             user.setPhoneNumber(userViewModel.getPhoneNumber());
             user.setAddress(userViewModel.getAddress());
-            user.setPassword(bCryptPasswordEncoder.encode(userViewModel.getPassword()));
+
+            String rawPassword = userViewModel.getPassword(); // store plain password
+            String encodedPassword = bCryptPasswordEncoder.encode(rawPassword);
+            user.setPassword(encodedPassword);
+
             user.setRole(Roles.CUSTOMER);
             userService.save(user);
-            logger.info("Customer registration successful for email: {}", userViewModel.getEmail());  // Log on successful registration
+            logger.info("Customer registration successful for email: {}", email);
+
+            // Send confirmation email with plain password
+            String emailBody = """
+<html>
+  <head>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        background-color: #ffffff;
+        margin: 30px auto;
+        padding: 20px;
+        max-width: 600px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      }
+      h3 {
+        color: #333333;
+      }
+      p {
+        font-size: 16px;
+        color: #555555;
+      }
+      .password-box {
+        background-color: #f1f1f1;
+        padding: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 5px;
+        display: inline-block;
+        margin-top: 10px;
+      }
+      .footer {
+        margin-top: 30px;
+        font-size: 12px;
+        color: #999999;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h3>Welcome, %s!</h3>
+      <p>Your registration was successful. Thank you for joining us!</p>
+      <p>Your password is:</p>
+      <div class="password-box">%s</div>
+      <div class="footer">
+        Please change your password after your first login.
+      </div>
+    </div>
+  </body>
+</html>
+""".formatted(user.getName(), rawPassword); // use plain password
+
+            mailService.sendEmail(email, "Welcome to Our EValBike Service", emailBody, true);
+
         } catch (Exception e) {
-            logger.error("Error occurred during customer registration for email: {}. Exception: {}",
-                    userViewModel.getEmail(), e.getMessage(), e);
-            bindingResult.rejectValue("email", "error.user", "Email already exists");
+            logger.error("Error occurred during customer registration for email: {}. Exception: {}", email, e.getMessage(), e);
+            bindingResult.rejectValue("email", "error.user", "An error occurred. Please try again.");
             return "technician/registerCustomer";
         }
+
         logger.info("Redirecting to bike registration page after successful customer registration.");
         return "redirect:/technician/assignBikeToCustomer";
     }
-
 
     @GetMapping("/registerBike")
     public String registerBike(Model model) {
