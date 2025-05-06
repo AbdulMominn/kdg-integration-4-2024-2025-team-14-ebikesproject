@@ -2,6 +2,8 @@ plugins {
     java
     id("org.springframework.boot") version "3.4.2"
     id("io.spring.dependency-management") version "1.1.7"
+//    kotlin("jvm") version "1.9.0" // match your Kotlin version
+//    kotlin("plugin.spring") version "1.9.0"
 }
 
 group = "be.kdg.integration4"
@@ -36,6 +38,12 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.google.zxing:javase:3.5.3")
     implementation("org.springframework.boot:spring-boot-starter-mail")
+    // Thymeleaf
+    implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
+
+    // Flying Saucer PDF generation
+    implementation("org.xhtmlrenderer:flying-saucer-pdf:9.1.22")
+
 }
 
 tasks.withType<Test> {
