@@ -43,4 +43,7 @@ public interface UserVehicleRepository extends JpaRepository<UserVehicle, Long> 
 
     List<UserVehicle> findUserVehiclesByUserId(int userId);
 
+    @Query("SELECT uv FROM UserVehicle uv JOIN FETCH uv.vehicle WHERE uv.vehicle.id = :vehicleId")
+    UserVehicle findByVehicleId(@Param("vehicleId") int vehicleId);
+
 }

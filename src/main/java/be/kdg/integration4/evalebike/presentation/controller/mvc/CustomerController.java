@@ -49,10 +49,12 @@ public class CustomerController {
         return "customer/customerDashboard";
     }
 
-
-    @GetMapping("reportDetail")
-    public String reportDetail(Model model) {
-        return "customer/reportDetail";
+    @GetMapping("report/{id}")
+    public String report(@PathVariable int id, Model model) {
+        UserVehicle userVehicle = userVehicleService.findByVehicleId(id);
+        model.addAttribute("vehicle", userVehicle.getVehicle());
+        model.addAttribute("userVehicle", userVehicle);
+        return "customer/report";
     }
 
 

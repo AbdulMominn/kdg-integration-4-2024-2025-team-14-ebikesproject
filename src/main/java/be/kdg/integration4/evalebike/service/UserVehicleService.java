@@ -110,5 +110,11 @@ public class UserVehicleService {
     public List<UserVehicle> getUserVehiclesByUserId(int userId) {
         return userVehicleRepository.findUserVehiclesByUserId(userId);
     }
+    @Transactional
+    public UserVehicle findByVehicleId(int vehicleId) {
+        logger.debug("Fetching UserVehicle by vehicle ID: {}", vehicleId);
+        return userVehicleRepository.findByVehicleId(vehicleId);
+    }
+
 
 }

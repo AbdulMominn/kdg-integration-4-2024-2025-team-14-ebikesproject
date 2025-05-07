@@ -35,10 +35,6 @@
                                     <div>
                                         <h1 class="bike-model" th:text="${v.vehicle.model}">Model</h1>
                                         <div class="bike-brand" th:text="${v.vehicle.brand}">Brand</div>
-                                        <div class="qr-code-container justify-content-md-center text-center p-0">
-                                            <img th:src="@{/qr/{id}(id=${v.id})}" alt="QR Code" style="height: 80px; width: 80px;" />
-                                        </div>
-<!--                                        <div class="QRCode bi-qr-code-scan container  " style="width: 80px;height: 80px;"> QR Code</div>-->
                                     </div>
 
                                 </div>
@@ -76,11 +72,10 @@
                                         </div>
                                     </div>
                                 </div>
-
-<!--                                <div class="text-center mt-1 mb-0">-->
-<!--                                    <a th:href="@{/customer/report/{id}/overview(id=${userVehicle.vehicle.id})}" class="btn btn-success report-btn">-->
-<!--                                        <i class="bi bi-file-earmark-bar-graph me-1"></i>View Report-->
-<!--                                    </a>-->
+                                <div class="text-center mt-1 mb-0">
+                                    <a th:href="@{/customer/report/{id}(id=${v.vehicle.id})}" class="btn btn-success report-btn">
+                                        <i class="bi bi-file-earmark-bar-graph me-1"></i>View Report
+                                    </a>
                                 </div>
                             </div>
                         </div>
