@@ -108,9 +108,9 @@ public class TestReportService {
         return testReportRepository.findReportsByVehicleId(vehicleId);
     }
 
-//    public Optional<TestReport> findReportById(int reportId) {
-//        return testReportRepository.findById(reportId);
-//    }
+    public Optional<TestReport> findReportById(int reportId) {
+        return testReportRepository.findById(reportId);
+    }
         public Optional<TestReport> findByBikeIdAndReportId(int bikeId,int reportId) {
         return testReportRepository.findByBikeIdAndReportId(bikeId, reportId);
     }

@@ -31,7 +31,7 @@ public class QRCodeController {
         if (vehicle == null) return ResponseEntity.notFound().build();
 
 //      String url = "localhost:8080/public/bikes/" + vehicle.getId() + "/reports";
-        String url = "localhost:8080/customer/report/" + vehicle.getId();//for secure management of reports
+        String url = "https://bikes-team14.duckdns.org/customer/report/" + vehicle.getId();//for secure management of reports
         byte[] qrCodeBytes = qrCodeService.generateQRCodeBytes(url);
 
         return ResponseEntity.ok()
