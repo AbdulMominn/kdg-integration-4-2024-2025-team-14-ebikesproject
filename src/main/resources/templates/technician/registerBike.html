@@ -109,9 +109,15 @@
                         <div class="text-danger" th:if="${#fields.hasErrors('engineMaxPower')}" th:errors="*{engineMaxPower}"></div>
                     </div>
                     <div class="col-md-4">
+                        <label for="wheelPowerWatt" class="form-label">Wheel Power Watt</label>
+                        <input type="text" class="form-control text-white" id="wheelPowerWatt"
+                        th:field="*{wheelPowerWatt}">
+                        <div class="text-danger" th:if="${#fields.hasErrors('wheelPowerWatt')}" th:errors="*{wheelPowerWatt}"></div>
+                    </div>
+                    <div class="col-md-4">
                         <label for="enginePowerNominal" class="form-label">Engine Power Nominal</label>
                         <input type="text" class="form-control text-white" id="enginePowerNominal"
-                        th:field="*{enginePowerNominal}">
+                               th:field="*{enginePowerNominal}">
                         <div class="text-danger" th:if="${#fields.hasErrors('enginePowerNominal')}" th:errors="*{enginePowerNominal}"></div>
                     </div>
                     <div class="col-md-4">
