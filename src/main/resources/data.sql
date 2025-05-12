@@ -36,16 +36,16 @@ VALUES
 
     ('Bob Brown', 'bob.brown@example.com', '444-789-0123', '101 Birch St', '$2a$10$p2XmdhDI32I4MnwZs56YN.bGAD1oYxGkHkDQyoHJ0hHqN4Uq/xWcW', 'CUSTOMER');
 
-INSERT INTO vehicles (brand, model, vehicle_type, motor_type, bike_size, gear_type, battery_capacity, max_support, engine_power_max, engine_power_nominal, engine_torque ,production_year)
+INSERT INTO vehicles (brand, model, vehicle_type, motor_type, bike_size, gear_type, battery_capacity, max_support, engine_power_max, engine_power_nominal, engine_torque ,production_year, wheel_power_watt)
 VALUES
-    ('Brand1', 'Model1' , 'EBIKE', 'Electric', 'MEDIUM',  'Shimano', 500, 5, 250, 200, 40,2020),
-    ('Brand2', 'Model2',   'SCOOTER', 'Gasoline', 'LARGE',  'SRAM', 400, 4, 300, 250, 50,2019),
-    ('Brand3', 'Model3',   'EBIKE', 'Manual', 'SMALL',  'Campagnolo', 600, 6, 200, 150, 35,2021),
-    ('Brand4', 'Model4', 'SCOOTER', 'Gasoline', 'MEDIUM',  'Shimano', 450, 3, 350, 300, 60,  2018),
-    ('Brand5', 'Model5', 'EBIKE', 'Electric', 'LARGE', 'SRAM', 550, 5, 280, 230, 45,  2023),
-    ('Brand6', 'Model6', 'SCOOTER', 'Electric', 'MEDIUM',  'Shimano', 500, 4, 320, 270, 55,  2022),
-    ('Brand7', 'Model7', 'SCOOTER', 'Electric', 'SMALL',  'Shimano', 500, 4, 320, 270, 55,  2024),
-    ('Brand8', 'Model8', 'EBIKE', 'Electric', 'LARGE',  'Buniya', 500, 4, 320, 270, 55,  2024);;;;
+    ('Brand1', 'Model1' , 'EBIKE', 'Electric', 'MEDIUM',  'Shimano', 500, 5, 250, 200, 40,2020, 0),
+    ('Brand2', 'Model2',   'SCOOTER', 'Gasoline', 'LARGE',  'SRAM', 400, 4, 300, 250, 50,2019, 0),
+    ('Brand3', 'Model3',   'EBIKE', 'Manual', 'SMALL',  'Campagnolo', 600, 6, 200, 150, 35,2021, 0),
+    ('Brand4', 'Model4', 'SCOOTER', 'Gasoline', 'MEDIUM',  'Shimano', 450, 3, 350, 300, 60,  2018, 0),
+    ('Brand5', 'Model5', 'EBIKE', 'Electric', 'LARGE', 'SRAM', 550, 5, 280, 230, 45,  2023, 0),
+    ('Brand6', 'Model6', 'SCOOTER', 'Electric', 'MEDIUM',  'Shimano', 500, 4, 320, 270, 55,  2022, 0),
+    ('Brand7', 'Model7', 'SCOOTER', 'Electric', 'SMALL',  'Shimano', 500, 4, 320, 270, 55,  2024, 0),
+    ('Brand8', 'Model8', 'EBIKE', 'Electric', 'LARGE',  'Buniya', 500, 4, 320, 270, 55,  2024, 0);
 
 INSERT INTO uservehicles (user_id, vehicle_id, chassis_number, mileage)
 VALUES

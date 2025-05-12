@@ -22,193 +22,91 @@
 </head>
 <body>
 <div class="d-flex flex-row">
-<div th:include="fragments/navbar :: navbar" style="position: fixed;"></div>
+    <div th:include="fragments/navbar :: navbar" style="position: fixed;"></div>
 
-<div class="container mt-4">
-    <!-- Title with Arrows -->
-    <h1>
-        <span id="leftArrow" style="cursor:pointer; user-select: none;">&lt;</span>
-        <p id="categoryTitle" style="display:inline;">Users</p>
-        <span id="rightArrow" style="cursor:pointer; user-select: none;">&gt;</span>
-    </h1>
+    <div class="main-content">
+        <h2 class="mb-4">SuperAdmin Dashboard</h2>
 
-
-    <div class="d-flex justify-content-center my-4">
-        <a th:href="@{${currentCategory == 'Users' ? '/superAdmin/users/add' : '/superAdmin/bikes/add'}}" id="add-button" class="btn btn-secondary add-button">Add</a>
-        <a href="#" class="btn btn-secondary filter-button" data-bs-toggle="modal" data-bs-target="#filterModal">Filter</a>
-    </div>
-
-
-    <!-- Table for displaying data -->
-    <table class="table table-striped mt-4">
-        <thead id="userTableHead">
-        <tr>
-            <th>ID</th>
-            <th>Email</th>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Details</th>
-        </tr>
-        </thead>
-        <tbody id="userTableBody">
-        <tr th:each="user : ${users}">
-            <td th:text="${user.id}">1</td>
-            <td th:text="${user.email}">user@example.com</td>
-            <td th:text="${user.name}">John Doe</td>
-            <td th:text="${user.role}">Admin</td>
-            <td>
-                <a th:href="@{/superAdmin/users/{id}(id=${user.id})}" class="btn">View</a>
-            </td>
-        </tr>
-        </tbody>
-
-        <thead id="bikeTableHead" style="display:none;">
-        <tr>
-            <th>ID</th>
-            <th>Model</th>
-            <th>Owner(s)</th>
-            <th>Details</th>
-        </tr>
-        </thead>
-        <tbody id="bikeTableBody" style="display:none;">
-        <tr th:each="veh : ${vehicles}">
-            <td th:text="${veh.id}">1</td>
-            <td th:text="${veh.model}">Some Model</td>
-            <td>
-                <span th:each="userVehicle, iterStat : ${veh.userVehicles}">
-                    <span th:text="${userVehicle.user.name}"></span>
-                    <span th:if="${!iterStat.last}">, </span>
-                </span>
-            </td>
-            <td>
-                <a th:href="@{/superAdmin/vehicles/{id}(id=${veh.id})}" class="btn">View</a>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-</div>
-
-<!-- filtering window -->
-<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <form method="get" action="/superAdmin/dashboard">
-                <input type="hidden" id="currentCategory" name="currentCategory" th:value="${currentCategory}">
-
-                <div class="modal-header">
-                    <h5 class="modal-title" id="filterModalLabel">Apply Filters</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body">
-                    <!-- Tabs for User and Bike Filters -->
-                    <ul class="nav nav-tabs" id="filterTabs" role="tablist" style="display:none;">
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="user-tab" data-bs-toggle="tab" data-bs-target="#userFiltersTab" type="button" role="tab">User Filters</button>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="bike-tab" data-bs-toggle="tab" data-bs-target="#bikeFiltersTab" type="button" role="tab">Bike Filters</button>
-                        </li>
-                    </ul>
-
-                    <div class="tab-content mt-3" id="filterTabsContent">
-                        <!-- User Filters -->
-                        <div class="tab-pane fade show active" id="userFiltersTab" role="tabpanel">
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="userId" class="form-label">User ID</label>
-                                    <input id="userId" name="userId" type="text" class="form-control" placeholder="Enter User ID">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="userName" class="form-label">User Name</label>
-                                    <input id="userName" name="userName" type="text" class="form-control" placeholder="Enter Name">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="email" class="form-label">Email</label>
-                                    <input id="email" name="email" type="email" class="form-control" placeholder="Enter Email">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="phone" class="form-label">Phone Number</label>
-                                    <input id="phone" name="phone" type="tel" class="form-control" placeholder="Enter Phone Number">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="address" class="form-label">Address</label>
-                                    <input id="address" name="address" type="text" class="form-control" placeholder="Enter Address">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="role" class="form-label">Role</label>
-                                    <select id="role" name="role" class="form-control">
-                                        <option value="">-- Select Role --</option>
-                                        <option th:each="role : ${T(be.kdg.integration4.evalebike.domain.Roles).values()}"
-                                                th:value="${role.name()}"
-                                                th:text="${role.name()}">Type</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="vehicleId" class="form-label">Vehicle ID</label>
-                                    <input id="vehicleId" name="vehicleId" type="text" class="form-control" placeholder="Enter Vehicle ID">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Bike Filters -->
-                        <div class="tab-pane fade" id="bikeFiltersTab" role="tabpanel">
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="vehId" class="form-label">Bike ID</label>
-                                    <input id="vehId" name="vehId" type="text" class="form-control" placeholder="Enter Bike ID">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="vehModel" class="form-label">Bike Model</label>
-                                    <input id="vehModel" name="vehModel" type="text" class="form-control" placeholder="Enter Bike Model">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="brand" class="form-label">Brand</label>
-                                    <input id="brand" name="brand" type="text" class="form-control" placeholder="Enter Brand">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="vehicleType" class="form-label">Vehicle Type</label>
-                                    <select id="vehicleType" name="vehicleType" class="form-control">
-                                        <option value="">-- Select Vehicle Type --</option>
-                                        <option th:each="type : ${T(be.kdg.integration4.evalebike.domain.VehicleType).values()}"
-                                                th:value="${type.name()}"
-                                                th:text="${type.name()}">Type</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="bikeUserId" class="form-label">User ID</label>
-                                    <input id="bikeUserId" name="bikeUserId" type="text" class="form-control" placeholder="Enter User ID">
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-                                    <label for="mileage" class="form-label">Mileage</label>
-                                    <input id="mileage" name="mileage" type="number" class="form-control" placeholder="Enter Mileage">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="chassisNumber" class="form-label">Chassis Number</label>
-                                    <input id="chassisNumber" name="chassisNumber" type="text" class="form-control" placeholder="Enter Chassis Number">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="motorType" class="form-label">Motor Type</label>
-                                    <input id="motorType" name="motorType" type="text" class="form-control" placeholder="Enter Motor Type">
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="testBenchId" class="form-label">Test Bench ID</label>
-                                    <input id="testBenchId" name="testBenchId" type="number" class="form-control" placeholder="Enter Test Bench ID">
-                                </div>
-                            </div>
-                        </div>
+        <!-- First row: Employees and Customers -->
+        <div class="row g-4 mb-3">
+            <div class="col-md-6">
+                <div class="card white-theme h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/employees'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Employees</h5>
+                        <p class="card-text">View and manage Admins, SuperAdmins, and Technicians.</p>
                     </div>
                 </div>
-
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Apply Filters</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+            <div class="col-md-6">
+                <div class="card black-theme h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/employees'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Customers</h5>
+                        <p class="card-text">Manage customer accounts and information.</p>
+                    </div>
                 </div>
-            </form>
+            </div>
         </div>
-    </div>
-</div>
+
+        <!-- Second row: Vehicles and Test Benches -->
+        <div class="row g-4 mb-3">
+            <div class="col-md-6">
+                <div class="card black-theme bg-warning h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/vehicles'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Vehicles</h5>
+                        <p class="card-text">View, add, and assign e-bikes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card white-theme bg-secondary h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/testBenches'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Test Benches</h5>
+                        <p class="card-text">Manage and monitor test benches.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Third row: Tests -->
+        <div class="row g-4 mb-3">
+            <div class="col-12">
+                <div class="card green-theme bg-info h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/tests'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Tests & Reports</h5>
+                        <p class="card-text">View tests and their reports.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fourth row: Notifications, Logs, Actions -->
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card white-theme h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/notifications'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Notifications</h5>
+                        <p class="card-text">See and manage the notifications.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card black-theme h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/logs'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Logs</h5>
+                        <p class="card-text">System logs and access requests overview.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card white-theme h-100 d-flex flex-column card-clickable" onclick="location.href='/superAdmin/actions'">
+                    <div class="card-body flex-grow-1">
+                        <h5 class="card-title">Actions</h5>
+                        <p class="card-text">Perform administrative tasks and actions.</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
 </div>
 </body>
 </html>

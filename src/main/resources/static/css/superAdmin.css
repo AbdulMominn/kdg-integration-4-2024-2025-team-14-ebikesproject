@@ -185,3 +185,50 @@ hr:nth-of-type(2){
 .nav-item > a:hover{
     background-color: #74b116;
 }
+
+.main-content {
+    margin-left: 250px; /* Keep this if sidebar is 250px fixed */
+    width: calc(100% - 250px); /* Take remaining width */
+    height: 100vh;
+    overflow-y: auto;
+    padding: 3rem;
+    box-sizing: border-box;
+}
+
+.card {
+    width: 100%;
+}
+
+.card-body {
+    height: 120px;
+}
+
+.row {
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.card-clickable {
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.card-clickable:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card.white-theme {
+    background-color: lightgray !important;
+    color: black !important;
+}
+
+.card.black-theme {
+    background-color: #2e2e2e !important;
+    color: white !important;
+}
+
+.card.green-theme {
+    background-color: #74b116 !important; /* same as your hover green */
+    color: black !important;
+}
