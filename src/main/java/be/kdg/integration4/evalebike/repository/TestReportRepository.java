@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface TestReportRepository extends JpaRepository<TestReport, Integer> {
@@ -70,5 +71,13 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
     ORDER BY tr.timestamp DESC
 """, nativeQuery = true)
     List<TestReport> findReportsByVehicleId(@Param("vehicleId") int vehicleId);
+
+    @Query("SELECT tr FROM TestReport tr " +
+            "JOIN FETCH tr.test t " +
+            "JOIN FETCH t.userVehicle uv " +
+            "JOIN FETCH uv.vehicle v " +
+            "WHERE v.id = :bikeId AND tr.id = :reportId")
+    Optional<TestReport> findByBikeIdAndReportId(@Param("bikeId") int bikeId, @Param("reportId") int reportId);
+
 
 }

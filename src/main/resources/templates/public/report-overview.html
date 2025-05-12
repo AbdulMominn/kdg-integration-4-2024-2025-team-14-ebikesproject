@@ -28,11 +28,9 @@
         <td th:text="${report.assistanceLevel}"></td>
         <td th:text="${report.batteryVoltage}"></td>
         <td th:text="${report.enginePowerWatt}"></td>
-<!--        <td>-->
-<!--            <a th:href="@{/public/reportDetail/{id}(id=${report.testid})}">-->
-<!--                See Report-->
-<!--            </a>-->
-<!--        </td>-->
+        <td>
+            <a th:href="@{/public/bikes/report/{bikeId}/detail/{reportId}(bikeId=${bike.id}, reportId=${report.id})}">View Report</a>
+        </td>
     </tr>
     </tbody>
 </table>
