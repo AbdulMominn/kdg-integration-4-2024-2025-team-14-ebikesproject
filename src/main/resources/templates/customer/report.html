@@ -10,6 +10,9 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
     <link rel="stylesheet" th:href="@{/css/stylereport.css}">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
 </head>
 <body>
 
@@ -20,6 +23,8 @@
     <div class="header-center" > 2nd Hand E-bikePass</div>
     <div class="header-right" style="" > <img src="/images/certification.jpg" style="height: 60px; width: 60px"></div>
 </div>
+    <button id="downloadBtn" onclick="downloadPDF()">Download Report as PDF</button>
+
 <div class="subheader">
     <div>Inspected at: Sustainable Industry Research Center</div>
     <div>Score: <b id="finalscore">96</b></div>
@@ -375,6 +380,32 @@
         </table>
     </div>
 </div>
+    <script>
+        function downloadPDF() {
+            const element = document.body;
+            const button = document.getElementById('downloadBtn');
+
+            // Hide the button
+            button.style.display = 'none';
+
+            // Use a timeout to ensure button is hidden before capturing
+            setTimeout(() => {
+                const opt = {
+                    margin:       0.3,
+                    filename:     'bike-report.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2 },
+                    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().set(opt).from(element).save().then(() => {
+                    // Show the button again after PDF is saved
+                    button.style.display = 'inline-block';
+                });
+            }, 100);
+        }
+    </script>
+
 
 
 
