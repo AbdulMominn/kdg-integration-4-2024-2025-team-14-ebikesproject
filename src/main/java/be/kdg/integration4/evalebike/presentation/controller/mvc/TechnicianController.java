@@ -207,6 +207,7 @@ public class TechnicianController {
         bike.setEnginePowerMax(bikeViewModel.getEngineMaxPower());
         bike.setEnginePowerNominal(bikeViewModel.getEnginePowerNominal());
         bike.setEngineTorque(bikeViewModel.getEngineTorque());
+        bike.setWheelPowerWatt(bikeViewModel.getWheelPowerWatt());
         logger.debug("Created new vehicle: {}", bike);
         vehicleRepository.save(bike);
         return "redirect:/technician/assignBikeToCustomer";

@@ -82,7 +82,8 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
     @Query("SELECT MAX(tr.enginePowerWatt) FROM TestReport tr WHERE tr.id = :testReportId")
     Double findMaxEnginePower(@Param("testReportId") int testReportId);
 
-
+    @Query("SELECT MAX(tr.rollTorque) FROM TestReport tr WHERE tr.id = :testReportId")
+    Double findMaxEngineTorque(@Param("testReportId") int testReportId);
 
 
 

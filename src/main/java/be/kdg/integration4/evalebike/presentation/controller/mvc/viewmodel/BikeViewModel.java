@@ -34,12 +34,22 @@ public class BikeViewModel {
     private int engineMaxPower;
     private int enginePowerNominal;
     private int engineTorque;
+    private double wheelPowerWatt;
 
     @NotNull(message = "Customer is required")
     private int customerId;
 
 
     // Getters and Setters
+
+
+    public double getWheelPowerWatt() {
+        return wheelPowerWatt;
+    }
+
+    public void setWheelPowerWatt(double wheelPowerWatt) {
+        this.wheelPowerWatt = wheelPowerWatt;
+    }
 
     public int getCustomerId() {
         return customerId;

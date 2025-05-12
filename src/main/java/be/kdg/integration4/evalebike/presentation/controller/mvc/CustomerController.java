@@ -57,7 +57,18 @@ public class CustomerController {
         double maxEnginePower = testReportService.getMaxEnginePower(id);
         model.addAttribute("maxEnginePower", maxEnginePower);
         double originalEnginePower = userVehicle.getVehicle().getEnginePowerMax();
-        model.addAttribute("originalEnginePower", originalEnginePower);
+        double deviationPower = ((originalEnginePower - maxEnginePower) / originalEnginePower) * 100;
+        double deviationRounded = Math.round(deviationPower * 100.0) / 100.0;
+        model.addAttribute("enginePowerDeviation", deviationRounded);
+        double maxEngineTorque= testReportService.getMaxEngineTorque(id);
+        model.addAttribute("maxEngineTorque", maxEngineTorque);
+        double orignalEngineTorque = userVehicle.getVehicle().getEngineTorque();
+        double deviationTorque=((orignalEngineTorque-maxEngineTorque)/orignalEngineTorque) * 100;
+        double roundedTorque = Math.round(deviationTorque* 100.0) / 100.0;
+        model.addAttribute("engineTorqueDeviation", roundedTorque);
+
+
+
 
         return "customer/report";
     }

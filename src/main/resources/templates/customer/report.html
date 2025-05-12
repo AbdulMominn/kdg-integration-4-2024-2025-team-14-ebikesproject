@@ -227,20 +227,14 @@
             <tr>
                 <td>Motor power (max)</td>
                 <td id="testMotorPowerMax" th:text="${maxEnginePower}"></td>
-                <td id="testMotorPowerMaxDeviation">5.7%</td>-->
+                <td id="testMotorPowerMaxDeviation" th:text="${enginePowerDeviation} + '%'">%</td>
                 <td>W</td>
             </tr>
             <tr>
                 <td>Motor torque (max)</td>
-                <td id="testMotorTorqueMax" >81</td>
-                <td id="testMotorTorqueMaxDeviation" >4.7%</td>
+                <td id="testMotorTorqueMax" th:text="${maxEngineTorque}"></td>
+                <td id="testMotorTorqueMaxDeviation" th:text="${engineTorqueDeviation} + '%'"></td>
                 <td>Nm</td>
-            </tr>
-            <tr>
-                <td>Max support</td>
-                <td id="testMaxSupport" >322</td>
-                <td id="testMaxSupportDeviation" >5.3%</td>
-                <td>%</td>
             </tr>
             <tr>
                 <td>Wheel power (max)</td>
@@ -274,11 +268,6 @@
                 <td>Temperature rise</td>
                 <td id="nominalTestTemperatureRise" >35</td>
                 <td>°C/Wh</td>
-            </tr>
-            <tr>
-                <td colspan="1" class="score">Score:</td>
-                <td id="nominalLoadTestScore"  class="score-value">97</td>
-                <td>0-100</td>
             </tr>
         </table>
 

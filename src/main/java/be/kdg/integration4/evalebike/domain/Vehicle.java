@@ -27,6 +27,7 @@ public class Vehicle {
     private int enginePowerNominal;
     private int engineTorque;
     private int productionYear;
+    private double wheelPowerWatt;
 
     @OneToMany(mappedBy = "vehicle",orphanRemoval = true, fetch = FetchType.LAZY)
     private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
@@ -34,7 +35,7 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, double enginePowerMax, int enginePowerNominal, int engineTorque, int productionYear) {
+    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, double enginePowerMax, int enginePowerNominal, int engineTorque, int productionYear, double wheelPowerWatt) {
         this.id = id;
         this.brand = brand;
         this.model = model;
@@ -48,6 +49,7 @@ public class Vehicle {
         this.enginePowerNominal = enginePowerNominal;
         this.engineTorque = engineTorque;
         this.productionYear = productionYear;
+        this.wheelPowerWatt = wheelPowerWatt;
     }
 
     public BikeSize getBikeSize() {
@@ -165,4 +167,11 @@ public class Vehicle {
         this.productionYear = productionYear;
     }
 
+    public double getWheelPowerWatt() {
+        return wheelPowerWatt;
+    }
+
+    public void setWheelPowerWatt(double wheelPowerWatt) {
+        this.wheelPowerWatt = wheelPowerWatt;
+    }
 }

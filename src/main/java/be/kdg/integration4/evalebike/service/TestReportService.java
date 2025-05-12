@@ -121,10 +121,9 @@ public class TestReportService {
     public Double getMaxEnginePower(int testReportId) {
         return testReportRepository.findMaxEnginePower(testReportId);
     }
-
-
-
-
+    public Double getMaxEngineTorque(int testReportId) {
+        return testReportRepository.findMaxEngineTorque(testReportId);
+    }
 
 
 }
