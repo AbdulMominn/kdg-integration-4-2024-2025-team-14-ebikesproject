@@ -29,9 +29,11 @@ public class QRCodeController {
     public ResponseEntity<byte[]> getQRCode(@PathVariable int id) throws Exception {
         Vehicle vehicle = vehicleService.findById(id);
         if (vehicle == null) return ResponseEntity.notFound().build();
+        int vehicleId = vehicle.getId();
 
 //      String url = "localhost:8080/public/bikes/" + vehicle.getId() + "/reports";
-        String url = "https://bikes-team14.duckdns.org/customer/report/" + vehicle.getId();//for secure management of reports
+        String url = "https://bikes-team14.duckdns.org/customer/report/" + vehicleId;//for secure management of reports
+        System.out.println("URL: " + url);
         byte[] qrCodeBytes = qrCodeService.generateQRCodeBytes(url);
 
         return ResponseEntity.ok()
