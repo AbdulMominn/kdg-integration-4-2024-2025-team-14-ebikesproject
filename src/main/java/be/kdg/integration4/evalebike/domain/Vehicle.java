@@ -23,7 +23,7 @@ public class Vehicle {
     private String gearType;
     private int batteryCapacity;
     private int maxSupport;
-    private int enginePowerMax;
+    private double enginePowerMax;
     private int enginePowerNominal;
     private int engineTorque;
     private int productionYear;
@@ -34,7 +34,7 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, int enginePowerMax, int enginePowerNominal, int engineTorque, int productionYear) {
+    public Vehicle(int id, String brand, String model, VehicleType vehicleType, String motorType, BikeSize bikeSize, String gearType, int batteryCapacity, int maxSupport, double enginePowerMax, int enginePowerNominal, int engineTorque, int productionYear) {
         this.id = id;
         this.brand = brand;
         this.model = model;
@@ -129,8 +129,12 @@ public class Vehicle {
         this.maxSupport = maxSupport;
     }
 
-    public int getEnginePowerMax() {
+    public double getEnginePowerMax() {
         return enginePowerMax;
+    }
+
+    public void setEnginePowerMax(double enginePowerMax) {
+        this.enginePowerMax = enginePowerMax;
     }
 
     public void setEnginePowerMax(int enginePowerMax) {

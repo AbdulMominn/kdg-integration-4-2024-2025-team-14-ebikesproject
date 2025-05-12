@@ -79,5 +79,12 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
             "WHERE v.id = :bikeId AND tr.id = :reportId")
     Optional<TestReport> findByBikeIdAndReportId(@Param("bikeId") int bikeId, @Param("reportId") int reportId);
 
+    @Query("SELECT MAX(tr.enginePowerWatt) FROM TestReport tr WHERE tr.id = :testReportId")
+    Double findMaxEnginePower(@Param("testReportId") int testReportId);
+
+
+
+
+
 
 }

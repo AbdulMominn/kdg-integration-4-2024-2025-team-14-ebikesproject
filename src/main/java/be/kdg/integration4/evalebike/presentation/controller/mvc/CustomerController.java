@@ -54,6 +54,11 @@ public class CustomerController {
         UserVehicle userVehicle = userVehicleService.findByVehicleId(id);
         model.addAttribute("vehicle", userVehicle.getVehicle());
         model.addAttribute("userVehicle", userVehicle);
+        double maxEnginePower = testReportService.getMaxEnginePower(id);
+        model.addAttribute("maxEnginePower", maxEnginePower);
+        double originalEnginePower = userVehicle.getVehicle().getEnginePowerMax();
+        model.addAttribute("originalEnginePower", originalEnginePower);
+
         return "customer/report";
     }
 

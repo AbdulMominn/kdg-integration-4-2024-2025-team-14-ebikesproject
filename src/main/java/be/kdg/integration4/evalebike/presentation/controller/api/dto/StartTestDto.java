@@ -5,7 +5,7 @@ public record StartTestDto(
         String type,
         int batteryCapacity,
         int maxSupport,
-        int enginePowerMax,
+        double enginePowerMax,
         int enginePowerNominal,
         int engineTorque
 ) {}
