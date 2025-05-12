@@ -72,7 +72,7 @@
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
                                         <label for="userId" class="form-label">User ID</label>
-                                        <input id="userId" name="userId" type="text" class="form-control" placeholder="Enter User ID">
+                                        <input id="userId" pattern="[0-9]+" title="Only numbers are allowed" name="userId" type="text" class="form-control" placeholder="Enter User ID">
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label for="userName" class="form-label">User Name</label>
@@ -84,15 +84,11 @@
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label for="phone" class="form-label">Phone Number</label>
-                                        <input id="phone" name="phone" type="tel" class="form-control" placeholder="Enter Phone Number">
+                                        <input id="phone" name="phone" type="tel" pattern="[\d+\-]+" title="Only numbers and '+'/'-' are allowed" class="form-control" placeholder="Enter Phone Number">
                                     </div>
                                     <div class="col-md-6 mb-3">
                                         <label for="address" class="form-label">Address</label>
                                         <input id="address" name="address" type="text" class="form-control" placeholder="Enter Address">
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="vehicleId" class="form-label">Vehicle ID</label>
-                                        <input id="vehicleId" name="vehicleId" type="text" class="form-control" placeholder="Enter Vehicle ID">
                                     </div>
                                 </div>
                             </div>

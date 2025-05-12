@@ -20,7 +20,11 @@
 <div class="container mt-4 second-container">
     <h2 class="mb-4 text-center">Add New User</h2>
 
-    <form th:action="@{/superAdmin/users/add}" th:object="${user}" method="post" class="card shadow p-4">
+    <form th:action="@{/superAdmin/users/add}" th:object="${user}" method="post" class="card shadow p-4"
+          onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nSave User?');
+          }
+          return confirmSubmission();">
         <!-- Name -->
         <div class="mb-3">
             <label class="form-label"><strong>Name:</strong></label>
@@ -48,7 +52,7 @@
         <div class="mb-3">
             <label class="form-label"><strong>Phone Number:</strong></label>
             <input type="text" class="form-control" th:field="*{phoneNumber}"
-                   pattern="[\d+]+" title="Only numbers and '+' are allowed" required />
+                   pattern="[\d+\-]+" title="Only numbers and '+'/'-' are allowed" required />
         </div>
 
         <!-- Address -->

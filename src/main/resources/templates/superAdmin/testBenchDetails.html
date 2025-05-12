@@ -31,7 +31,11 @@
     </form>
   </div>
 
-  <form th:action="@{'/superAdmin/testBenches/' + *{id}}" th:object="${testBench}" method="post" class="card shadow p-4">
+  <form th:action="@{'/superAdmin/testBenches/' + *{id}}" th:object="${testBench}" method="post" class="card shadow p-4"
+        onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nUpdate Test Bench?');
+          }
+          return confirmSubmission();">
     <input type="hidden" th:field="*{id}"/>
 
     <!-- ID -->
@@ -47,23 +51,13 @@
       <input type="text" class="form-control edit-mode d-none" th:field="*{location}"/>
     </div>
 
-    <!-- Type -->
-    <div class="mb-3">
-      <strong>Tests:</strong>
-      <input list="testOptions" name="test" id="test" class="form-control">
-
-      <datalist id="testOptions">
-        <option th:each="t : ${testBench.test}" th:value="${t.id}" th:text="${t.id} + '.' + (${t.vehicle != null ? t.vehicle.model : 'No Vehicle'}) + '.' + ${t.testType}"></option>
-      </datalist>
-    </div>
-
     <!-- Status -->
     <div class="mb-3">
       <strong>Status:</strong>
       <span class="view-mode" th:text="*{status}"></span>
       <select class="form-control edit-mode d-none" th:field="*{status}">
-        <option th:value="'ACTIVE'" th:text="'ACTIVE'"></option>
-        <option th:value="'INACTIVE'" th:text="'INACTIVE'"></option>
+        <option th:each="status : ${T(be.kdg.integration4.evalebike.domain.Status).values()}"
+                th:value="${status}" th:text="${status}"></option>
       </select>
     </div>
 
@@ -80,8 +74,8 @@
     <div class="mb-3">
       <strong>Associated Tests:</strong>
       <ul th:if="${!(#lists.isEmpty(testBench.test))}" class="view-mode">
-        <li th:each="test : ${testBench.test}">
-          <span th:text="${test.testType}"></span>
+        <li th:each="t : ${testBench.test}">
+          <a th:href="@{'/superAdmin/tests/' + ${t.getId()}}" th:text="${t.id + '-' + (t.getUserVehicle().getVehicle() != null ? t.getUserVehicle().getVehicle().model : 'No Vehicle') + '-' + t.testType}"></a>
         </li>
       </ul>
       <span th:if="${#lists.isEmpty(testBench.test)}" class="view-mode">No Tests Available</span>

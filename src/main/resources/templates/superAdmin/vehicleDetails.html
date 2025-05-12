@@ -34,7 +34,11 @@
         </form>
     </div>
 
-    <form th:action="@{'/superAdmin/vehicles/' + *{id}}" th:object="${vehicle}" method="post" class="card shadow p-4">
+    <form th:action="@{'/superAdmin/vehicles/' + *{id}}" th:object="${vehicle}" method="post" class="card shadow p-4"
+          onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nUpdate Vehicle?');
+          }
+          return confirmSubmission();">
         <input type="hidden" th:field="*{id}"/>
 
         <div class="mb-3 view-mode">

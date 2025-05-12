@@ -18,8 +18,8 @@ public interface TestRepository extends JpaRepository<Test, Integer> {
     @Query("SELECT t FROM Test t WHERE " +
             "(:testId IS NULL OR t.id = :testId) AND " +
             "(:externalTestId IS NULL OR LOWER(t.externalTestId) LIKE LOWER(CAST(CONCAT('%', :externalTestId, '%') AS string))) AND " +
-            "(:startTimestamp IS NULL OR t.startTimestamp = CAST(:startTimestamp AS timestamp)) AND " +
-            "(:endTimestamp IS NULL OR t.endTimestamp = CAST(:endTimestamp AS timestamp)) AND " +
+//            "(:startTimestamp IS NULL OR t.startTimestamp >= cast( :startTimestamp AS timestamp )) AND " +
+//            "(:endTimestamp IS NULL OR t.endTimestamp <= cast( :endTimestamp AS TIMESTAMP )) AND " +
             "(:testType IS NULL OR t.testType = :testType) AND " +
             "(:status IS NULL OR t.status = :status) AND " +
             "(:testBenchId IS NULL OR t.testbench.id = :testBenchId)")

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New TestBench</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="container mt-4">
+<div class="container mt-4 second-container">
+    <h2 class="mb-4 text-center">Add New TestBench</h2>
+
+    <form th:action="@{/superAdmin/testBenches/add}" th:object="${testBench}" method="post" class="card shadow p-4"
+          onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nSave Test Bench?');
+          }
+          return confirmSubmission();">
+
+        <!-- Location -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Location:</strong></label>
+            <input type="text" class="form-control" th:field="*{location}" required />
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Status:</strong></label>
+            <select class="form-control" th:field="*{status}" required>
+                <option th:each="status : ${T(be.kdg.integration4.evalebike.domain.Status).values()}"
+                        th:value="${status}" th:text="${status}"></option>
+            </select>
+        </div>
+
+        <!-- User -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Assigned Technician:</strong></label>
+            <select class="form-control" th:field="*{user}">
+                <option value="" selected>None</option>
+                <option th:each="tech : ${technicians}"
+                        th:value="${tech.id}"
+                        th:text="${tech.name + ' (' + tech.email + ')'}">
+                </option>
+            </select>
+        </div>
+
+        <!-- Submit -->
+        <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-success">Create TestBench</button>
+        </div>
+    </form>
+
+    <div class="mt-4 text-center">
+        <a th:href="@{/superAdmin/dashboard}" class="btn btn-primary">Back to Home</a>
+    </div>
+</div>
+</body>
+</html>

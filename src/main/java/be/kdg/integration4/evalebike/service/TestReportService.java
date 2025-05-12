@@ -109,7 +109,11 @@ public class TestReportService {
     }
 
     public Optional<TestReport> findReportById(int reportId) {
-        return testReportRepository.findById(reportId);
+        Optional<TestReport> testReport = testReportRepository.findById(reportId);
+
+        testReport.ifPresent(report -> report.getTest().getId());
+
+        return testReport;
     }
 
 }

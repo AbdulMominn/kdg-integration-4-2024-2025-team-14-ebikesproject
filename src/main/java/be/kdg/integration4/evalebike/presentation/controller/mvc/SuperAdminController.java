@@ -1,18 +1,20 @@
 package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
 import be.kdg.integration4.evalebike.domain.*;
-import be.kdg.integration4.evalebike.service.TestBenchService;
-import be.kdg.integration4.evalebike.service.UserService;
-import be.kdg.integration4.evalebike.service.UserVehicleService;
-import be.kdg.integration4.evalebike.service.VehicleService;
+import be.kdg.integration4.evalebike.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
@@ -24,11 +26,15 @@ public class SuperAdminController {
     private final UserService userService;
     private final VehicleService vehicleService;
     private final TestBenchService testBenchService;
+    private final TestService testService;
+    private final TestReportService testReportService;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService,
+    public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService, TestService testService, TestReportService testReportService,
                                 BCryptPasswordEncoder passwordEncoder) {
         this.userService = userService;
+        this.testService = testService;
+        this.testReportService = testReportService;
         this.passwordEncoder = passwordEncoder;
         this.vehicleService = vehicleService;
         this.testBenchService = testBenchService;
@@ -161,6 +167,26 @@ public class SuperAdminController {
         return "superAdmin/testBenches";
     }
 
+    @GetMapping("/tests")
+    public String showTests(@RequestParam(required = false) Integer testId,
+                            @RequestParam(required = false) String externalTestId,
+                            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime startTimestamp,
+                            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime endTimestamp,
+                            @RequestParam(required = false) String testType,
+                            @RequestParam(required = false) String status,
+                            @RequestParam(required = false) Integer testbenchId,
+                            Model model) {
+
+        List<Test> tests = testService.findTestByEverything(testId, externalTestId,
+                startTimestamp == null ? null : Timestamp.valueOf(startTimestamp),
+                endTimestamp == null ? null : Timestamp.valueOf(endTimestamp),
+                testType == null || testType.isEmpty() ? null : TestType.valueOf(testType),
+                status == null || status.isEmpty() ? null : Status.valueOf(status), testbenchId);
+
+        model.addAttribute("tests", tests);
+        return "superAdmin/tests";
+    }
+
     @GetMapping("/users/{id}")
     public String showUser(@PathVariable int id,
                            @RequestParam(required = false) String origin,
@@ -182,10 +208,28 @@ public class SuperAdminController {
 
     @GetMapping("/testBenches/{id}")
     public String showTestBench(@PathVariable int id, Model model){
+
         TestBench testBench = testBenchService.getTestBenchById(id);
 
         model.addAttribute("testBench", testBench);
         return "superAdmin/testBenchDetails";
+    }
+
+    @GetMapping("/tests/{id}")
+    public String showTest(@PathVariable int id, Model model){
+        Test test = testService.findTestById(id);
+
+        model.addAttribute("test", test);
+        return "superAdmin/testDetails";
+    }
+
+    @GetMapping("/tests/testReport/{id}")
+    public String showTestReport(@PathVariable int id, Model model){
+        TestReport testReport = testReportService.findReportById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Test Report not found"));
+
+        model.addAttribute("testReport", testReport);
+        return "superAdmin/testReportDetails";
     }
 
     @PostMapping("/users/{id}")
@@ -234,6 +278,19 @@ public class SuperAdminController {
         return "redirect:/superAdmin/vehicles/" + vehicle.getId();
     }
 
+    @PostMapping("/testBenches/{id}")
+    public String updateTestBench(@PathVariable int id,
+                             @ModelAttribute("testBench") TestBench testBench) {
+        TestBench existingTestBench = testBenchService.getTestBenchById(testBench.getId());
+
+        // Update fields
+        existingTestBench.setLocation(testBench.getLocation());
+        existingTestBench.setStatus(testBench.getStatus());
+
+        testBenchService.save(existingTestBench);
+        return "redirect:/superAdmin/testBenches/" + testBench.getId();
+    }
+
     @GetMapping("/users/{id}/delete")
     public String deleteUser(@PathVariable int id){
         userService.deleteUser(id);
@@ -268,7 +325,32 @@ public class SuperAdminController {
 
         userService.save(user);
 
-        return "redirect:/superAdmin/dashboard";
+        return user.getRole() == Roles.CUSTOMER ? "redirect:/superAdmin/customers" : "redirect:/superAdmin/employees";
+    }
+
+    @GetMapping("/vehicles/add")
+    public String addVehicle(Model model){
+        model.addAttribute("vehicle", new Vehicle());
+        return "superAdmin/addVehicle";
+    }
+
+    @PostMapping("/vehicles/add")
+    public String addVehicle(@ModelAttribute("vehicle") Vehicle vehicle){
+        vehicleService.save(vehicle);
+        return "redirect:/superAdmin/vehicles";
+    }
+
+    @GetMapping("/testBenches/add")
+    public String addTestBench(Model model){
+        model.addAttribute("testBench", new TestBench());
+        model.addAttribute("technicians", userService.getAllByRole(Roles.TECHNICIAN));
+        return "superAdmin/addTestBench";
+    }
+
+    @PostMapping("/testBenches/add")
+    public String addTestBench(@ModelAttribute("testBench") TestBench testBench){
+        testBenchService.save(testBench);
+        return "redirect:/superAdmin/testBenches";
     }
 
 

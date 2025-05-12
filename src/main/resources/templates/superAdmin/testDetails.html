@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Details</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+</head>
+<body class="container mt-4">
+<div class="container mt-4 second-container">
+    <h2 class="mb-4 text-center">Test Details</h2>
+
+    <div class="card shadow p-4">
+        <!-- Id -->
+        <div class="mb-3">
+            <strong>Test ID:</strong>
+            <span th:text="${test.id}">1</span>
+        </div>
+
+        <!-- External Test ID -->
+        <div class="mb-3">
+            <strong>External Test ID:</strong>
+            <span th:text="${test.externalTestId}">EXT-123</span>
+        </div>
+
+        <!-- Start Timestamp -->
+        <div class="mb-3">
+            <strong>Start Time:</strong>
+            <span th:text="${#dates.format(test.startTimestamp, 'yyyy-MM-dd HH:mm:ss')}"></span>
+        </div>
+
+        <!-- End Timestamp -->
+        <div class="mb-3">
+            <strong>End Time:</strong>
+            <span th:text="${#dates.format(test.endTimestamp, 'yyyy-MM-dd HH:mm:ss')}"></span>
+        </div>
+
+        <!-- Test Type -->
+        <div class="mb-3">
+            <strong>Test Type:</strong>
+            <span th:text="${test.testType}"></span>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <strong>Status:</strong>
+            <span th:text="${test.status}"></span>
+        </div>
+
+        <!-- Test Bench -->
+        <div class="mb-3">
+            <strong>Test Bench:</strong>
+            <th:block th:if="${test.testbench != null}">
+                <a th:href="@{'/superAdmin/testBenches/' + ${test.testbench.id}}" th:text="${test.testbench.location}"></a>
+            </th:block>
+            <th:block th:if="${test.testbench == null}">
+                <span>No Test Bench Assigned</span>
+            </th:block>
+        </div>
+
+        <!-- User Vehicle -->
+        <div class="mb-3">
+            <strong>Vehicle:</strong>
+            <th:block th:if="${test.userVehicle != null}">
+                <a th:href="@{'/superAdmin/vehicles/' + ${test.userVehicle.vehicle.id}}" th:text="${test.userVehicle.vehicle.model}"></a>
+            </th:block>
+            <th:block th:if="${test.userVehicle == null}">
+                <span>No Vehicle Assigned</span>
+            </th:block>
+        </div>
+
+        <!-- Test Reports -->
+        <div class="mb-3">
+            <strong>Test Reports:</strong>
+            <ul th:if="${!#lists.isEmpty(test.testReports)}">
+                <li th:each="report : ${test.testReports}">
+                    Report ID: <span th:text="${report.id}"></span>
+                    &nbsp;|&nbsp;
+                    <a th:href="@{'/superAdmin/tests/testReport/' + ${report.id}}">View</a>
+                </li>
+            </ul>
+            <span th:if="${#lists.isEmpty(test.testReports)}">No reports generated</span>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a th:href="@{/superAdmin/tests}" class="btn btn-primary">Back to Test List</a>
+    </div>
+</div>
+</body>
+</html>

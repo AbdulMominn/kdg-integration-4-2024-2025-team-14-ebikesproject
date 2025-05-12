@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Vehicle</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+</head>
+<body class="container mt-4">
+<div class="container mt-4 second-container">
+    <h2 class="mb-4 text-center">Add New Vehicle</h2>
+
+    <form th:action="@{/superAdmin/vehicles/add}" th:object="${vehicle}" method="post" class="card shadow p-4"
+          onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nSave Vehicle?');
+          }
+          return confirmSubmission();">
+        <!-- Production Year -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Production Year:</strong></label>
+            <input type="number" class="form-control" th:field="*{productionYear}" required />
+        </div>
+
+        <!-- Vehicle Type -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Vehicle Type:</strong></label>
+            <select class="form-control" th:field="*{vehicleType}" required>
+                <option value="" disabled selected>Select a type</option>
+                <option th:each="s : ${T(be.kdg.integration4.evalebike.domain.VehicleType).values()}"
+                        th:value="${s}" th:text="${s}"></option>
+            </select>
+        </div>
+
+        <!-- Size -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Size:</strong></label>
+            <select class="form-control" th:field="*{bikeSize}" required>
+                <option value="" disabled selected>Select a size</option>
+                <option th:each="size : ${T(be.kdg.integration4.evalebike.domain.BikeSize).values()}"
+                        th:value="${size}" th:text="${size}"></option>
+            </select>
+        </div>
+
+        <!-- Brand -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Brand:</strong></label>
+            <input type="text" class="form-control" th:field="*{brand}" required />
+        </div>
+
+        <!-- Model -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Model:</strong></label>
+            <input type="text" class="form-control" th:field="*{model}" required />
+        </div>
+
+        <!-- Battery Capacity -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Battery Capacity (Wh):</strong></label>
+            <input type="number" class="form-control" th:field="*{batteryCapacity}" required />
+        </div>
+
+        <!-- Max Support -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Max Support (%):</strong></label>
+            <input type="number" class="form-control" th:field="*{maxSupport}" required />
+        </div>
+
+        <!-- Engine Power Max -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Engine Power Max (W):</strong></label>
+            <input type="number" class="form-control" th:field="*{enginePowerMax}" required />
+        </div>
+
+        <!-- Engine Power Nominal -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Engine Power Nominal (W):</strong></label>
+            <input type="number" class="form-control" th:field="*{enginePowerNominal}" required />
+        </div>
+
+        <!-- Engine Torque -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Engine Torque (Nm):</strong></label>
+            <input type="number" class="form-control" th:field="*{engineTorque}" required />
+        </div>
+
+        <!-- Motor Type -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Motor Type:</strong></label>
+            <input type="text" class="form-control" th:field="*{motorType}" required />
+        </div>
+
+        <!-- Gear Type -->
+        <div class="mb-3">
+            <label class="form-label"><strong>Gear Type:</strong></label>
+            <input type="text" class="form-control" th:field="*{gearType}" required />
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-success">Create Vehicle</button>
+        </div>
+    </form>
+
+    <div class="mt-4 text-center">
+        <a th:href="@{/superAdmin/vehicles}" class="btn btn-primary">Back to Vehicle List</a>
+    </div>
+</div>
+</body>
+</html>

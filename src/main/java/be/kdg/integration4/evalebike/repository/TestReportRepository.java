@@ -60,6 +60,7 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
             Boolean statusPlug,
             Integer testId
     );
+
     @Query(value = """
     SELECT tr.*
     FROM testreports tr

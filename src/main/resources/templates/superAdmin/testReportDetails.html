@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Report Details</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+</head>
+<body class="container mt-4">
+<div class="container mt-4 second-container">
+  <h2 class="mb-4 text-center">Test Report Details</h2>
+
+  <div class="card shadow p-4">
+    <!-- Test Report ID -->
+    <div class="mb-3">
+      <strong>Test Report ID:</strong>
+      <span th:text="${testReport.id}">1</span>
+    </div>
+
+    <!-- Timestamp -->
+    <div class="mb-3">
+      <strong>Timestamp:</strong>
+      <span th:text="${#dates.format(testReport.timestamp, 'yyyy-MM-dd HH:mm:ss')}"></span>
+    </div>
+
+    <!-- Battery Voltage -->
+    <div class="mb-3">
+      <strong>Battery Voltage:</strong>
+      <span th:text="${testReport.batteryVoltage}">12.5</span> V
+    </div>
+
+    <!-- Battery Current -->
+    <div class="mb-3">
+      <strong>Battery Current:</strong>
+      <span th:text="${testReport.batteryCurrent}">50</span> A
+    </div>
+
+    <!-- Battery Capacity -->
+    <div class="mb-3">
+      <strong>Battery Capacity:</strong>
+      <span th:text="${testReport.batteryCapacity}">200</span> Ah
+    </div>
+
+    <!-- Battery Temperature Celsius -->
+    <div class="mb-3">
+      <strong>Battery Temperature:</strong>
+      <span th:text="${testReport.batteryTemperatureCelsius}">25</span> °C
+    </div>
+
+    <!-- Charge Status -->
+    <div class="mb-3">
+      <strong>Charge Status:</strong>
+      <span th:text="${testReport.chargeStatus}">Charging</span>
+    </div>
+
+    <!-- Assistance Level -->
+    <div class="mb-3">
+      <strong>Assistance Level:</strong>
+      <span th:text="${testReport.assistanceLevel}">2</span>
+    </div>
+
+    <!-- Torque Crank Nm -->
+    <div class="mb-3">
+      <strong>Torque (Crank Nm):</strong>
+      <span th:text="${testReport.torqueCrankNm}">15.5</span> Nm
+    </div>
+
+    <!-- Bike Wheel Speed Kmh -->
+    <div class="mb-3">
+      <strong>Bike Wheel Speed:</strong>
+      <span th:text="${testReport.bikeWheelSpeedKmh}">45.0</span> km/h
+    </div>
+
+    <!-- Cadance RPM -->
+    <div class="mb-3">
+      <strong>Cadance (RPM):</strong>
+      <span th:text="${testReport.cadanceRpm}">90</span> RPM
+    </div>
+
+    <!-- Engine RPM -->
+    <div class="mb-3">
+      <strong>Engine RPM:</strong>
+      <span th:text="${testReport.engineRpm}">2500</span> RPM
+    </div>
+
+    <!-- Engine Power Watt -->
+    <div class="mb-3">
+      <strong>Engine Power:</strong>
+      <span th:text="${testReport.enginePowerWatt}">150</span> W
+    </div>
+
+    <!-- Wheel Power Watt -->
+    <div class="mb-3">
+      <strong>Wheel Power:</strong>
+      <span th:text="${testReport.wheelPowerWatt}">120</span> W
+    </div>
+
+    <!-- Roll Torque -->
+    <div class="mb-3">
+      <strong>Roll Torque:</strong>
+      <span th:text="${testReport.rollTorque}">10</span> Nm
+    </div>
+
+    <!-- Loadcell N -->
+    <div class="mb-3">
+      <strong>Loadcell N:</strong>
+      <span th:text="${testReport.loadcellN}">5.0</span> N
+    </div>
+
+    <!-- Rol Hz -->
+    <div class="mb-3">
+      <strong>Rol Hz:</strong>
+      <span th:text="${testReport.rolHz}">15.2</span> Hz
+    </div>
+
+    <!-- Horizontal Inclination -->
+    <div class="mb-3">
+      <strong>Horizontal Inclination:</strong>
+      <span th:text="${testReport.horizontalInclination}">5.0</span> °
+    </div>
+
+    <!-- Vertical Inclination -->
+    <div class="mb-3">
+      <strong>Vertical Inclination:</strong>
+      <span th:text="${testReport.verticalInclination}">3.0</span> °
+    </div>
+
+    <!-- Load Power -->
+    <div class="mb-3">
+      <strong>Load Power:</strong>
+      <span th:text="${testReport.loadPower}">80</span> W
+    </div>
+
+    <!-- Status Plug -->
+    <div class="mb-3">
+      <strong>Status Plug:</strong>
+      <span th:text="${testReport.statusPlug ? 'Plugged' : 'Unplugged'}">Plugged</span>
+    </div>
+  </div>
+
+  <div class="mt-4 text-center">
+    <a th:href="@{/superAdmin/tests/{id}(id=${testReport.test.id})}" class="btn btn-primary">Back to Test</a>
+  </div>
+</div>
+</body>
+</html>

@@ -32,8 +32,6 @@
             <thead>
             <tr>
                 <th>ID</th>
-                <th>External ID</th>
-                <th>Start Time</th>
                 <th>End Time</th>
                 <th>Test Type</th>
                 <th>Status</th>
@@ -44,8 +42,6 @@
             <tbody>
             <tr th:each="test : ${tests}">
                 <td th:text="${test.id}"></td>
-                <td th:text="${test.externalTestId}"></td>
-                <td th:text="${#dates.format(test.startTimestamp, 'yyyy-MM-dd HH:mm:ss')}"></td>
                 <td th:text="${#dates.format(test.endTimestamp, 'yyyy-MM-dd HH:mm:ss')}"></td>
                 <td th:text="${test.testType}"></td>
                 <td th:text="${test.status}"></td>

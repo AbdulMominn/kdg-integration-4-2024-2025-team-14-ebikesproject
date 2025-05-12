@@ -34,7 +34,11 @@
         </form>
     </div>
 
-    <form th:action="@{'/superAdmin/users/' + *{id}}" th:object="${user}" method="post" class="card shadow p-4">
+    <form th:action="@{'/superAdmin/users/' + *{id}}" th:object="${user}" method="post" class="card shadow p-4"
+          onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nUpdate User?');
+          }
+          return confirmSubmission();">
         <input type="hidden" th:field="*{id}"/>
 
         <!-- Id -->
@@ -72,7 +76,7 @@
             <strong>Phone Number:</strong>
             <span class="view-mode" th:text="*{phoneNumber}"></span>
             <input type="text" class="form-control edit-mode d-none" th:field="*{phoneNumber}"
-                   pattern="[\d+]+" title="Only numbers and '+' are allowed" />
+                   pattern="[\d+\-]+" title="Only numbers and '+'/'-' are allowed" />
         </div>
 
         <!-- Address -->

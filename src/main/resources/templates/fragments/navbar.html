@@ -101,9 +101,6 @@
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
                 <a href="/superAdmin/tests" class="nav-link text-white ">Tests</a>
             </li>
-            <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/superAdmin/testReports" class="nav-link text-white ">Test Reports</a>
-            </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">SuperAdmin</div>
 
@@ -114,7 +111,7 @@
                 <a href="/" class="nav-link text-white ">Logs</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Actions</a> <!-- Idk what i wanted to do with this-->
+                <a href="/" class="nav-link text-white ">Actions</a>
             </li>
 
         </ul>

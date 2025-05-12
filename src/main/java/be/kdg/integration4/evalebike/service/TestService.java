@@ -266,8 +266,28 @@ public class TestService {
 
         tests.forEach(t -> {
             t.getTestbench().getId();
+            t.getUserVehicle().getUser().getName();
+            t.getUserVehicle().getVehicle().getBrand();
+            t.getTestReports().size();
         });
 
         return tests;
+    }
+
+    @Transactional
+    public Test findTestById(int id) {
+        Optional<Test> test = testRepository.findById(id);
+
+        if (!test.isPresent()) {
+            throw new IllegalArgumentException("No Test found with id: " + id);
+        }
+
+        test.get().getTestbench().getId();
+        test.get().getTestbench().getLocation();
+        test.get().getUserVehicle().getUser().getName();
+        test.get().getUserVehicle().getVehicle().getBrand();
+        test.get().getTestReports().size();
+
+        return test.get();
     }
 }

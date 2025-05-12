@@ -44,6 +44,7 @@ public class TestBenchService {
                 te.getId();
                 if (te.getUserVehicle() != null) { //changed by momin cuz was a mistake in a repo by  hasham
                     te.getUserVehicle().getId();
+                    te.getUserVehicle().getVehicle().getModel();
                 }
             });
         }
@@ -85,7 +86,8 @@ public class TestBenchService {
                 t.getTest().forEach(te -> {
                     te.getId();
                     if (te.getUserVehicle() != null) {
-                        te.getUserVehicle().getId(); // safe
+                        te.getUserVehicle().getId();
+                        te.getUserVehicle().getVehicle().getModel();
                     }
                 });
             }
