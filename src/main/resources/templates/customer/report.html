@@ -238,13 +238,13 @@
             </tr>
             <tr>
                 <td>Wheel power (max)</td>
-                <td id="testWheelPowerMax" >509</td>
-                <td id="testWheelPowerMaxDeviation">15.2%</td>
+                <td id="testWheelPowerMax" th:text="${maxWheelPower}" ></td>
+                <td id="testWheelPowerMaxDeviation" th:text="${maxWheelPowerDeviation}+'%'"></td>
                 <td>W</td>
             </tr>
             <tr>
                 <td colspan="2" class="score">Score:</td>
-                <td id="testOverviewScore"  class="score-value">92</td>
+                <td id="testOverviewScore" th:text="${testProcedureOverviewScore}" class="score-value"></td>
                 <td>0-100</td>
             </tr>
         </table>
@@ -261,12 +261,12 @@
             </tr>
             <tr>
                 <td>Continuous load</td>
-                <td id="nominalTestContinuousLoad" >255</td>
+                <td id="nominalTestContinuousLoad" th:text="${averageEnginePower}"></td>
                 <td>W</td>
             </tr>
             <tr>
                 <td>Temperature rise</td>
-                <td id="nominalTestTemperatureRise" >35</td>
+                <td id="nominalTestTemperatureRise" th:text="${temperatureRange}"></td>
                 <td>°C/Wh</td>
             </tr>
         </table>

@@ -5,6 +5,7 @@ import be.kdg.integration4.evalebike.domain.Test;
 import be.kdg.integration4.evalebike.domain.TestType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.sql.Timestamp;
@@ -32,4 +33,6 @@ public interface TestRepository extends JpaRepository<Test, Integer> {
             Status status,
             Integer testBenchId
     );
+
+
 }

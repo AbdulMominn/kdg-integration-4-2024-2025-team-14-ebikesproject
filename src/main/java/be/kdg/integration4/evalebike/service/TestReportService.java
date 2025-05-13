@@ -4,6 +4,7 @@ import be.kdg.integration4.evalebike.domain.Test;
 import be.kdg.integration4.evalebike.domain.TestReport;
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
 import be.kdg.integration4.evalebike.repository.TestRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,10 +15,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class TestReportService {
@@ -118,12 +116,36 @@ public class TestReportService {
     //Max motor power
     // max torque
     //
+    @Transactional
     public Double getMaxEnginePower(int testReportId) {
         return testReportRepository.findMaxEnginePower(testReportId);
     }
+    @Transactional
     public Double getMaxEngineTorque(int testReportId) {
         return testReportRepository.findMaxEngineTorque(testReportId);
     }
 
+    @Transactional
+    public Double getMaxWheelPower(int testReportId) {
+        return testReportRepository.findMaxWheelPower(testReportId);
+    }
+
+    @Transactional
+    public Double getAverageEnginePower(int testReportId) {
+        return testReportRepository.findAverageEnginePower(testReportId);
+    }
+
+    @Transactional
+    public Double calculateTemperatureRange(int testReportId) {
+        Double maxTemperature = testReportRepository.findMaxTemperature(testReportId);
+        Double minTemperature = testReportRepository.findMinTemperature(testReportId);
+        System.out.println("maxTemperature: " + maxTemperature + "id" +testReportId);
+        System.out.println("minTemperature: " + minTemperature+"id" +testReportId);
+        if (maxTemperature != null && minTemperature != null) {
+            return maxTemperature - minTemperature;  // Calculate the range
+        } else {
+            return null;  // Return null if either value is not found
+        }
+    }
 
 }
