@@ -79,24 +79,22 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
             "WHERE v.id = :bikeId AND tr.id = :reportId")
     Optional<TestReport> findByBikeIdAndReportId(@Param("bikeId") int bikeId, @Param("reportId") int reportId);
 
-    @Query("SELECT MAX(tr.enginePowerWatt) FROM TestReport tr WHERE tr.id = :testReportId")
+    @Query("SELECT MAX(tr.enginePowerWatt) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findMaxEnginePower(@Param("testReportId") int testReportId);
 
-    @Query("SELECT MAX(tr.rollTorque) FROM TestReport tr WHERE tr.id = :testReportId")
+    @Query("SELECT MAX(tr.rollTorque) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findMaxEngineTorque(@Param("testReportId") int testReportId);
 
-    @Query("SELECT MAX(tr.wheelPowerWatt) FROM TestReport tr WHERE tr.id = :testReportId")
+    @Query("SELECT MAX(tr.wheelPowerWatt) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findMaxWheelPower(@Param("testReportId") int testReportId);
 
-    @Query("SELECT AVG(tr.enginePowerWatt) FROM TestReport tr WHERE tr.id = :testReportId")
+    @Query("SELECT AVG(tr.enginePowerWatt) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findAverageEnginePower(@Param("testReportId") int testReportId);
 
-    @Query("SELECT MAX(tr.batteryTemperatureCelsius) FROM TestReport tr WHERE tr.id = :testReportId")
+    @Query("SELECT MAX(tr.batteryTemperatureCelsius) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findMaxTemperature(@Param("testReportId") int testReportId);
 
-    @Query("""
-    SELECT MIN(tr.batteryTemperatureCelsius) FROM TestReport  tr WHERE tr.id = :testReportId 
-    """ )
-    Double findMinTemperature(@Param("testReportId" )int testReportId);
+    @Query("SELECT MIN(tr.batteryTemperatureCelsius) FROM TestReport tr WHERE tr.test.id = :testReportId")
+    Double findMinTemperature(@Param("testReportId") int testReportId);
 }
 
