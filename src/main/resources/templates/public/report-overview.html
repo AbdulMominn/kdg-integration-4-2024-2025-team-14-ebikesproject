@@ -15,6 +15,7 @@
 <table border="1">
     <thead>
     <tr>
+        <th>Test id </th>
         <th>Date & Time</th>
         <th>Assistance Level</th>
         <th>Battery Voltage (V)</th>
@@ -24,6 +25,7 @@
     </thead>
     <tbody>
     <tr th:each="report : ${reports}">
+        <td th:text="${report.test.getId()}"></td>
         <td th:text="${#dates.format(report.timestamp, 'yyyy-MM-dd HH:mm')}"></td>
         <td th:text="${report.assistanceLevel}"></td>
         <td th:text="${report.batteryVoltage}"></td>

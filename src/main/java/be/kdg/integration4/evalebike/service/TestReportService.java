@@ -15,6 +15,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.*;
 
 @Service
@@ -102,6 +104,7 @@ public class TestReportService {
             throw new IllegalArgumentException("Invalid timestamp format: " + csvTimestamp, e);
         }
     }
+
     public List<TestReport> findReportsByVehicleId(int vehicleId) {
         return testReportRepository.findReportsByVehicleId(vehicleId);
     }
@@ -109,7 +112,8 @@ public class TestReportService {
     public Optional<TestReport> findReportById(int reportId) {
         return testReportRepository.findById(reportId);
     }
-        public Optional<TestReport> findByBikeIdAndReportId(int bikeId,int reportId) {
+
+    public Optional<TestReport> findByBikeIdAndReportId(int bikeId, int reportId) {
         return testReportRepository.findByBikeIdAndReportId(bikeId, reportId);
     }
 
@@ -120,6 +124,7 @@ public class TestReportService {
     public Double getMaxEnginePower(int testReportId) {
         return testReportRepository.findMaxEnginePower(testReportId);
     }
+
     @Transactional
     public Double getMaxEngineTorque(int testReportId) {
         return testReportRepository.findMaxEngineTorque(testReportId);
@@ -139,13 +144,38 @@ public class TestReportService {
     public Double calculateTemperatureRange(int testReportId) {
         Double maxTemperature = testReportRepository.findMaxTemperature(testReportId);
         Double minTemperature = testReportRepository.findMinTemperature(testReportId);
-        System.out.println("maxTemperature: " + maxTemperature + "id" +testReportId);
-        System.out.println("minTemperature: " + minTemperature+"id" +testReportId);
+        System.out.println("maxTemperature: " + maxTemperature + "id" + testReportId);
+        System.out.println("minTemperature: " + minTemperature + "id" + testReportId);
         if (maxTemperature != null && minTemperature != null) {
-            return maxTemperature - minTemperature;  // Calculate the range
+            return maxTemperature - minTemperature;
         } else {
-            return null;  // Return null if either value is not found
+            return null;
         }
     }
+
+    @Transactional
+    public Double findAvailableCapacity(int testReportId) {
+        Double avgVoltage = testReportRepository.findAverageBatteryVoltage(testReportId);
+        Double avgCurrent = testReportRepository.findAverageBatteryCurrent(testReportId);
+
+        if (avgVoltage == null || avgCurrent == null) {
+            return 0.0;
+        }
+        Optional<Test> testOpt = testRepository.findById(testReportId);
+        if (testOpt.isEmpty()) {
+            return 0.0;
+        }
+
+        Test test = testOpt.get();
+        LocalDateTime start = test.getStartTimestamp().toLocalDateTime();
+        LocalDateTime end = test.getEndTimestamp().toLocalDateTime();
+
+        double durationHours = Duration.between(start, end).getSeconds() / 3600.0;
+
+        double capacity = avgVoltage * avgCurrent * durationHours;
+
+        return Math.round(capacity * 100.0) / 100.0;
+    }
+
 
 }

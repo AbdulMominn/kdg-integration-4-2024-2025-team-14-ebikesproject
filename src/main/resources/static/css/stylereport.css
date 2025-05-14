@@ -26,7 +26,7 @@ body {
     font-size: 16px;
 }
 .header-center {
-    font-size: 18px;
+    font-size: 25px;
     font-weight: bold;
 }
 .header-right {
@@ -79,14 +79,71 @@ td {
 }
 .score-value {
     font-weight: bold;
-    background-color: #ecf0f1;
-}
-.status-good {
     color: green;
-    font-weight: bold;
 }
-.comments {
-    margin: 10px;
-    border-top: 1px solid #bdc3c7;
-    padding: 10px;
+
+.report-header {
+    background-color: blueviolet; /* Light blue shade */
+    /*padding: 5px 5px;*/
+    /*border-radius: 5px 5px 0 0;*/
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+}
+
+.report-header div{
+    color: whitesmoke;
+    font-size: medium;
+    font-family: Arial, sans-serif;
+
+
+}
+.report-header h5 {
+    margin: 0;
+    color: whitesmoke;
+}
+
+#date {
+    text-align: right;
+    color: whitesmoke;
+    font-size: medium;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    width: 210mm;  /* A4 width */
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 180mm;
+    margin: 0 auto;
+}
+
+table {
+    table-layout: fixed;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+/* Styling for the download button */
+#downloadBtn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Styling for visible breaks between reports */
+.report-break {
+    border: none;
+    height: 2px;
+    background-color: #ddd;
+    margin-top: 20px;
+    margin-bottom: 20px;
 }

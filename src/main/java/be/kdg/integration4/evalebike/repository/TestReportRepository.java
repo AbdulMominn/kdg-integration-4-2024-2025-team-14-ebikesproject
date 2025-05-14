@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebike.repository;
 
+import be.kdg.integration4.evalebike.domain.Test;
 import be.kdg.integration4.evalebike.domain.TestReport;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -79,6 +80,7 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
             "WHERE v.id = :bikeId AND tr.id = :reportId")
     Optional<TestReport> findByBikeIdAndReportId(@Param("bikeId") int bikeId, @Param("reportId") int reportId);
 
+
     @Query("SELECT MAX(tr.enginePowerWatt) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findMaxEnginePower(@Param("testReportId") int testReportId);
 
@@ -96,5 +98,29 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
 
     @Query("SELECT MIN(tr.batteryTemperatureCelsius) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findMinTemperature(@Param("testReportId") int testReportId);
+
+
+
+    //Finding test and report by vehicle id
+    @Query("""
+                SELECT t FROM Test t
+                JOIN t.testReports tr
+                JOIN t.userVehicle uv
+                JOIN uv.vehicle v
+                WHERE v.id = :vehicleId
+            
+            """)
+    List<Test> findTestsAndReportsByVehicleId(@Param("vehicleId") int vehicleId);
+
+    @Query("SELECT AVG(tr.batteryVoltage) FROM TestReport tr WHERE tr.test.id = :testReportId")
+    Double findAverageBatteryVoltage(@Param("testReportId") int testReportId);
+
+    @Query("SELECT AVG(tr.batteryCurrent) FROM TestReport tr WHERE tr.test.id = :testReportId")
+    Double findAverageBatteryCurrent(@Param("testReportId") int testReportId);
+
+
+
+
+
 }
 
