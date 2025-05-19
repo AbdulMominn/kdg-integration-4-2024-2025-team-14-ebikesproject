@@ -36,7 +36,7 @@ echo "Uploading application JAR to Azure Web App via FTP..."
 lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $AZURE_WEBAPP_FTP_HOST || { echo "Error: Upload failed!"; exit 1; }
 
 # Start the app via Kudu API
-echo "Starting the app..."
-curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/on"
+#echo "Starting the app..."
+#curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/on"
 
 echo "Deployment complete."
