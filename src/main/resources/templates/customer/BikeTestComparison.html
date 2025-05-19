@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bike Test Comparison</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #fff;
+            color: #000;
+        }
+
+        .bike-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .bike-meta {
+            text-align: center;
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            text-align: end;
+            margin: 20px 0;
+        }
+
+        .test-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .test-card h5 {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .test-metric {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .score-green { color: green; font-weight: bold; }
+        .score-orange { color: orange; font-weight: bold; }
+        .score-red { color: red; font-weight: bold; }
+
+        @media print {
+            .btn, .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="container">
+
+<div class="download-btn">
+    <button class="btn btn-outline-secondary" onclick="downloadPDF()">
+        <i class="bi bi-download"></i> Download PDF
+    </button>
+</div>
+
+<!-- Everything for PDF starts here -->
+<div id="comparison-content">
+    <div class="bike-title" th:text="${vehicle.brand + ' ' + vehicle.model}"></div>
+    <div class="bike-meta">
+        Chassis: <span th:text="${userVehicle.chassisNumber}"></span> |
+        Year: <span th:text="${vehicle.productionYear}"></span> |
+        Mileage: <span th:text="${userVehicle.mileage + ' km'}"></span>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 mb-4 text-center">
+            <h2 class="fw-bold">Test Report Comparison</h2>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="test : ${testMetrics}">
+            <div class="test-card">
+                <h5>Test #<span th:text="${test.testId}"></span></h5>
+                <small class="text-muted" th:text="${#temporals.format(test.startTimestamp, 'yyyy-MM-dd')}"></small>
+                <hr>
+
+                <div class="test-metric"><strong>Motor Power (max):</strong><br><span th:text="${test.maxEnginePower != null ? test.maxEnginePower + ' W' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Motor Power Deviation:</strong><br><span th:text="${test.enginePowerDeviation != null ? test.enginePowerDeviation + '%' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Motor Torque (max):</strong><br><span th:text="${test.maxEngineTorque != null ? test.maxEngineTorque + ' Nm' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Torque Deviation:</strong><br><span th:text="${test.engineTorqueDeviation != null ? test.engineTorqueDeviation + '%' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Wheel Power (max):</strong><br><span th:text="${test.maxWheelPower != null ? test.maxWheelPower + ' W' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Wheel Power Deviation:</strong><br><span th:text="${test.maxWheelPowerDeviation != null ? test.maxWheelPowerDeviation + '%' : 'N/A'}"></span></div>
+
+                <div class="test-metric"><strong>Procedure Score:</strong><br>
+                    <span th:if="${test.testProcedureOverviewScore == null}">N/A</span>
+                    <span th:if="${test.testProcedureOverviewScore != null}"
+                          th:classappend="${test.testProcedureOverviewScore >= 80} ? 'score-green' :
+                                          (${test.testProcedureOverviewScore >= 40} ? 'score-orange' : 'score-red')"
+                          th:text="${test.testProcedureOverviewScore}"></span>
+                </div>
+
+                <div class="test-metric"><strong>Battery Capacity:</strong><br><span th:text="${test.availableCapacity != null ? test.availableCapacity + ' Wh' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Battery Health:</strong><br><span th:text="${test.batteryHealth != null ? test.batteryHealth + ' %' : 'N/A'}"></span></div>
+
+                <div class="test-metric"><strong>Battery Score:</strong><br>
+                    <span th:if="${test.batteryHealthScore == null}">N/A</span>
+                    <span th:if="${test.batteryHealthScore != null}"
+                          th:classappend="${test.batteryHealthScore >= 80} ? 'score-green' :
+                                          (${test.batteryHealthScore >= 40} ? 'score-orange' : 'score-red')"
+                          th:text="${test.batteryHealthScore}"></span>
+                </div>
+
+                <div class="test-metric"><strong>Avg. Motor Power:</strong><br><span th:text="${test.averageEnginePower != null ? test.averageEnginePower + ' W' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Temperature Rise:</strong><br><span th:text="${test.temperatureRange != null ? test.temperatureRange + ' °C/Wh' : 'N/A'}"></span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function downloadPDF() {
+        const element = document.getElementById("comparison-content");
+        html2pdf().set({
+            margin: 0.5,
+            filename: 'bike-test-comparison.pdf',
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+        }).from(element).save();
+    }
+</script>
+</body>
+</html>

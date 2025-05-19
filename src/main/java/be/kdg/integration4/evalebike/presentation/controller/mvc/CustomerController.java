@@ -47,76 +47,6 @@ public class CustomerController {
         this.testReportRepository = testReportRepository;
     }
 
-    @GetMapping("customerDashboard")
-    public String customerDashboard(@AuthenticationPrincipal CustomUserDetails customUserDetails, Model model) {
-        int id = customUserDetails.getId();
-        System.out.println(id);
-        List<UserVehicle> userVehicles = userVehicleService.getVehiclesByUserId(id);
-        model.addAttribute("userDetails", customUserDetails);
-        model.addAttribute("userVehicles", userVehicles);
-        return "customer/customerDashboard";
-    }
-
-//
-//@GetMapping("report/{id}")
-//public String report(@PathVariable int id, Model model) {
-//    System.out.println("id: " + id);
-//    UserVehicle userVehicle = userVehicleService.findByVehicleId(id);
-//    Vehicle vehicle = userVehicle.getVehicle();
-//    System.out.println("id: " + id);
-//        model.addAttribute("vehicle", userVehicle.getVehicle());
-//        model.addAttribute("userVehicle", userVehicle);
-//    List<Test> tests = testReportRepository.findTestsAndReportsByVehicleId(id);
-//    System.out.println( "total tests "+tests.size());
-//
-//
-//    model.addAttribute("tests", tests);
-//    for (Test test : tests) {
-//        int testId = test.getId();
-//        System.out.println(testId);
-//        double maxEnginePower = testReportService.getMaxEnginePower(testId);
-//        model.addAttribute("maxEnginePower", maxEnginePower);
-//        double originalEnginePower = userVehicle.getVehicle().getEnginePowerMax();
-//        double deviationPower = ((originalEnginePower - maxEnginePower) / originalEnginePower) * 100;
-//        double roundedPowerRounded = Math.round(deviationPower * 100.0) / 100.0;
-//        model.addAttribute("enginePowerDeviation", roundedPowerRounded);
-//        double maxEngineTorque= testReportService.getMaxEngineTorque(testId);
-//        model.addAttribute("maxEngineTorque", maxEngineTorque);
-//        double orignalEngineTorque = userVehicle.getVehicle().getEngineTorque();
-//        double deviationTorque=((orignalEngineTorque-maxEngineTorque)/orignalEngineTorque) * 100;
-//        double roundedTorque = Math.round(deviationTorque* 100.0) / 100.0;
-//        model.addAttribute("engineTorqueDeviation", roundedTorque);
-//        double maxWheelPower = testReportService.getMaxWheelPower(testId);
-//        model.addAttribute("maxWheelPower", maxWheelPower);
-//        double originalMaxWheel=userVehicle.getVehicle().getWheelPowerWatt();
-//        double deviationMaxWheel=((originalMaxWheel-maxWheelPower)/originalMaxWheel) * 100;
-//        double roundedMaxWheel=Math.round(deviationMaxWheel*100)/100;
-//        model.addAttribute("maxWheelPowerDeviation", roundedMaxWheel);
-//        double averageDeviation = (roundedPowerRounded + roundedTorque + roundedMaxWheel) / 3;
-//        double generalScore = 100 - averageDeviation;
-//        double roundedScore = Math.round(generalScore * 100.0) / 100.0;
-//        model.addAttribute("testProcedureOverviewScore", roundedScore);
-//        double averageEnginePower = testReportService.getAverageEnginePower(testId);
-//        model.addAttribute("averageEnginePower", averageEnginePower);
-//        Double temperatureRange = testReportService.calculateTemperatureRange(testId);
-//        model.addAttribute("temperatureRange", temperatureRange);
-//
-//        double availableCapacity = testReportRepository.findAvailableCapacity(testId);
-//        double batteryHealth = testReportRepository.findBatteryHealth(testId);
-//        double batteryHealthScore = testReportRepository.findBatteryHealthScore(testId);
-//
-//        model.addAttribute("testId", testId);
-//        model.addAttribute("availableCapacity", availableCapacity);
-//        model.addAttribute("batteryHealth", batteryHealth);
-//        model.addAttribute("batteryHealthScore", batteryHealthScore);
-//
-//
-//    }
-//
-//
-//    return "customer/report";
-//}
-
     @GetMapping("report/{id}")
     public String report(@PathVariable int id, Model model) {
         System.out.println("id: " + id);
@@ -187,4 +117,83 @@ public class CustomerController {
         }
         model.addAttribute("testMetrics", testMetricsList);
         return "customer/report";
-}}
+    }
+
+    @GetMapping("report/comparison/{id}")
+    public String comparisonReport(@PathVariable int id, Model model) {
+        UserVehicle userVehicle = userVehicleService.findByVehicleId(id);
+        Vehicle vehicle = userVehicle.getVehicle();
+        List<Test> tests = testReportRepository.findTestsAndReportsByVehicleId(id);
+
+        List<TestMetricsDTO> testMetricsList = new ArrayList<>();
+
+        for (Test test : tests) {
+            int testId = test.getId();
+
+            double maxEnginePower = testReportService.getMaxEnginePower(testId);
+            double originalEnginePower = vehicle.getEnginePowerMax();
+            double enginePowerDeviation = Math.round(((originalEnginePower - maxEnginePower) / originalEnginePower) * 10000.0) / 100.0;
+
+            double maxEngineTorque = testReportService.getMaxEngineTorque(testId);
+            double originalTorque = vehicle.getEngineTorque();
+            double engineTorqueDeviation = Math.round(((originalTorque - maxEngineTorque) / originalTorque) * 10000.0) / 100.0;
+
+            double maxWheelPower = testReportService.getMaxWheelPower(testId);
+            double originalWheelPower = vehicle.getWheelPowerWatt();
+            double maxWheelPowerDeviation = Math.round(((originalWheelPower - maxWheelPower) / originalWheelPower) * 10000.0) / 100.0;
+
+            double averageDeviation = (enginePowerDeviation + engineTorqueDeviation + maxWheelPowerDeviation) / 3;
+            int testProcedureOverviewScore = (int) Math.round(100 - averageDeviation);
+
+            double averageEnginePower = testReportService.getAverageEnginePower(testId);
+            Double temperatureRange = testReportService.calculateTemperatureRange(testId);
+
+            double availableCapacity = testReportService.findAvailableCapacity(testId);
+            double originalCapacity = vehicle.getBatteryCapacity();
+
+            double batteryHealth = 0.0;
+            int batteryHealthScore = 0;
+            if (originalCapacity > 0) {
+                batteryHealth = (availableCapacity / originalCapacity) * 100;
+                batteryHealth = Math.round(batteryHealth * 100.0) / 100.0;
+                batteryHealthScore = (int) Math.round(batteryHealth);
+            }
+
+            TestMetricsDTO dto = new TestMetricsDTO();
+            dto.setTestId(testId);
+            dto.setStartTimestamp(test.getStartTimestamp().toLocalDateTime());
+            dto.setMaxEnginePower(maxEnginePower);
+            dto.setEnginePowerDeviation(enginePowerDeviation);
+            dto.setMaxEngineTorque(maxEngineTorque);
+            dto.setEngineTorqueDeviation(engineTorqueDeviation);
+            dto.setMaxWheelPower(maxWheelPower);
+            dto.setMaxWheelPowerDeviation(maxWheelPowerDeviation);
+            dto.setAverageEnginePower(averageEnginePower);
+            dto.setTemperatureRange(temperatureRange != null ? temperatureRange : 0);
+            dto.setTestProcedureOverviewScore(testProcedureOverviewScore);
+            dto.setAvailableCapacity(availableCapacity);
+            dto.setBatteryHealth(batteryHealth);
+            dto.setBatteryHealthScore(batteryHealthScore);
+
+            testMetricsList.add(dto);
+        }
+
+        model.addAttribute("vehicle", vehicle);
+        model.addAttribute("userVehicle", userVehicle);
+        model.addAttribute("testMetrics", testMetricsList);
+
+        return "customer/BikeTestComparison";
+    }
+
+
+    @GetMapping("customerDashboard")
+    public String customerDashboard(@AuthenticationPrincipal CustomUserDetails customUserDetails, Model model) {
+        int id = customUserDetails.getId();
+        System.out.println(id);
+        List<UserVehicle> userVehicles = userVehicleService.getVehiclesByUserId(id);
+        model.addAttribute("userDetails", customUserDetails);
+        model.addAttribute("userVehicles", userVehicles);
+        return "customer/customerDashboard";
+    }
+
+}
