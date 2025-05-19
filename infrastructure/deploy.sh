@@ -17,7 +17,7 @@ fi
 
 FTP_USER="$AZURE_WEBAPP_FTP_USERNAME"
 FTP_PASS="$AZURE_WEBAPP_FTP_PASSWORD"
-KUDU_HOST="$AZURE_WEBAPP_FTP_HOSTNAME.scm.azurewebsites.net"
+KUDU_HOST="wa-integration4-gsf5geeha4fkgag6.northeurope-01.azurewebsites.net"
 
 # Stop the app via Kudu API
 echo "Stopping the app..."
