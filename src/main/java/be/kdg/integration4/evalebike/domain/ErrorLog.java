@@ -17,4 +17,15 @@ public class ErrorLog {
 
     @Enumerated(EnumType.STRING)
     private ErrorSeverity severity;
+
+    public ErrorLog() {
+    }
+
+    public ErrorLog(String source, String errorCode, String message, LocalDateTime timestamp, ErrorSeverity severity) {
+        this.source = source;
+        this.errorCode = errorCode;
+        this.message = message;
+        this.timestamp = timestamp;
+        this.severity = severity;
+    }
 }
