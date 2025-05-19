@@ -56,7 +56,7 @@ test:
 deploy:
   stage: deploy
   script:
-    - apt-get update && apt-get install -y lftp && apt-get install curl
+    - apt-get update && apt-get install -y lftp curl jq
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:
