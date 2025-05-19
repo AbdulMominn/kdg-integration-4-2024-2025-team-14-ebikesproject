@@ -55,12 +55,15 @@ test:
 
 deploy:
   stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache lftp curl
   script:
-    - apt-get update && apt-get install -y lftp  # Install lftp
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:
     - main
+
 
 destroy:
   stage: destroy

@@ -1,29 +1,37 @@
 #!/bin/bash
 
 # exit immediately if any command fails.
+#!/bin/bash
+
 set -e
 
 echo "Starting deployment..."
 
 APP_NAME="eVALeBike_Project"
-JAR_FILE=$(ls -t build/libs/*.jar | grep -v 'plain' | head -n 1)  # Excludes *-plain.jar
+JAR_FILE=$(ls -t build/libs/*.jar | grep -v 'plain' | head -n 1)
 
 if [ ! -f "$JAR_FILE" ]; then
   echo "Error: JAR file not found!"
   exit 1
 fi
 
-echo "Setting up FTPS connection details..."
+FTP_USER="$AZURE_WEBAPP_FTP_USERNAME"
+FTP_PASS="$AZURE_WEBAPP_FTP_PASSWORD"
+KUDU_HOST="$AZURE_WEBAPP_FTP_HOSTNAME.scm.azurewebsites.net"
 
-FTP_USER="$AZURE_WEBAPP_FTP_USERNAME\\\$$AZURE_WEBAPP_FTP_HOSTNAME"
-FTP_HOST=$AZURE_WEBAPP_FTP_HOST
-FTP_PASS=$AZURE_WEBAPP_FTP_PASSWORD
+# Stop the app via Kudu API
+echo "Stopping the app..."
+curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
 
-echo "Checking FTPS"
-lftp -u $FTP_USER,$FTP_PASS -e "ls" $FTP_HOST || { echo "Error: FTPS connection failed!"; exit 1; }
+# Wait a few seconds for app to stop
+sleep 10
 
+# Upload the JAR via lftp
 echo "Uploading application JAR to Azure Web App via FTP..."
-# Use lftp to upload the JAR file to Azure Web App
-lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $FTP_HOST || { echo "Error: File upload failed!"; exit 1; }
+lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $AZURE_WEBAPP_FTP_HOST || { echo "Error: Upload failed!"; exit 1; }
+
+# Start the app via Kudu API
+echo "Starting the app..."
+curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/on"
 
 echo "Deployment complete."

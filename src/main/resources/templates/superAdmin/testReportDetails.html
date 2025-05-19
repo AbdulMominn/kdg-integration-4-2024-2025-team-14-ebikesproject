@@ -10,6 +10,7 @@
   <!-- Font -->
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/SuperAdminDetails.css}">
+  <script th:src="@{/js/Customer.js}"></script>
 </head>
 <body class="container mt-4">
 <div class="container mt-4 second-container">
@@ -141,11 +142,23 @@
       <strong>Status Plug:</strong>
       <span th:text="${testReport.statusPlug ? 'Plugged' : 'Unplugged'}">Plugged</span>
     </div>
+
+    <!-- Pdf -->
+    <div class="mb-3">
+      <strong>See PDF Report</strong>
+      <a th:href="@{/superAdmin/tests/{id}/pdf(id=${testReport.getId()})}" class="btn btn-primary">Download PDF</a>
+    </div>
+
+    <!-- QR Code -->
+    <div class="mb-3">
+      <strong>QR Code</strong>
+    </div>
   </div>
 
   <div class="mt-4 text-center">
     <a th:href="@{/superAdmin/tests/{id}(id=${testReport.test.id})}" class="btn btn-primary">Back to Test</a>
   </div>
 </div>
+
 </body>
 </html>
