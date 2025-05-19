@@ -117,9 +117,7 @@ public class TestReportService {
         return testReportRepository.findByBikeIdAndReportId(bikeId, reportId);
     }
 
-    //Max motor power
-    // max torque
-    //
+
     @Transactional
     public Double getMaxEnginePower(int testReportId) {
         return testReportRepository.findMaxEnginePower(testReportId);
