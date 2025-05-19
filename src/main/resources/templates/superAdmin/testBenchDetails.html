@@ -26,7 +26,11 @@
     <button class="btn btn-warning me-3" onclick="toggleEdit()" style="width: 150px;">Edit</button>
 
     <!-- Delete Button -->
-    <form th:action="@{'/superAdmin/testBenches/' + *{id} + '/delete'}" method="post" class="d-inline">
+    <form th:action="@{'/superAdmin/testBenches/' + *{id} + '/delete'}" method="post" class="d-inline"
+          onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nDelete Test Bench?');
+          }
+          return confirmSubmission();">
       <button type="submit" class="btn btn-danger" style="width: 150px;">Delete</button>
     </form>
   </div>

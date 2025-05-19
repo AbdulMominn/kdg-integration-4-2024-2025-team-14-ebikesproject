@@ -56,11 +56,12 @@ test:
 deploy:
   stage: deploy
   script:
-    - apt-get update && apt-get install -y lftp  # Install lftp
+    - apt-get update && apt-get install -y lftp && apt-get install curl
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:
     - main
+
 
 destroy:
   stage: destroy

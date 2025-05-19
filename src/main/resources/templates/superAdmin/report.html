@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Bike Report Overview</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
+    <link rel="stylesheet" th:href="@{/css/stylereport.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+
+</head>
+<body>
+
+<!-- Navbar fragment -->
+<div class="container">
+    <div class="header">
+        <div class="header-left" ><img src="/images/kdgresearch.jpg" style="height: 100px; width: 100px;"></div>
+        <div class="header-center" > 2nd Hand E-bikePass</div>
+        <div class="header-right" style="" > <img src="/images/certification.jpg" style="height: 60px; width: 60px"></div>
+    </div>
+    <button id="downloadBtn" onclick="downloadPDF()">Download Report as PDF</button>
+
+    <div class="subheader">
+        <div>Inspected at: Sustainable Industry Research Center</div>
+        <div>Score: <b id="finalscore">96</b></div>
+        <div id="date" >Date: 03/09/2023</div>
+    </div>
+
+    <!-- Identification Table -->
+    <table>
+        <tr>
+            <th colspan="2">Identification</th>
+            <th colspan="3">Motor Information</th>
+        </tr>
+        <tr>
+            <td width="25%" id >Brand</td>
+            <td id="brand" th:text="${vehicle.brand}"  ></td>
+            <td width="25%">Motor type</td>
+            <td colspan="2" id="motorType" th:text="${vehicle.motorType}"></td>
+        </tr>
+        <tr>
+            <td>Vehicle Type</td>
+            <td id="vehicleType" th:text="${vehicle.vehicleType}"> </td>
+            <td>Gear type</td>
+            <td colspan="2" id="gearType" th:text="${vehicle.gearType}"></td>
+        </tr>
+        <tr>
+            <td>Chassis number</td>
+            <td id="chassisNumber" th:text="${userVehicle.chassisNumber}"></td>
+            <td>Battery capacity</td>
+            <td id="batteryCapacity" th:text="${vehicle.batteryCapacity}" ></td>
+            <td>Wh</td>
+        </tr>
+        <tr>
+            <td>Production Year</td>
+            <td id="productionYear" th:text="${vehicle.productionYear}"></td>
+            <td>Max support</td>
+            <td id="maxSupport" th:text="${vehicle.maxSupport}"></td>
+            <td>%</td>
+        </tr>
+        <tr>
+            <td>Size</td>
+            <td id="bikeSize"th:text="${vehicle.bikeSize}" ></td>
+            <td>Motor power (max)</td>
+            <td id="enginePowerMax" th:text="${vehicle.enginePowerMax}" ></td>
+            <td>W</td>
+        </tr>
+        <tr>
+            <td>Mileage</td>
+            <td id="mileage" th:text="${userVehicle.mileage}" ></td>
+            <td>Motor power (nominal)</td>
+            <td id="motorPowerNominal" th:text="${vehicle.enginePowerNominal}"></td>
+            <td>W</td>
+        </tr>
+        <tr>
+            <td>Transmission type</td>
+            <td id="transmissionType" >Enviolo</td>
+            <td>Motor torque</td>
+            <td id="motorTorque" th:text="${vehicle.engineTorque}"></td>
+            <td>Nm</td>
+        </tr>
+    </table>
+
+    <div class="two-columns">
+        <div class="column">
+            <!-- Visual Inspection Table -->
+            <table>
+                <tr>
+                    <th colspan="2">Visual Inspection</th>
+                </tr>
+                <!-- Individual visual inspection items with IDs -->
+                <tr>
+                    <td>Tires</td>
+                    <td id="inspectionTires" >++</td>
+                </tr>
+                <tr>
+                    <td>Battery</td>
+                    <td id="inspectionBattery" >+</td>
+                </tr>
+                <tr>
+                    <td>Cracks</td>
+                    <td id="inspectionCracks">++</td>
+                </tr>
+                <tr>
+                    <td>Basket, Rack</td>
+                    <td id="inspectionBasketRack" >n/a</td>
+                </tr>
+                <tr>
+                    <td>Frame / Front fork</td>
+                    <td id="inspectionFrameFork">++</td>
+                </tr>
+                <tr>
+                    <td>Handlebars</td>
+                    <td id="inspectionHandlebars" >++</td>
+                </tr>
+                <tr>
+                    <td>Chain / Belt</td>
+                    <td id="inspectionChainBelt">++</td>
+                </tr>
+                <tr>
+                    <td>Pedals</td>
+                    <td id="inspectionPedals" >++</td>
+                </tr>
+                <tr>
+                    <td>Reflectors</td>
+                    <td id="inspectionReflectors" >n/a</td>
+                </tr>
+                <tr>
+                    <td>Brake Blocks</td>
+                    <td id="inspectionBrakeBlocks" >+/-</td>
+                </tr>
+                <tr>
+                    <td>Brake Handles</td>
+                    <td id="inspectionBrakeHandles" >++</td>
+                </tr>
+                <tr>
+                    <td>Brake Cable</td>
+                    <td id="inspectionBrakeCable" >++</td>
+                </tr>
+                <tr>
+                    <td>Brake Discs</td>
+                    <td id="inspectionBrakeDiscs" >+</td>
+                </tr>
+                <tr>
+                    <td>Gear Shifters</td>
+                    <td id="inspectionGearShifters" >++</td>
+                </tr>
+                <tr>
+                    <td>Spokes</td>
+                    <td id="inspectionSpokes" >++</td>
+                </tr>
+                <tr>
+                    <td>Steering / Bearings</td>
+                    <td id="inspectionSteeringBearings" >++</td>
+                </tr>
+                <tr>
+                    <td>Rear Mudguard</td>
+                    <td id="inspectionRearMudguard" >++</td>
+                </tr>
+                <tr>
+                    <td>Front Mudguard</td>
+                    <td id="inspectionFrontMudguard" >++</td>
+                </tr>
+                <tr>
+                    <td>Wheel Seals</td>
+                    <td id="inspectionWheelSeals" >++</td>
+                </tr>
+                <tr>
+                    <td>Rear Suspension</td>
+                    <td id="inspectionRearSuspension" >+</td>
+                </tr>
+                <tr>
+                    <td>Front Suspension</td>
+                    <td id="inspectionFrontSuspension" >++</td>
+                </tr>
+                <tr>
+                    <td>Saddle</td>
+                    <td id="inspectionSaddle" >++</td>
+                </tr>
+            </table>
+
+            <!-- Legend Table -->
+            <table>
+                <tr>
+                    <th colspan="2">Legend</th>
+                </tr>
+                <tr>
+                    <td>--</td>
+                    <td id="legendVeryPoor">Very poor, replace immediately</td>
+                </tr>
+                <tr>
+                    <td>-</td>
+                    <td id="legendPoor">Poor, replace in the future</td>
+                </tr>
+                <tr>
+                    <td>+/-</td>
+                    <td id="legendNeutral">Neutral</td>
+                </tr>
+                <tr>
+                    <td>+</td>
+                    <td id="legendGood">Good condition with usage signs</td>
+                </tr>
+                <tr>
+                    <td>++</td>
+                    <td id="legendExcellent">As good as new</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="column">
+            <!-- Test Procedures Overview Table -->
+            <table>
+                <tr>
+                    <th colspan="4">Test Procedures Overview</th>
+                </tr>
+                <tr>
+                    <td>Test</td>
+                    <td>Result</td>
+                    <td>Deviation</td>
+                    <td>Unit</td>
+                </tr>
+                <tr>
+                    <td>Motor power (max)</td>
+                    <td id="testMotorPowerMax" th:text="${maxEnginePower}"></td>
+                    <td id="testMotorPowerMaxDeviation" th:text="${enginePowerDeviation} + '%'">%</td>
+                    <td>W</td>
+                </tr>
+                <tr>
+                    <td>Motor torque (max)</td>
+                    <td id="testMotorTorqueMax" th:text="${maxEngineTorque}"></td>
+                    <td id="testMotorTorqueMaxDeviation" th:text="${engineTorqueDeviation} + '%'"></td>
+                    <td>Nm</td>
+                </tr>
+                <tr>
+                    <td>Wheel power (max)</td>
+                    <td id="testWheelPowerMax" >509</td>
+                    <td id="testWheelPowerMaxDeviation">15.2%</td>
+                    <td>W</td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="score">Score:</td>
+                    <td id="testOverviewScore"  class="score-value">92</td>
+                    <td>0-100</td>
+                </tr>
+            </table>
+
+            <!-- Nominal Load Test Table -->
+            <table>
+                <tr>
+                    <th colspan="3">Nominal Load Test</th>
+                </tr>
+                <tr>
+                    <td>Test</td>
+                    <td>Result</td>
+                    <td>Unit</td>
+                </tr>
+                <tr>
+                    <td>Continuous load</td>
+                    <td id="nominalTestContinuousLoad" >255</td>
+                    <td>W</td>
+                </tr>
+                <tr>
+                    <td>Temperature rise</td>
+                    <td id="nominalTestTemperatureRise" >35</td>
+                    <td>°C/Wh</td>
+                </tr>
+            </table>
+
+            <!-- Battery Test Table -->
+            <table>
+                <tr>
+                    <th colspan="3">Battery Test (max power)</th>
+                </tr>
+                <tr>
+                    <td>Test</td>
+                    <td>Result</td>
+                    <td>Unit</td>
+                </tr>
+                <tr>
+                    <td>Available capacity</td>
+                    <td id="batteryTestAvailableCapacity" >488</td>
+                    <td>Wh</td>
+                </tr>
+                <tr>
+                    <td>Battery health</td>
+                    <td id="batteryTestBatteryHealth" >97.6%</td>
+                    <td>%</td>
+                </tr>
+                <tr>
+                    <td colspan="1" class="score">Score:</td>
+                    <td id="batteryTestScore"  class="score-value">98</td>
+                    <td>0-100</td>
+                </tr>
+            </table>
+
+            <!-- Bearing Health Table -->
+            <table>
+                <tr>
+                    <th colspan="3">Bearing Health</th>
+                </tr>
+                <tr>
+                    <td>Component</td>
+                    <td>Result</td>
+                    <td>Unit</td>
+                </tr>
+                <tr>
+                    <td>Front / Rear</td>
+                    <td id="bearingHealthFrontRear" >very good</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Drivetrain / Motor</td>
+                    <td id="bearingHealthDrivetrainMotor" >very good</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td colspan="1" class="score">Score:</td>
+                    <td id="bearingHealthScore" class="score-value">95</td>
+                    <td>0-100</td>
+                </tr>
+            </table>
+
+            <!-- Functional Operation Table -->
+            <table>
+                <tr>
+                    <th colspan="2">Functional Operation</th>
+                </tr>
+                <tr>
+                    <td>Rear light</td>
+                    <td id="functionalRearLight" >+</td>
+                </tr>
+                <tr>
+                    <td>Rear reflector</td>
+                    <td id="functionalRearReflector" >-</td>
+                </tr>
+                <tr>
+                    <td>Derailleur adjustment</td>
+                    <td id="functionalDerailleurAdjustment" >+</td>
+                </tr>
+                <tr>
+                    <td>Display</td>
+                    <td id="functionalDisplay" >+</td>
+                </tr>
+                <tr>
+                    <td>Phone holder</td>
+                    <td id="functionalPhoneHolder">n/a</td>
+                </tr>
+                <tr>
+                    <td>Hub transmission</td>
+                    <td id="functionalHubTransmission" >n/a</td>
+                </tr>
+                <tr>
+                    <td>Front light</td>
+                    <td id="functionalFrontLight" >+</td>
+                </tr>
+                <tr>
+                    <td>Front reflector</td>
+                    <td id="functionalFrontReflector" >+</td>
+                </tr>
+                <tr>
+                    <td>Side reflector</td>
+                    <td id="functionalSideReflector" >+</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <script>
+        function downloadPDF() {
+            const element = document.body;
+            const button = document.getElementById('downloadBtn');
+
+            // Hide the button
+            button.style.display = 'none';
+
+            // Use a timeout to ensure button is hidden before capturing
+            setTimeout(() => {
+                const opt = {
+                    margin:       0.3,
+                    filename:     'bike-report.pdf',
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2 },
+                    jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().set(opt).from(element).save().then(() => {
+                    // Show the button again after PDF is saved
+                    button.style.display = 'inline-block';
+                });
+            }, 100);
+        }
+    </script>
+
+</div>
+</body>
+</html>

@@ -29,7 +29,11 @@
 
         <!-- Delete Button -->
         <form th:if="${(user.role.name() != 'SUPERADMIN')}"
-              th:action="@{'/superAdmin/users/' + *{id} + '/delete'}" class="d-inline">
+              th:action="@{'/superAdmin/users/' + *{id} + '/delete'}" class="d-inline"
+              onsubmit="function confirmSubmission() {
+          return confirm('Just making sure the button is not pressed by accident.\n\nDelete User?');
+          }
+          return confirmSubmission();">
             <button type="submit" class="btn btn-danger" style="width: 150px;">Delete</button>
         </form>
     </div>

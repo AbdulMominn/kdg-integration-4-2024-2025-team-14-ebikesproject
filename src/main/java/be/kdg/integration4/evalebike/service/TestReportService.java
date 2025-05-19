@@ -5,10 +5,12 @@ import be.kdg.integration4.evalebike.domain.TestReport;
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
 import be.kdg.integration4.evalebike.repository.TestRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -109,8 +111,15 @@ public class TestReportService {
         return testReportRepository.findReportsByVehicleId(vehicleId);
     }
 
+    @Transactional
     public Optional<TestReport> findReportById(int reportId) {
-        return testReportRepository.findById(reportId);
+        TestReport testReport = testReportRepository.findById(reportId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Test Report not found"));
+
+        testReport.getTest();
+        testReport.getTest().getUserVehicle().getVehicle().getBrand();
+
+        return Optional.of(testReport);
     }
 
     public Optional<TestReport> findByBikeIdAndReportId(int bikeId, int reportId) {

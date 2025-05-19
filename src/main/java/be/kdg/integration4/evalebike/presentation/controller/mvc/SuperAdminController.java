@@ -232,6 +232,15 @@ public class SuperAdminController {
         return "superAdmin/testReportDetails";
     }
 
+    @GetMapping("/tests/testReport/{id}/pdf")
+    public String showTestReportPDF(@PathVariable int id, Model model){
+        TestReport testReport = testReportService.findReportById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Test Report not found"));
+
+        model.addAttribute("vehicle", testReport.getTest().getUserVehicle().getVehicle());
+        return "superAdmin/report";
+    }
+
     @PostMapping("/users/{id}")
     public String updateUser(@PathVariable int id,
                              @ModelAttribute("user") User user,
