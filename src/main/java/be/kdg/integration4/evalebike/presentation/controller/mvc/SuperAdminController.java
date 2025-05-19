@@ -16,6 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Controller
 @RequestMapping("/superAdmin")
@@ -28,13 +29,15 @@ public class SuperAdminController {
     private final TestBenchService testBenchService;
     private final TestService testService;
     private final TestReportService testReportService;
+    private final ErrorLogService errorLogService;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService, TestService testService, TestReportService testReportService,
+    public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService, TestService testService, TestReportService testReportService, ErrorLogService errorLogService,
                                 BCryptPasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.testService = testService;
         this.testReportService = testReportService;
+        this.errorLogService = errorLogService;
         this.passwordEncoder = passwordEncoder;
         this.vehicleService = vehicleService;
         this.testBenchService = testBenchService;
@@ -185,6 +188,28 @@ public class SuperAdminController {
 
         model.addAttribute("tests", tests);
         return "superAdmin/tests";
+    }
+
+    @GetMapping("/logs")
+    public String viewAllLogs(Model model) {
+        List<ErrorLog> logs = errorLogService.getAllErrorLogs();
+        model.addAttribute("logs", logs);
+        return "superAdmin/logs";
+    }
+
+    @GetMapping("/logs/create")
+    public String createLog(Model model) {
+        errorLogService.save(new ErrorLog("Application", "EX-" + UUID.randomUUID(), "TESTING: testing the error logs", LocalDateTime.now(), ErrorSeverity.CRITICAL));
+        List<ErrorLog> logs = errorLogService.getAllErrorLogs();
+        model.addAttribute("logs", logs);
+        return "superAdmin/logs";
+    }
+
+    @GetMapping("/notifications")
+    public String viewNotifications(Model model) {
+        List<ErrorLog> criticalOrErrorLogs = errorLogService.findBySeverityIn(List.of(ErrorSeverity.ERROR, ErrorSeverity.CRITICAL));
+        model.addAttribute("logs", criticalOrErrorLogs);
+        return "superAdmin/notifications";
     }
 
     @GetMapping("/users/{id}")
