@@ -1,8 +1,6 @@
 #!/bin/bash
 
 # exit immediately if any command fails.
-#!/bin/bash
-
 set -e
 
 echo "Starting deployment..."
@@ -24,7 +22,14 @@ echo "Stopping the app..."
 curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
 
 # Wait a few seconds for app to stop
-sleep 10
+for i in {1..10}; do
+  STATUS=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status" | jq -r '.processState')
+  echo "App status: $STATUS"
+  if [[ "$STATUS" == "Stopped" ]]; then
+    break
+  fi
+  sleep 3
+done
 
 # Upload the JAR via lftp
 echo "Uploading application JAR to Azure Web App via FTP..."
