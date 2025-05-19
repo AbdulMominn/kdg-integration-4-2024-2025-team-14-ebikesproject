@@ -46,5 +46,87 @@
 
 
 </div>
+
+<script th:inline="javascript">
+    var timestamp = /*[[${timestamp}]]*/ [];
+    var batteryVoltage = /*[[${batteryVoltage}]]*/ [];
+    var batteryCurrent = /*[[${batteryCurrent}]]*/ [];
+    var batteryCapacity = /*[[${batteryCapacity}]]*/ [];
+    var batteryTemperatureCelsius = /*[[${batteryTemperatureCelsius}]]*/ [];
+    var chargeStatus = /*[[${chargeStatus}]]*/ [];
+    var assistanceLevel = /*[[${assistanceLevel}]]*/ [];
+    var torqueCrankNm = /*[[${torqueCrankNm}]]*/ [];
+    var bikeWheelSpeedKmh = /*[[${bikeWheelSpeedKmh}]]*/ [];
+    var cadanceRpm = /*[[${cadanceRpm}]]*/ [];
+    var engineRpm = /*[[${engineRpm}]]*/ [];
+    var enginePowerWatt = /*[[${enginePowerWatt}]]*/ [];
+    var wheelPowerWatt = /*[[${wheelPowerWatt}]]*/ [];
+    var rollTorque = /*[[${rollTorque}]]*/ [];
+    var loadcellN = /*[[${loadcellN}]]*/ [];
+    var rolHz = /*[[${rolHz}]]*/ [];
+    var horizontalInclination = /*[[${horizontalInclination}]]*/ [];
+    var verticalInclination = /*[[${verticalInclination}]]*/ [];
+    var loadPower = /*[[${loadPower}]]*/ [];
+    var statusPlug = /*[[${statusPlug}]]*/ [];
+
+    /* here it starts the tests*/
+    var startTimestamp = /*[[${startTimestamp}]]*/ [];
+    var endTimestamp = /*[[${endTimestamp}]]*/ [];
+    var testType = /*[[${testType}]]*/ [];
+
+
+
+    const timestampData = timestamp.map(dataPoint => dataPoint.timestamp);
+    const batteryVoltageData = batteryVoltage.map(dataPoint => dataPoint.batteryVoltage);
+    const batteryCurrentData = batteryCurrent.map(dataPoint => dataPoint.batteryCurrent);
+    const batteryCapacityData = batteryCapacity.map(dataPoint => dataPoint.batteryCapacity);
+    const batteryTemperatureCelsiusData = batteryTemperatureCelsius.map(dataPoint => dataPoint.batteryTemperatureCelsius);
+    const chargeStatusData = chargeStatus.map(dataPoint => dataPoint.chargeStatus);
+    const assistanceLevelData = assistanceLevel.map(dataPoint => dataPoint.assistanceLevel);
+    const torqueCrankNmData = torqueCrankNm.map(dataPoint => dataPoint.torqueCrankNm);
+    const bikeWheelSpeedKmhData = bikeWheelSpeedKmh.map(dataPoint => dataPoint.bikeWheelSpeedKmh);
+    const cadanceRpmData = cadanceRpm.map(dataPoint => dataPoint.cadanceRpm);
+    const engineRpmData = engineRpm.map(dataPoint => dataPoint.engineRpm);
+    const enginePowerWattData = enginePowerWatt.map(dataPoint => dataPoint.enginePowerWatt);
+    const wheelPowerWattData = wheelPowerWatt.map(dataPoint => dataPoint.wheelPowerWatt);
+    const rollTorqueData = rollTorque.map(dataPoint => dataPoint.rollTorque);
+    const loadcellNData = loadcellN.map(dataPoint => dataPoint.loadcellN);
+    const rolHzData = rolHz.map(dataPoint => dataPoint.rolHz);
+    const horizontalInclinationData = horizontalInclination.map(dataPoint => dataPoint.horizontalInclination);
+    const verticalInclinationData = verticalInclination.map(dataPoint => dataPoint.verticalInclination);
+    const loadPowerData = loadPower.map(dataPoint => dataPoint.loadPower);
+    const statusPlugData = statusPlug.map(dataPoint => dataPoint.statusPlug);
+    /* here it starts the tests*/
+
+    const startTimestampData = startTimestamp.map(dataPoint => dataPoint.startTimestamp);
+    const endTimestampData = endTimestamp.map(dataPoint => dataPoint.endTimestamp);
+    const testTypeData = testType.map(dataPoint => dataPoint.testType);
+
+    console.log("timestamp", timestamp);
+    console.log("batteryVoltage", batteryVoltage);
+    console.log("batteryCurrent", batteryCurrent);
+    console.log("batteryCapacity", batteryCapacity);
+    console.log("batteryTemperatureCelsius", batteryTemperatureCelsius);
+    console.log("chargeStatus", chargeStatus);
+    console.log("assistanceLevel", assistanceLevel);
+    console.log("torqueCrankNm", torqueCrankNm);
+    console.log("bikeWheelSpeedKmh", bikeWheelSpeedKmh);
+    console.log("cadanceRpm", cadanceRpm);
+    console.log("engineRpm", engineRpm);
+    console.log("enginePowerWatt", enginePowerWatt);
+    console.log("wheelPowerWatt", wheelPowerWatt);
+    console.log("rollTorque", rollTorque);
+    console.log("loadcellN", loadcellN);
+    console.log("rolHz", rolHz);
+    console.log("horizontalInclination", horizontalInclination);
+    console.log("verticalInclination", verticalInclination);
+    console.log("loadPower", loadPower);
+    console.log("statusPlug", statusPlug);
+    /* here it starts the tests*/
+    console.log("startTimestamp", startTimestamp);
+    console.log("endTimestamp", endTimestamp);
+    console.log("testType", testType);
+</script>
+
 </body>
 </html>
