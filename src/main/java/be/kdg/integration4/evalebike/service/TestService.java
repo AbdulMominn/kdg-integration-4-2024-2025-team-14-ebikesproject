@@ -227,4 +227,9 @@ public class TestService {
 
         return test.get();
     }
+
+    @Transactional
+    public List<Test> findTestByUserVehicleId(int id) {
+        return testRepository.findTestByUserVehicle_Id(id);
+    }
 }

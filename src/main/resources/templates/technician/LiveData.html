@@ -10,13 +10,14 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}" />
     <link rel="stylesheet" th:href="@{/css/styleTechnician.css}">
 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- Bootstrap CSS -->
     <!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
     <!--    &lt;!&ndash; Bootstrap JavaScript &ndash;&gt;-->
     <!--    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>-->
 
     <link rel="stylesheet" href="/css/styleTechnician.css">
-    <script src="/js/index.js"></script>
+    <script src="/js/techGraphs.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Lexend+Giga:wght@100..900&family=Syncopate:wght@400;700&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
@@ -26,13 +27,53 @@
 
     <div th:replace="~{fragments/navbar:: navbar}"></div>
 
-    <div class="LiveParentContainer p-4" style="width: 100%;">
+    <div class="LiveParentContainer p-4" style="width: 100%">
         <h2> <span style="color: #74b116">Data Visualization</span> & Graphs</h2>
-        <div class="GraphsContainer mt-4  container-fluid " style="height: 96% ">
+        <p class="mt-3" >Here you can view the reports of all the bikes owned by specific user.
+            Please select the <strong style="color: #5f8c12">customer</strong> ,
+            <strong style="color: #5f8c12">customer bike's chassis number</strong> and the
+            <strong style="color: #5f8c12">unique test id. </strong>
+            If one of the things are not available, please make sure to create it first.</p>
 
-            <div class="GraphSection1 row ">
+        <div class="GraphsContainer container-fluid " style="height: 85%;" >
 
-                    <div class="GraphItem col-lg-4 col-sm-12">Box1</div>
+            <div class="GraphSection2 mt-5 row">
+
+                <div class="col-lg-4">
+                    <div class="input-group mb-3">
+                        <label class="input-group-text" for="CustomerOptions">Customer</label>
+                        <select class="form-select text-white"  name="userId" id="CustomerOptions">
+                            <option value="1" disabled selected>select a customer</option>
+                            <option th:each="customer : ${customers}" th:value="${customer.id}"  th:text="${customer.name}"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="input-group mb-3">
+                        <label class="input-group-text" for="BikeOptions">Chassis Number</label>
+                        <select class="form-select text-white" name="chassisNumber" id="BikeOptions">
+                            <option value="1" disabled selected>Select a bike</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="input-group mb-3">
+                        <label class="input-group-text" for="TestOptions">Test ID</label>
+                        <select class="form-select text-white" id="TestOptions" >
+                            <option th:each="type : ${testTypes}" th:value="${type.name}" th:text="${type.name}"></option>
+                        </select>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+
+            <div class="GraphSection1 mt-4 h-75 row ">
+
+                    <div class="GraphItem  col-lg-12 col-sm-12">Box1</div>
 
 
             </div>
@@ -46,87 +87,5 @@
 
 
 </div>
-
-<script th:inline="javascript">
-    var timestamp = /*[[${timestamp}]]*/ [];
-    var batteryVoltage = /*[[${batteryVoltage}]]*/ [];
-    var batteryCurrent = /*[[${batteryCurrent}]]*/ [];
-    var batteryCapacity = /*[[${batteryCapacity}]]*/ [];
-    var batteryTemperatureCelsius = /*[[${batteryTemperatureCelsius}]]*/ [];
-    var chargeStatus = /*[[${chargeStatus}]]*/ [];
-    var assistanceLevel = /*[[${assistanceLevel}]]*/ [];
-    var torqueCrankNm = /*[[${torqueCrankNm}]]*/ [];
-    var bikeWheelSpeedKmh = /*[[${bikeWheelSpeedKmh}]]*/ [];
-    var cadanceRpm = /*[[${cadanceRpm}]]*/ [];
-    var engineRpm = /*[[${engineRpm}]]*/ [];
-    var enginePowerWatt = /*[[${enginePowerWatt}]]*/ [];
-    var wheelPowerWatt = /*[[${wheelPowerWatt}]]*/ [];
-    var rollTorque = /*[[${rollTorque}]]*/ [];
-    var loadcellN = /*[[${loadcellN}]]*/ [];
-    var rolHz = /*[[${rolHz}]]*/ [];
-    var horizontalInclination = /*[[${horizontalInclination}]]*/ [];
-    var verticalInclination = /*[[${verticalInclination}]]*/ [];
-    var loadPower = /*[[${loadPower}]]*/ [];
-    var statusPlug = /*[[${statusPlug}]]*/ [];
-
-    /* here it starts the tests*/
-    var startTimestamp = /*[[${startTimestamp}]]*/ [];
-    var endTimestamp = /*[[${endTimestamp}]]*/ [];
-    var testType = /*[[${testType}]]*/ [];
-
-
-
-    const timestampData = timestamp.map(dataPoint => dataPoint.timestamp);
-    const batteryVoltageData = batteryVoltage.map(dataPoint => dataPoint.batteryVoltage);
-    const batteryCurrentData = batteryCurrent.map(dataPoint => dataPoint.batteryCurrent);
-    const batteryCapacityData = batteryCapacity.map(dataPoint => dataPoint.batteryCapacity);
-    const batteryTemperatureCelsiusData = batteryTemperatureCelsius.map(dataPoint => dataPoint.batteryTemperatureCelsius);
-    const chargeStatusData = chargeStatus.map(dataPoint => dataPoint.chargeStatus);
-    const assistanceLevelData = assistanceLevel.map(dataPoint => dataPoint.assistanceLevel);
-    const torqueCrankNmData = torqueCrankNm.map(dataPoint => dataPoint.torqueCrankNm);
-    const bikeWheelSpeedKmhData = bikeWheelSpeedKmh.map(dataPoint => dataPoint.bikeWheelSpeedKmh);
-    const cadanceRpmData = cadanceRpm.map(dataPoint => dataPoint.cadanceRpm);
-    const engineRpmData = engineRpm.map(dataPoint => dataPoint.engineRpm);
-    const enginePowerWattData = enginePowerWatt.map(dataPoint => dataPoint.enginePowerWatt);
-    const wheelPowerWattData = wheelPowerWatt.map(dataPoint => dataPoint.wheelPowerWatt);
-    const rollTorqueData = rollTorque.map(dataPoint => dataPoint.rollTorque);
-    const loadcellNData = loadcellN.map(dataPoint => dataPoint.loadcellN);
-    const rolHzData = rolHz.map(dataPoint => dataPoint.rolHz);
-    const horizontalInclinationData = horizontalInclination.map(dataPoint => dataPoint.horizontalInclination);
-    const verticalInclinationData = verticalInclination.map(dataPoint => dataPoint.verticalInclination);
-    const loadPowerData = loadPower.map(dataPoint => dataPoint.loadPower);
-    const statusPlugData = statusPlug.map(dataPoint => dataPoint.statusPlug);
-    /* here it starts the tests*/
-
-    const startTimestampData = startTimestamp.map(dataPoint => dataPoint.startTimestamp);
-    const endTimestampData = endTimestamp.map(dataPoint => dataPoint.endTimestamp);
-    const testTypeData = testType.map(dataPoint => dataPoint.testType);
-
-    console.log("timestamp", timestamp);
-    console.log("batteryVoltage", batteryVoltage);
-    console.log("batteryCurrent", batteryCurrent);
-    console.log("batteryCapacity", batteryCapacity);
-    console.log("batteryTemperatureCelsius", batteryTemperatureCelsius);
-    console.log("chargeStatus", chargeStatus);
-    console.log("assistanceLevel", assistanceLevel);
-    console.log("torqueCrankNm", torqueCrankNm);
-    console.log("bikeWheelSpeedKmh", bikeWheelSpeedKmh);
-    console.log("cadanceRpm", cadanceRpm);
-    console.log("engineRpm", engineRpm);
-    console.log("enginePowerWatt", enginePowerWatt);
-    console.log("wheelPowerWatt", wheelPowerWatt);
-    console.log("rollTorque", rollTorque);
-    console.log("loadcellN", loadcellN);
-    console.log("rolHz", rolHz);
-    console.log("horizontalInclination", horizontalInclination);
-    console.log("verticalInclination", verticalInclination);
-    console.log("loadPower", loadPower);
-    console.log("statusPlug", statusPlug);
-    /* here it starts the tests*/
-    console.log("startTimestamp", startTimestamp);
-    console.log("endTimestamp", endTimestamp);
-    console.log("testType", testType);
-</script>
-
 </body>
 </html>

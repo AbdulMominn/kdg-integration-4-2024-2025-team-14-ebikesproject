@@ -34,5 +34,6 @@ public interface TestRepository extends JpaRepository<Test, Integer> {
             Integer testBenchId
     );
 
+    List<Test> findTestByUserVehicle_Id(int userVehicleId);
 
 }

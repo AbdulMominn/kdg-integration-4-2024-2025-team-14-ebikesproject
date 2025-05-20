@@ -3,11 +3,13 @@ package be.kdg.integration4.evalebike.presentation.controller.mvc;
 import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
 import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.UserVehicleDTO;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.bikeTestDTO;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.BikeViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.TestActivationViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import be.kdg.integration4.evalebike.service.*;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
@@ -21,10 +23,12 @@ import jakarta.validation.Valid;
 //new
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.multipart.MultipartFile;
+import org.xhtmlrenderer.layout.WhitespaceStripper;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/technician")
@@ -39,17 +43,19 @@ public class TechnicianController {
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final TestBenchService testBenchService;
     private final MailService mailService;
+    private final TestService testService;
 
 
-    public TechnicianController(UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, BCryptPasswordEncoder bCryptPasswordEncoder, TestBenchService testBenchService, MailService mailService) {
+    public TechnicianController(BCryptPasswordEncoder bCryptPasswordEncoder, UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, TestBenchService testBenchService, MailService mailService, TestService testService) {
+        this.bCryptPasswordEncoder = bCryptPasswordEncoder;
         this.userService = userService;
         this.vehicleService = vehicleService;
         this.userVehicleService = userVehicleService;
         this.vehicleRepository = vehicleRepository;
         this.testReportService = testReportService;
-        this.bCryptPasswordEncoder = bCryptPasswordEncoder;
         this.testBenchService = testBenchService;
         this.mailService = mailService;
+        this.testService = testService;
     }
 
     @GetMapping("/home")
@@ -58,21 +64,28 @@ public class TechnicianController {
         return "technician/Home";
     }
 
+
     @PostMapping("/uploadCSV")
-    public String uploadCSV(@RequestParam("csvFile") MultipartFile file) {
-        System.out.println("Received file upload request for file: " + file.getOriginalFilename());
-        if (file.isEmpty()) {
-            return "File is empty!";
-        }
+    @ResponseBody
+    public ResponseEntity<String> uploadCSV(
+            @RequestParam(value = "fileInput", required = false) MultipartFile file){
+
         try {
-            testReportService.processCSV(file);
-            System.out.println("CSV file processed successfully");
+            if (file != null && !file.isEmpty()) {
+                testReportService.processCSV(file);
+                return ResponseEntity.ok("✅ CSV file uploaded and processed successfully.");
+            }
+
+            return ResponseEntity.badRequest().body("❌ File is missing or empty!");
+
         } catch (IOException e) {
-            logger.error("Error processing CSV file: {}", e.getMessage());
-            e.printStackTrace();
+            logger.error("❌ Error processing CSV file", e);
+            return ResponseEntity.status(500).body("❌ Error processing file: " + e.getMessage());
         }
-        return "redirect:/technician/home";
     }
+
+
+
 
     @GetMapping("/registerCustomer")
     public String registerCustomer(Model model) {
@@ -234,11 +247,27 @@ public class TechnicianController {
         return "redirect:/technician/assignBikeToCustomer";
     }
 
+
+
+
+
+
+
+
     @GetMapping("/LiveData")
-    public String showLivePage() {
+    public String showLivePage(Model model) {
+        model.addAttribute("customers", userService.getAllByRole(Roles.CUSTOMER));
 
         return "technician/LiveData";
     }
+
+
+
+
+
+
+
+
 
     @GetMapping("/testCheckPage")
     public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,@RequestParam(required = false) Integer selected_customer,Model model) {
@@ -272,6 +301,19 @@ public class TechnicianController {
         User user = userService.findById(userId);
         return user.getUserVehicles().stream()
                 .map(uv -> new UserVehicleDTO(uv.getId(), uv.getChassisNumber()))
+                .toList();
+    }
+
+    @GetMapping("/chassisnumber")
+    @ResponseBody
+    public List<bikeTestDTO> getTestID(@RequestParam String chassisNumber) {
+        UserVehicle userVehicle = userVehicleService.findByChassisNumber(chassisNumber);
+        if (userVehicle == null) {
+            System.out.print("NULLLLL");
+        }
+        List<Test> tests = testService.findTestByUserVehicleId(userVehicle.getId());
+        return tests.stream()
+                .map(test -> new bikeTestDTO(test.getId()))
                 .toList();
     }
 

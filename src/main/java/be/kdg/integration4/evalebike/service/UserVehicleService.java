@@ -116,5 +116,11 @@ public class UserVehicleService {
         return userVehicleRepository.findByVehicleId(vehicleId);
     }
 
+    @Transactional
+    public UserVehicle findByChassisNumber(String chassisNumber) {
+        return userVehicleRepository.findUserVehicleByChassisNumber(chassisNumber);
+    }
+
+
 
 }

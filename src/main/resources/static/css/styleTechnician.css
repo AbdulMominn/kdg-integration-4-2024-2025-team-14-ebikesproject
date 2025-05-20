@@ -60,6 +60,20 @@ label{
 }
 
 
+.input-group-text {
+    background-color: #1c1c1c ;
+    color: #5f8c12;
+    border-color: #5f8c12;
+
+}
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+    box-shadow: 0 0 5px 2px #74b116; /* soft green glow */
+    border-color: #74b116;          /* matching border */
+}
+
+
 .form-check-label{
     transform: translateY(0%);
     opacity: 0;
@@ -121,15 +135,12 @@ label{
 .LiveParentContainer{
     overflow: hidden;
 }
-.GraphSection1, .GraphSection2, .GraphSection3{
-    height: 33.2%;
 
-}
 .GraphItem{
     border-radius: 40px;
     background-color: rgba(0, 0, 0, 0.8); /* Black with 50% opacity */
     padding: 20px;
-    border: white 3px dashed;
+    border: #5f8c12 3px dashed;
     transition: transform 1s ease;
 }
 .GraphItem:hover{
@@ -145,7 +156,11 @@ label{
 
 
 /*CSV UPLOAD STYLING BELOW*/
-
+.upload-area{
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 30px;
+    cursor: cell;
+}
 
 
 

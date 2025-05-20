@@ -101,30 +101,32 @@ async function startPolling(testId) {
     const progressBarInner = document.getElementById("progressBarInner");
     const statusMessage = document.getElementById("statusMessage");
 
+    progressBar.style.display = "block";
+
     const timerInterval = setInterval(async () => {
         try {
             const response = await fetch(`/api/test/${testId}`);
             if (!response.ok) throw new Error('Failed to fetch test status');
 
             const status = await response.json();
+            console.log("Test status response:", status);
+
             if (!status.state) throw new Error('Test status is missing state');
 
             const elapsed = Math.floor((Date.now() - startTime) / 1000);
             let progress = 0;
 
-            if (status.state === 'IN_PROGRESS') {
-                progress = Math.min(elapsed, 100); // Limit progress to 100%
+            if (status.state === 'STARTED' || status.state === 'IN_PROGRESS') {
+                progress = Math.min(elapsed, 100);
             } else if (status.state === 'COMPLETED') {
                 progress = 100;
             }
 
-            if (progressBar.style.display === "none") {
-                progressBar.style.display = "block";
-            }
+            // Update progress bar UI
+            progressBarInner.style.width = `${progress}%`;
+            progressBarInner.setAttribute("aria-valuenow", progress);
+            progressBarInner.textContent = `${progress}%`;
 
-            if (progressBarInner) {
-                progressBarInner.style.width = `${progress}%`;
-            }
 
             statusMessage.textContent = `Test running for ${elapsed} seconds - Status: ${status.state}`;
 
