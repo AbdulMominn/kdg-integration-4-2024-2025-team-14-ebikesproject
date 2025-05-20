@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         body {
             font-family: 'Lexend', sans-serif;
@@ -26,11 +25,6 @@
             font-size: 1rem;
             color: #555;
             margin-bottom: 20px;
-        }
-
-        .download-btn {
-            text-align: end;
-            margin: 20px 0;
         }
 
         .test-card {
@@ -55,23 +49,10 @@
         .score-green { color: green; font-weight: bold; }
         .score-orange { color: orange; font-weight: bold; }
         .score-red { color: red; font-weight: bold; }
-
-        @media print {
-            .btn, .download-btn {
-                display: none;
-            }
-        }
     </style>
 </head>
 <body class="container">
 
-<div class="download-btn">
-    <button class="btn btn-outline-secondary" onclick="downloadPDF()">
-        <i class="bi bi-download"></i> Download PDF
-    </button>
-</div>
-
-<!-- Everything for PDF starts here -->
 <div id="comparison-content">
     <div class="bike-title" th:text="${vehicle.brand + ' ' + vehicle.model}"></div>
     <div class="bike-meta">
@@ -124,16 +105,5 @@
     </div>
 </div>
 
-<script>
-    function downloadPDF() {
-        const element = document.getElementById("comparison-content");
-        html2pdf().set({
-            margin: 0.5,
-            filename: 'bike-test-comparison.pdf',
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-        }).from(element).save();
-    }
-</script>
 </body>
 </html>
