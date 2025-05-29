@@ -1,23 +1,26 @@
 package be.kdg.integration4.evalebike.service;
 
-import be.kdg.integration4.evalebike.domain.Status;
-import be.kdg.integration4.evalebike.domain.TestBench;
-import be.kdg.integration4.evalebike.domain.User;
+import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.repository.TestBenchRepository;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 public class TestBenchService {
     private static final Logger logger = LoggerFactory.getLogger(TestBenchService.class);
     private final TestBenchRepository testBenchRepository;
+    private final LogService logService;
+    private final UserService userService;
 
-    public TestBenchService(TestBenchRepository testBenchRepository) {
+    public TestBenchService(TestBenchRepository testBenchRepository, LogService logService, UserService userService) {
         this.testBenchRepository = testBenchRepository;
+        this.logService = logService;
+        this.userService = userService;
     }
 
 
@@ -54,10 +57,22 @@ public class TestBenchService {
 
     @Transactional
     public TestBench createTestBench(TestBench testBench) {
+        logService.save(new Log("TestBenchService.class",
+                "Added TestBench at " + testBench.getLocation(), LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
+
         return testBenchRepository.save(testBench);
     }
     @Transactional
     public void deleteTestBenchById(int id) {
+        logService.save(new Log("TestBenchService.class",
+                "Deleted TestBench at " + getTestBenchById(id).getLocation(), LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
+
         testBenchRepository.deleteTestBenchById(id);
     }
 
@@ -68,6 +83,12 @@ public class TestBenchService {
 
     @Transactional
     public void save(TestBench testBench) {
+        logService.save(new Log("TestBenchService.class",
+                "Updated TestBench at " + testBench.getLocation(), LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
+
         testBenchRepository.save(testBench);
     }
 

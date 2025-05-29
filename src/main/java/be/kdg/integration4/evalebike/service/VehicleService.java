@@ -1,9 +1,6 @@
 package be.kdg.integration4.evalebike.service;
 
-import be.kdg.integration4.evalebike.domain.BikeSize;
-import be.kdg.integration4.evalebike.domain.UserVehicle;
-import be.kdg.integration4.evalebike.domain.Vehicle;
-import be.kdg.integration4.evalebike.domain.VehicleType;
+import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.BikeDTO;
 import be.kdg.integration4.evalebike.repository.UserVehicleRepository;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
@@ -13,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,10 +21,14 @@ public class VehicleService {
 
     private final VehicleRepository vehicleRepository;
     private final UserVehicleRepository userVehicleRepository;
+    private final LogService logService;
+    private final UserService userService;
 
-    public VehicleService(VehicleRepository vehicleRepository, UserVehicleRepository userVehicleRepository) {
+    public VehicleService(VehicleRepository vehicleRepository, UserVehicleRepository userVehicleRepository, LogService logService, UserService userService) {
         this.vehicleRepository = vehicleRepository;
         this.userVehicleRepository = userVehicleRepository;
+        this.logService = logService;
+        this.userService = userService;
     }
 
     @Transactional
@@ -47,6 +49,12 @@ public class VehicleService {
 
     @Transactional
     public void save(Vehicle vehicle) {
+        logService.save(new Log("VehicleService.class",
+                "Saved the Vehicle with id " + vehicle.getId() + " and model " + vehicle.getModel(),
+                LocalDateTime.now(), LogSeverity.INFO, LogType.INFO,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
+
         vehicleRepository.save(vehicle);
     }
 
@@ -67,6 +75,12 @@ public class VehicleService {
     public void delete(int id) {
         if (vehicleRepository.existsById(id)) {
             vehicleRepository.deleteById(id);
+
+            logService.save(new Log("VehicleService.class",
+                    "Saved the Vehicle with id " + id + " and model " + findById(id).getModel(),
+                    LocalDateTime.now(), LogSeverity.INFO, LogType.INFO,
+                    userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
         } else {
             throw new RuntimeException("Vehicle not found with id " + id);
         }

@@ -1,0 +1,5 @@
+package be.kdg.integration4.evalebike.domain;
+
+public enum LogType {
+    ERROR, INFO, REQUEST
+}

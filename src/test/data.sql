@@ -115,7 +115,7 @@ INSERT INTO testbenchs (
       (10000,NULL,   'Bremen',    'PENDING');
 
 -- 5) TESTS  ←── now include the non-null uservehicle_id
- INSERT INTO tests (
+INSERT INTO tests (
      test_id, testbench_id, uservehicle_id,
      end_timestamp, start_timestamp,
      external_test_id, status, test_type

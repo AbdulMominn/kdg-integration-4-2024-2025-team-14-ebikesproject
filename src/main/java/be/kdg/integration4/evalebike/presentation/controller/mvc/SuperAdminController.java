@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,15 +30,15 @@ public class SuperAdminController {
     private final TestBenchService testBenchService;
     private final TestService testService;
     private final TestReportService testReportService;
-    private final ErrorLogService errorLogService;
+    private final LogService logService;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService, TestService testService, TestReportService testReportService, ErrorLogService errorLogService,
+    public SuperAdminController(UserService userService, VehicleService vehicleService, TestBenchService testBenchService, TestService testService, TestReportService testReportService, LogService logService,
                                 BCryptPasswordEncoder passwordEncoder) {
         this.userService = userService;
         this.testService = testService;
         this.testReportService = testReportService;
-        this.errorLogService = errorLogService;
+        this.logService = logService;
         this.passwordEncoder = passwordEncoder;
         this.vehicleService = vehicleService;
         this.testBenchService = testBenchService;
@@ -192,22 +193,27 @@ public class SuperAdminController {
 
     @GetMapping("/logs")
     public String viewAllLogs(Model model) {
-        List<ErrorLog> logs = errorLogService.getAllErrorLogs();
+        List<Log> logs = logService.getAllLogs();
         model.addAttribute("logs", logs);
         return "superAdmin/logs";
     }
 
     @GetMapping("/logs/create")
-    public String createLog(Model model) {
-        errorLogService.save(new ErrorLog("Application", "EX-" + UUID.randomUUID(), "TESTING: testing the error logs", LocalDateTime.now(), ErrorSeverity.CRITICAL));
-        List<ErrorLog> logs = errorLogService.getAllErrorLogs();
+    public String createLog(Model model,
+                            Authentication authentication) {
+        logService.save(new Log(
+                "Test", "TESTING: testing the error logs", LocalDateTime.now(),
+                LogSeverity.CRITICAL, LogType.ERROR,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+        List<Log> logs = logService.getAllLogs();
         model.addAttribute("logs", logs);
         return "superAdmin/logs";
     }
 
     @GetMapping("/notifications")
     public String viewNotifications(Model model) {
-        List<ErrorLog> criticalOrErrorLogs = errorLogService.findBySeverityIn(List.of(ErrorSeverity.ERROR, ErrorSeverity.CRITICAL));
+        List<Log> criticalOrErrorLogs = logService.getBySeverity(List.of(LogSeverity.CRITICAL));
+        criticalOrErrorLogs.addAll(logService.getByType(List.of(LogType.REQUEST)));
         model.addAttribute("logs", criticalOrErrorLogs);
         return "superAdmin/notifications";
     }
@@ -383,9 +389,8 @@ public class SuperAdminController {
 
     @PostMapping("/testBenches/add")
     public String addTestBench(@ModelAttribute("testBench") TestBench testBench){
+        testBench.setTest(null);
         testBenchService.save(testBench);
         return "redirect:/superAdmin/testBenches";
     }
-
-
 }

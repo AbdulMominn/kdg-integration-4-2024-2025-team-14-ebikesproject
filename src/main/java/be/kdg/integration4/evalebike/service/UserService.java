@@ -1,15 +1,20 @@
 package be.kdg.integration4.evalebike.service;
 
-import be.kdg.integration4.evalebike.domain.Roles;
-import be.kdg.integration4.evalebike.domain.User;
+import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
+import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,9 +22,11 @@ import java.util.List;
 public class UserService {
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
+    private final LogService logService;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, LogService logService) {
         this.userRepository = userRepository;
+        this.logService = logService;
     }
 
     @Transactional
@@ -43,10 +50,21 @@ public class UserService {
 
     public void createUser(User user) {
         System.out.println(user+"creating user");
+
+        logService.save(new Log("UserService.class",
+                "Created a new User: " + user.getName(), LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                getCurrentUser() != null ? getCurrentUser().getEmail() : null));
+
         userRepository.save(user);
     }
 
     public void save(User user){
+        logService.save(new Log("UserService.class",
+                "Saved a User: " + user.getName(), LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                getCurrentUser() != null ? getCurrentUser().getEmail() : null));
+
         userRepository.save(user);
     }
 
@@ -73,6 +91,12 @@ public class UserService {
     public void deleteUser(int id) {
         if (userRepository.existsById(id)) {
             userRepository.deleteById(id);
+
+            logService.save(new Log("UserService.class",
+                    "Deleted the user: " + findById(id).getName(), LocalDateTime.now(),
+                    LogSeverity.INFO, LogType.INFO,
+                    getCurrentUser() != null ? getCurrentUser().getEmail() : null));
+
         } else {
             throw new RuntimeException("User not found with id " + id);
         }
@@ -147,5 +171,15 @@ public class UserService {
     }
 
 
+    public User getCurrentUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.isAuthenticated() && !(auth instanceof AnonymousAuthenticationToken)) {
+            Object principal = auth.getPrincipal();
+            if (principal instanceof UserDetails) {
+                return findByName(((CustomUserDetails) principal).getName());
+            }
+        }
+        return null;
+    }
 
 }

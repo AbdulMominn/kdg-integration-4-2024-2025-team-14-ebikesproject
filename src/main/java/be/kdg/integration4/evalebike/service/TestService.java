@@ -27,22 +27,24 @@ public class TestService {
 
     private final RestTemplate restTemplate;
     private final TestRepository testRepository;
-    private final VehicleRepository vehicleRepository;
     private final UserRepository userRepository;
     private final TestBenchRepository testBenchRepository;
     private final UserVehicleRepository userVehicleRepository;
+    private final LogService logService;
+    private final UserService userService;
 
     @Value("${api.key}")
     private String apiKey;
     private static final String API_URL = "https://testbench.raoul.dev/api/test";
 
-    public TestService(RestTemplate restTemplate, TestRepository testRepository, VehicleRepository vehicleRepository, UserRepository userRepository, TestBenchRepository testBenchRepository, UserVehicleRepository userVehicleRepository) {
+    public TestService(RestTemplate restTemplate, TestRepository testRepository, UserRepository userRepository, TestBenchRepository testBenchRepository, UserVehicleRepository userVehicleRepository, LogService logService, UserService userService) {
         this.restTemplate = restTemplate;
         this.testRepository = testRepository;
-        this.vehicleRepository = vehicleRepository;
         this.userRepository = userRepository;
         this.testBenchRepository = testBenchRepository;
         this.userVehicleRepository = userVehicleRepository;
+        this.logService = logService;
+        this.userService = userService;
     }
 
     @Transactional
@@ -107,6 +109,12 @@ public class TestService {
 
         String externalId = response.getBody().id();
         logger.info("Test started with external ID: {}", externalId);
+
+        logService.save(new Log("TestService.class",
+                "Started a Test of type " + startTestDto.type(), LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
 
         // Create and save the new test
         Test test = new Test();
@@ -185,6 +193,12 @@ public class TestService {
         ).getBody();
 
         ByteArrayResource resource = new ByteArrayResource(csv);
+
+        logService.save(new Log("TestService.class",
+                "Test report was downloaded of test with id: " + testId, LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=report.csv")
                 .contentType(MediaType.parseMediaType("text/csv"))

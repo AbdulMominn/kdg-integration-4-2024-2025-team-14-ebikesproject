@@ -33,19 +33,17 @@
             <table class="table table-bordered table-striped mt-4">
                 <thead>
                 <tr>
-                    <th>Timestamp</th>
-                    <th>Source</th>
-                    <th>Code</th>
-                    <th>Message</th>
+                    <th>Type</th>
                     <th>Severity</th>
+                    <th>Timestamp</th>
+                    <th>Message</th>
+                    <th>Source</th>
+                    <th>Initiator</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="log : ${logs}">
-                    <td th:text="${log.timestamp != null} ? ${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')} : 'N/A'">N/A</td>
-                    <td th:text="${log.source}">?</td>
-                    <td th:text="${log.errorCode}">?</td>
-                    <td th:text="${log.message}">?</td>
+                    <td th:text="${log.type}">?</td>
                     <td>
                                 <span th:text="${log.severity}"
                                       th:class="'badge ' +
@@ -53,6 +51,10 @@
                                     (${log.severity} == 'ERROR' ? 'bg-warning text-dark' : 'bg-secondary'))">
                                 </span>
                     </td>
+                    <td th:text="${log.timestamp != null} ? ${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')} : 'N/A'">N/A</td>
+                    <td th:text="${log.message}">?</td>
+                    <td th:text="${log.source}">?</td>
+                    <td th:text="${log.initiator}">?</td>
                 </tr>
                 </tbody>
             </table>

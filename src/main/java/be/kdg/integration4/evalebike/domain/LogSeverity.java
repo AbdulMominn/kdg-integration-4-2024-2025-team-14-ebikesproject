@@ -1,5 +1,5 @@
 package be.kdg.integration4.evalebike.domain;
 
-public enum ErrorSeverity {
+public enum LogSeverity {
     INFO, WARN, ERROR, CRITICAL
 }

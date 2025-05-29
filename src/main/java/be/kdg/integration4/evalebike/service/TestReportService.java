@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebike.service;
 
-import be.kdg.integration4.evalebike.domain.Test;
-import be.kdg.integration4.evalebike.domain.TestReport;
+import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
 import be.kdg.integration4.evalebike.repository.TestRepository;
 import jakarta.transaction.Transactional;
@@ -27,13 +26,22 @@ public class TestReportService {
     private static final Logger log = LoggerFactory.getLogger(TestReportService.class);
     private final TestReportRepository testReportRepository;
     private final TestRepository testRepository;
+    private final LogService logService;
+    private final UserService userService;
 
-    public TestReportService(TestReportRepository testReportRepository, TestRepository testRepository) {
+    public TestReportService(TestReportRepository testReportRepository, TestRepository testRepository, LogService logService, UserService userService) {
         this.testReportRepository = testReportRepository;
         this.testRepository = testRepository;
+        this.logService = logService;
+        this.userService = userService;
     }
 
     public void processCSV(MultipartFile file) throws IOException {
+        logService.save(new Log("TestReportService.class",
+                "CSV was processed into a new TestReport", LocalDateTime.now(),
+                LogSeverity.INFO, LogType.INFO,
+                userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
+
         List<TestReport> testReports = new ArrayList<>();
         log.debug("Processing CSV file: {}", file.getOriginalFilename());
         String filename = file.getOriginalFilename();
