@@ -20,7 +20,7 @@ KUDU_HOST="wa-integration4-gsf5geeha4fkgag6.scm.azurewebsites.net"
 echo "Using Kudu host: $KUDU_HOST"
 echo "Using FTP host: $AZURE_WEBAPP_FTP_HOST"
 
-STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status")
+STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status" || true)
 if echo "$STATUS_JSON" | jq empty > /dev/null 2>&1; then
   STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
 else
