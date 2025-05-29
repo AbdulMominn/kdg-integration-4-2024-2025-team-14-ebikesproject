@@ -24,39 +24,43 @@ STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/statu
 if echo "$STATUS_JSON" | jq empty > /dev/null 2>&1; then
   STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
 else
-  echo "Error: Received non-JSON from Kudu API:"
+  echo "Error: Received non-JSON from Kudu API, which means the Web App is probably stopped."
   echo "$STATUS_JSON"
-  exit 1
+  STATUS="Stopped"
 fi
 
-# Stop the app via Kudu API
-echo "Stopping the app..."
-curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
+if [[ "$STATUS" == "Running" ]]; then
+  # Stop the app via Kudu API
+  echo "Stopping the app..."
+  curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
 
-# Wait a few seconds for app to stop
-for i in {1..10}; do
-  STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status")
-  if echo "$STATUS_JSON" | jq empty > /dev/null 2>&1; then
-    STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
-  else
-    echo "Error: Received non-JSON from Kudu API:"
-    echo "$STATUS_JSON"
-    exit 1
-  fi
+  # Wait a few seconds for app to stop
+  for i in {1..10}; do
+    STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status")
+    if echo "$STATUS_JSON" | jq empty > /dev/null 2>&1; then
+      STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
+    else
+      echo "Error: Received non-JSON from Kudu API:"
+      echo "$STATUS_JSON"
+      exit 1
+    fi
 
-  echo "App status: $STATUS"
-  if [[ "$STATUS" == "Stopped" ]]; then
-    break
-  fi
-  sleep 3
-done
+    echo "App status: $STATUS"
+    if [[ "$STATUS" == "Stopped" ]]; then
+      break
+    fi
+    sleep 3
+  done
+fi
 
 # Upload the JAR via lftp
 echo "Uploading application JAR to Azure Web App via FTP..."
 lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $AZURE_WEBAPP_FTP_HOST || { echo "Error: Upload failed!"; exit 1; }
 
-# Start the app via Kudu API
-echo "Starting the app..."
-curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/on"
+if [[ "$STATUS" == "Running" ]]; then
+  # Start the app via Kudu API
+  echo "Starting the app..."
+  curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/on"
+fi
 
 echo "Deployment complete."
