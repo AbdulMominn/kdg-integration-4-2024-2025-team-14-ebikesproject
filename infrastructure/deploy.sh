@@ -18,8 +18,15 @@ FTP_PASS="$AZURE_WEBAPP_FTP_PASSWORD"
 KUDU_HOST="wa-integration4-gsf5geeha4fkgag6.northeurope-01.azurewebsites.net"
 
 # Stop the app via Kudu API
-echo "Stopping the app..."
-curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
+#echo "Stopping the app..."
+#curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
+
+STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status")
+echo "Raw response from Kudu API: $STATUS_JSON"
+STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
+
+echo "Using Kudu host: $KUDU_HOST"
+echo "Using FTP host: $AZURE_WEBAPP_FTP_HOST"
 
 # Wait a few seconds for app to stop
 for i in {1..10}; do
