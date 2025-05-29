@@ -24,14 +24,15 @@ echo "Using FTP host: $AZURE_WEBAPP_FTP_HOST"
 STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status" || true)
 if echo "$STATUS_JSON" | jq empty > /dev/null 2>&1; then
   STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
-  echo "JSON is valid, starting deployment."
+  RUN=true
+  echo "JSON is valid: $STATUS , starting deployment."
 else
   echo "Error: Received non-JSON from Kudu API, which means the Web App is probably stopped."
   echo "$STATUS_JSON"
-  STATUS="Stopped"
+  RUN=false
 fi
 
-if [[ "$STATUS" != "Stopped" ]]; then
+if [[ "$RUN" == true && "$STATUS" != "Stopped" ]]; then
   # Stop the app via Kudu API
   echo "Stopping the app..."
   curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
@@ -59,7 +60,7 @@ fi
 echo "Uploading application JAR to Azure Web App via FTP..."
 lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $AZURE_WEBAPP_FTP_HOST || { echo "Error: Upload failed!"; exit 1; }
 
-if [[ "$STATUS" != "Stopped" ]]; then
+if [[ "$RUN" == true ]]; then
   # Start the app via Kudu API
   echo "Starting the app..."
   curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/on"
