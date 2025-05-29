@@ -16,7 +16,7 @@ fi
 
 FTP_USER="$AZURE_WEBAPP_FTP_USERNAME"
 FTP_PASS="$AZURE_WEBAPP_FTP_PASSWORD"
-KUDU_HOST="wa-integration4-gsf5geeha4fkgag6.scm.azurewebsites.net"
+KUDU_HOST="wa-integration4-gsf5geeha4fkgag6.scm.northeurope-01.azurewebsites.net"
 
 echo "Using Kudu host: $KUDU_HOST"
 echo "Using FTP host: $AZURE_WEBAPP_FTP_HOST"
