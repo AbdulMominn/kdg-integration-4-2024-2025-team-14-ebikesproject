@@ -13,6 +13,7 @@ if [ ! -f "$JAR_FILE" ]; then
   exit 1
 fi
 
+
 FTP_USER="$AZURE_WEBAPP_FTP_USERNAME"
 FTP_PASS="$AZURE_WEBAPP_FTP_PASSWORD"
 KUDU_HOST="wa-integration4-gsf5geeha4fkgag6.scm.azurewebsites.net"
