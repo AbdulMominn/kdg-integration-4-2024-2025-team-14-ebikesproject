@@ -8,6 +8,7 @@ import be.kdg.integration4.evalebike.domain.TestBench;
 import be.kdg.integration4.evalebike.domain.User;
 import be.kdg.integration4.evalebike.service.TestBenchService;
 import be.kdg.integration4.evalebike.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -30,12 +31,13 @@ public class AdminController {
     }
 
     @GetMapping("/dashboard")
-    public String showAdminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails ,Model model) {
+    public String showAdminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails ,Model model, HttpServletRequest request) {
         model.addAttribute("userDetails", userDetails);
         model.addAttribute("users", userService.getAllUsers());
         model.addAttribute("techs", userService.getAllByRole(Roles.TECHNICIAN));
         model.addAttribute("customers", userService.getAllByRole(Roles.CUSTOMER));
         model.addAttribute("testBenches", testBenchService.getAllTestBenches());
+        model.addAttribute("currentUri", request.getRequestURI());
         return "administrator/Dashboard";
     }
     @PostMapping("/assignRole")
@@ -59,7 +61,7 @@ public class AdminController {
 
 
     @GetMapping("/testbenchusers")
-    public String showTestBenchUserPage(@RequestParam(required = false) Integer tech_id, Model model ) {
+    public String showTestBenchUserPage(@RequestParam(required = false) Integer tech_id, Model model,HttpServletRequest request ) {
 
         if (tech_id != null) {
             User selectedTech = userService.findById(tech_id);
@@ -67,7 +69,7 @@ public class AdminController {
         }
 
         model.addAttribute("testBenches", testBenchService.getAllTestBenches());
-
+        model.addAttribute("currentUri", request.getRequestURI());
 
         List<User> technicians = userService.getRolesWithTestBenches(Roles.TECHNICIAN);
         model.addAttribute("technicians", technicians);
@@ -131,9 +133,9 @@ public class AdminController {
     }
 
     @GetMapping("/testBench")
-    public String showTestBenchPage(Model model) {
+    public String showTestBenchPage(Model model, HttpServletRequest request) {
         model.addAttribute("TestBenches", testBenchService.getAllTestBenches());
-
+        model.addAttribute("currentUri", request.getRequestURI());
         return "administrator/HandleTestBench";
     }
 

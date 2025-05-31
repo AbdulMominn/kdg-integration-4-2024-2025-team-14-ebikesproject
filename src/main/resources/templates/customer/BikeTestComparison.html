@@ -6,16 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+
     <style>
         body {
-            font-family: 'Lexend', sans-serif;
+            font-family: "Unbounded", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
             background-color: #fff;
             color: #000;
         }
 
         .bike-title {
             font-size: 2.2rem;
-            font-weight: 700;
             text-align: center;
             margin-top: 20px;
         }
@@ -28,22 +33,22 @@
         }
 
         .test-card {
-            border: 1px solid #ddd;
+            border: 2px solid #7c8c4d ;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 30px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
             text-align: center;
+            background-color: #fff;
         }
 
         .test-card h5 {
-            font-weight: 600;
             margin-bottom: 10px;
         }
 
         .test-metric {
             font-size: 0.95rem;
-            margin-bottom: 10px;
+            margin-bottom: 30px;
         }
 
         .score-green { color: green; font-weight: bold; }
@@ -51,7 +56,7 @@
         .score-red { color: red; font-weight: bold; }
     </style>
 </head>
-<body class="container">
+<body class="container" style="background-image: url('/images/bg-compare2.png'); background-size: contain; background-repeat: no-repeat; background-position: center;">
 
 <div id="comparison-content">
     <div class="bike-title" th:text="${vehicle.brand + ' ' + vehicle.model}"></div>
@@ -63,7 +68,7 @@
 
     <div class="row justify-content-center">
         <div class="col-12 mb-4 text-center">
-            <h2 class="fw-bold">Test Report Comparison</h2>
+            <h3 class="fw-bold">Test Report Comparison</h3>
         </div>
 
         <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="test : ${testMetrics}">

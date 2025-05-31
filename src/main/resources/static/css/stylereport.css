@@ -14,26 +14,22 @@ body {
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 .header {
-    background-color: #2c3e50;
+    background-color: #3e482f;
     color: white;
     padding: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-.header-left {
-    font-weight: bold;
-    font-size: 16px;
-}
+
 .header-center {
     font-size: 25px;
     font-weight: bold;
 }
 .header-right {
-    border: 2px solid red;
     padding: 2px 5px;
     font-weight: bold;
-    background-color: #fff;
+
     color: #000;
 }
 .subheader {
@@ -49,7 +45,7 @@ table {
     margin-bottom: 10px;
 }
 th {
-    background-color: #3498db;
+    background-color: #7c8c4d;
     color: white;
     text-align: center;
     padding: 6px;
@@ -79,11 +75,11 @@ td {
 }
 .score-value {
     font-weight: bold;
-    color: green;
+    color: #07d607;
 }
 
 .report-header {
-    background-color: blueviolet; /* Light blue shade */
+    background-color:  #3e482f; /* Light blue shade */
     /*padding: 5px 5px;*/
     /*border-radius: 5px 5px 0 0;*/
     display: flex;

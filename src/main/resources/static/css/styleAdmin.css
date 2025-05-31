@@ -56,25 +56,8 @@ body{
 
 
 
+.nav-link.active {
+    background-color: #263e67 !important;
+    color: #ffffff !important;
 
-
-
-/*input.form-control {*/
-/*    background-color: #1e1e1e;*/
-/*    border: none;*/
-/*}*/
-/*input.form-control:focus {*/
-/*    border-color: #788454 !important;*/
-/*    box-shadow: 0 0 20px #788454; !* Optional: glowing effect *!*/
-/*    background-color: #1e1e1e ;*/
-/*}*/
-/*input::placeholder{*/
-/*    color: #4d4d51 !important;*/
-/*}*/
-/*select.form-select{*/
-/*    background-color: #1e1e1e;*/
-/*    border: none;*/
-/*}*/
-/*label{*/
-/*    font-weight: bold;*/
-/*}*/
+}

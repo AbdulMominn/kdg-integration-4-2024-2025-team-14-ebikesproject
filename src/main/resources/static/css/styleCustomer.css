@@ -4,9 +4,13 @@
 /*    font-weight: 900;*/
 /*}*/
 
+*{
+    font-family: "Unbounded", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
 .nav-item {
-    font-size: 1.2rem;
-    color: whitesmoke;
     transition: background-color 0.3s, color 0.3s;
     font-weight: bold;
 }
@@ -23,10 +27,6 @@
 }
 
 .navbar-brand {
-    font-weight: 700;
-    font-size: 2.75rem;
-    letter-spacing: 1px;
-    color: var(--primary-color) !important;
     transition: all 0.3s ease;
     width: 40%;
     padding-left: 1rem;
@@ -34,7 +34,7 @@
 
 .navbar-brand:hover {
     transform: translateY(-2px);
-    text-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+    color: #7c8c4d;
 }
 
 .navbar-nav {
@@ -42,23 +42,10 @@
     align-items: center;
 }
 
-.nav-item {
-    margin: 0 1rem;
-}
 
-.nav-link {
-    color: #fff !important;
-    font-weight: 500;
-    padding: 0.5rem 1rem !important;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-}
 
-.nav-link:hover {
-    color: var(--primary-color) !important;
-    background-color: rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
-}
+
+
 
 .nav-link.active {
     color: var(--primary-color) !important;
@@ -96,10 +83,6 @@
         padding: 1rem 0;
     }
 
-    .nav-item {
-        font-size: large;
-        margin: 0.25rem 0;
-    }
     .btn-sign-out{
         font-size: large;
         margin-right: 0;
@@ -121,9 +104,7 @@ body {
 }
 
 .customer-welcome {
-    font-size: 2.8rem;
-    color: var(--primary-color);
-    font-weight: bold;
+    color: #7c8c4d
 }
 
 .bike-carousel-container {
@@ -134,7 +115,7 @@ body {
 
 .bike-info-card {
     background-color: var(--dark-overlay);
-    border-radius: 12px;
+    border-radius: 15px;
     backdrop-filter: blur(100px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     padding: 1rem;
@@ -153,15 +134,14 @@ body {
 }
 
 .bike-brand {
-    color: var(--secondary-color);
+    color: #3e482f;
     font-size: 1.2rem;
     font-weight: 500;
     margin-bottom: 0.75rem;
 }
 
 .bike-specs {
-background-color: rgba(255, 165, 0, 0.5); /* 10% visible orange */;
-    /*background-color: rgba(0, 0, 0, 0.2);*/
+    background-color: #3e482f;
     border-radius: 8px;
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
@@ -177,7 +157,7 @@ background-color: rgba(255, 165, 0, 0.5); /* 10% visible orange */;
 
 .bike-specs i {
     width: 8px;
-    color: var(--primary-color);
+    color: #7c8c4d;
     margin-right: 0;
 }
 
@@ -207,7 +187,7 @@ background-color: rgba(255, 165, 0, 0.5); /* 10% visible orange */;
 }
 
 .report-btn {
-    background-color: var(--secondary-color);
+    background-color: #3e482f;
     border: none;
     border-radius: 20px;
     padding: 0.5rem 1.5rem;
@@ -215,10 +195,11 @@ background-color: rgba(255, 165, 0, 0.5); /* 10% visible orange */;
     font-size: 0.9rem;
     transition: all 0.3s ease;
     width: 70%;
+    color: #fff;
 }
 
 .report-btn:hover {
-    background-color: #218838;
+    background-color: #7c8c4d;
     transform: translateY(-2px);
 }
 
@@ -273,17 +254,4 @@ background-color: rgba(255, 165, 0, 0.5); /* 10% visible orange */;
         display: grid;
         grid-template-columns: 1fr;
     }
-}
-
-.download-btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: white;
-    border: none;
-    border-radius: var(--border-radius);
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-bottom: 1.5rem;
 }

@@ -5,10 +5,14 @@ import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.UserVehicleDTO;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.bikeTestDTO;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.BikeViewModel;
+import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.CustomerViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.TestActivationViewModel;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
+import be.kdg.integration4.evalebike.repository.PasswordSetupTokenRepository;
 import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import be.kdg.integration4.evalebike.service.*;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -26,8 +30,10 @@ import org.springframework.web.multipart.MultipartFile;
 import org.xhtmlrenderer.layout.WhitespaceStripper;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Controller
@@ -44,9 +50,10 @@ public class TechnicianController {
     private final TestBenchService testBenchService;
     private final MailService mailService;
     private final TestService testService;
+    private final PasswordSetupTokenRepository passwordSetupTokenRepository;
 
 
-    public TechnicianController(BCryptPasswordEncoder bCryptPasswordEncoder, UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, TestBenchService testBenchService, MailService mailService, TestService testService) {
+    public TechnicianController(BCryptPasswordEncoder bCryptPasswordEncoder, UserService userService, VehicleService vehicleService, UserVehicleService userVehicleService, VehicleRepository vehicleRepository, TestReportService testReportService, TestBenchService testBenchService, MailService mailService, TestService testService, PasswordSetupTokenRepository passwordSetupTokenRepository) {
         this.bCryptPasswordEncoder = bCryptPasswordEncoder;
         this.userService = userService;
         this.vehicleService = vehicleService;
@@ -56,10 +63,12 @@ public class TechnicianController {
         this.testBenchService = testBenchService;
         this.mailService = mailService;
         this.testService = testService;
+        this.passwordSetupTokenRepository = passwordSetupTokenRepository;
     }
 
     @GetMapping("/home")
-    public String showHomePage(@AuthenticationPrincipal CustomUserDetails userDetails , Model model ) {
+    public String showHomePage(@AuthenticationPrincipal CustomUserDetails userDetails , Model model , HttpServletRequest request) {
+        model.addAttribute("currentUri", request.getRequestURI());
         model.addAttribute("userDetails", userDetails);
         return "technician/Home";
     }
@@ -88,16 +97,17 @@ public class TechnicianController {
 
 
     @GetMapping("/registerCustomer")
-    public String registerCustomer(Model model) {
+    public String registerCustomer(Model model, HttpServletRequest request) {
         logger.info("Displaying customer registration form.");
+        model.addAttribute("currentUri", request.getRequestURI());
         model.addAttribute("user", new UserViewModel());
         return "technician/registerCustomer";
     }
 
     @PostMapping("/registerCustomer")
-    public String registerCustomer(@ModelAttribute("user") @Valid UserViewModel userViewModel,
+    public String registerCustomer(@ModelAttribute("user") @Valid CustomerViewModel customerViewModel,
                                    BindingResult bindingResult) {
-        String email = userViewModel.getEmail();
+        String email = customerViewModel.getEmail();
         logger.debug("Received customer registration request with email: {}", email);
 
         User existingUser = userService.getUserByEmail(email);
@@ -113,67 +123,41 @@ public class TechnicianController {
 
         try {
             User user = new User();
-            user.setName(userViewModel.getName());
+            user.setName(customerViewModel.getName());
             user.setEmail(email);
-            user.setPhoneNumber(userViewModel.getPhoneNumber());
-            user.setAddress(userViewModel.getAddress());
-
-            String rawPassword = userViewModel.getPassword(); // store plain password
-            String encodedPassword = bCryptPasswordEncoder.encode(rawPassword);
-            user.setPassword(encodedPassword);
-
+            user.setPhoneNumber(customerViewModel.getPhoneNumber());
+            user.setAddress(customerViewModel.getAddress());
             user.setRole(Roles.CUSTOMER);
+
             userService.save(user);
+
+            String token = UUID.randomUUID().toString();
+            PasswordSetupToken setupToken = new PasswordSetupToken();
+            setupToken.setToken(token);
+            setupToken.setExpiry(LocalDateTime.now().plusHours(24));
+            setupToken.setUser(user);
+            passwordSetupTokenRepository.save(setupToken);
+
+
             logger.info("Customer registration successful for email: {}", email);
 
             // Send confirmation email with plain password
+            String link = "http://localhost:8080/set-password?token=" + token;
+
             String emailBody = """
 <html>
-  <head>
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-      }
-      h3 {
-        color: #333333;
-      }
-      p {
-        font-size: 16px;
-        color: #555555;
-      }
-      .password-box {
-        background-color: #f1f1f1;
-        padding: 10px;
-        font-size: 18px;
-        font-weight: bold;
-        border-radius: 5px;
-        display: inline-block;
-        margin-top: 10px;
-      }
-      .footer {
-        margin-top: 30px;
-        font-size: 12px;
-        color: #999999;
-        text-align: center;
-      }
-    </style>
-  </head>
   <body>
-    <h3>Welcome, %s!</h3>
-    <p>Your registration was successful. Thank you for joining us!</p>
-    <p>Your password is:</p>
-    <div class="password-box">%s</div>
-    <div class="footer">
-    Please change your password after your first login.<br>
-    &copy; 2025 EValBike. All rights reserved.
-    </div>
+    <h3>Hello, %s!</h3>
+    <p>Your account has been created. Click the link below to set your password:</p>
+    <p><a href="%s">Set Your Password</a></p>
+    <p>This link will expire in 24 hours.</p>
   </body>
 </html>
-""".formatted(user.getName(), rawPassword);
-            mailService.sendEmail(email, "Welcome to Our EValBike Service", emailBody, true);
+""".formatted(user.getName(), link);
+
+            mailService.sendEmail(email, "Set Your Password", emailBody, true);
+
+//            mailService.sendEmail(email, "Welcome to Our EValBike Service", emailBody, true);
 
         } catch (Exception e) {
             logger.error("Error occurred during customer registration for email: {}. Exception: {}", email, e.getMessage(), e);
@@ -186,8 +170,9 @@ public class TechnicianController {
     }
 
     @GetMapping("/registerBike")
-    public String registerBike(Model model) {
+    public String registerBike(Model model, HttpServletRequest request) {
         logger.debug("Accessed the registerBike GET endpoint");
+        model.addAttribute("currentUri", request.getRequestURI());
         model.addAttribute("bike", new BikeViewModel());
         model.addAttribute("vehicleType", VehicleType.values());
         model.addAttribute("bikeSize", BikeSize.values());
@@ -229,9 +214,10 @@ public class TechnicianController {
 
 
     @GetMapping("/assignBikeToCustomer")
-    public String assignBikeToCustomer(Model model) {
+    public String assignBikeToCustomer(Model model, HttpServletRequest request) {
         model.addAttribute("bikes", vehicleService.findAllVehicles());
         model.addAttribute("customers", userService.getAllByRole(Roles.CUSTOMER));
+        model.addAttribute("currentUri", request.getRequestURI());
         return "technician/AssignBikeToCustomer";
     }
     @PostMapping("/assignBikes")
@@ -249,28 +235,17 @@ public class TechnicianController {
 
 
 
-
-
-
-
-
     @GetMapping("/LiveData")
-    public String showLivePage(Model model) {
+    public String showLivePage(Model model, HttpServletRequest request) {
         model.addAttribute("customers", userService.getAllByRole(Roles.CUSTOMER));
-
+        model.addAttribute("currentUri", request.getRequestURI());
         return "technician/LiveData";
     }
 
 
 
-
-
-
-
-
-
     @GetMapping("/testCheckPage")
-    public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,@RequestParam(required = false) Integer selected_customer,Model model) {
+    public String showCheckPage(@AuthenticationPrincipal CustomUserDetails technician ,@RequestParam(required = false) Integer selected_customer,Model model, HttpServletRequest request) {
         List<User> customers= userService.getAllCustomers();
         List<UserVehicle> userVehicles = new ArrayList<>();
         if (selected_customer != null) {
@@ -283,6 +258,7 @@ public class TechnicianController {
         model.addAttribute("testTypes", TestType.values());
         model.addAttribute("activationData", new TestActivationViewModel());
         model.addAttribute("TestBenches", testBench );
+        model.addAttribute("currentUri", request.getRequestURI());
         logger.debug("Attributes loaded: {}", model);
         return "technician/testCheckPage";
     }

@@ -20,10 +20,10 @@
 
 <div class="container-fluid p-2 p-sm-3"  >
     <!-- Header Section -->
-    <div class="header">
-        <div class="header-left"><img src="/images/kdgresearch.jpg" style="height: 100px; width: 100px;"></div>
-        <div class="header-center">2nd Hand E-bikePass</div>
-        <div class="header-right"><img src="/images/certification.jpg" style="height: 60px; width: 60px"></div>
+    <div class="header" style="height: 100%;">
+        <div class="header-left"><img src="/images/kdgresearch.jpg" style="height: 100px;"></div>
+        <div class="header-center">Bike Report</div>
+        <div class="header-right"><img src="/images/certification.png" style="height: 60px; width: 60px"></div>
     </div>
 
     <!-- Download Button -->
@@ -89,7 +89,7 @@
     </table>
 
     <!-- Report ID -->
-    <section th:each="test, iterStat : ${tests}" style="page-break-after: always;">
+    <section class="pt-3" th:each="test, iterStat : ${tests}" style="page-break-after: always;">
         <div class="report-container">
             <!-- Report Header with Colored Bar -->
             <div class="report-header">

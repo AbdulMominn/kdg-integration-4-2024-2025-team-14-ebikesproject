@@ -54,11 +54,6 @@
           <input type="text" class="form-control text-white" id="CustomerNumber" th:field="*{phoneNumber}">
           <div class="text-danger" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></div>
         </div>
-        <div class="col-md-7">
-          <label for="CustomerTempPass" class="form-label">Temporary Password</label>
-          <input type="text" class="form-control text-white" id="CustomerTempPass" th:field="*{password}">
-          <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
-        </div>
 
         <div class="col-12">
           <button type="submit" class="btn btn-outline-light">Save</button>

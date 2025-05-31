@@ -39,79 +39,80 @@
             <!-- Technician -->
 
             <li class="nav-item pb-4 pt-5" sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/home" class="nav-link text-white" aria-current="page">Home</a>
+                <a href="/technician/home" class="nav-link text-white" th:classappend="${currentUri == '/technician/home'} ? 'active' : ''" aria-current="page">Home</a>
             </li>
             <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/registerCustomer" class="nav-link text-white ">Customers</a>
+                <a href="/technician/registerCustomer" class="nav-link text-white" th:classappend="${currentUri == '/technician/registerCustomer'} ? 'active' : ''">Customers</a>
             </li>
-            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/registerBike"   class="nav-link text-white ">Bike</a>
+            <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/registerBike" class="nav-link text-white" th:classappend="${currentUri == '/technician/registerBike'} ? 'active' : ''">Bike</a>
             </li>
-            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/assignBikeToCustomer"   class="nav-link text-white ">Assign Bike</a>
+            <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/assignBikeToCustomer" class="nav-link text-white" th:classappend="${currentUri == '/technician/assignBikeToCustomer'} ? 'active' : ''">Assign Bike</a>
             </li>
-            <li class="nav-item pb-4 " sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/testCheckPage" class="nav-link text-white">Pre-Test</a>
+            <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/testCheckPage" class="nav-link text-white" th:classappend="${currentUri == '/technician/testCheckPage'} ? 'active' : ''">Pre-Test</a>
             </li>
-            <li class="nav-item " sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/LiveData" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link text-white">Live data</a>
+            <li class="nav-item" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/LiveData" class="nav-link text-white" th:classappend="${currentUri == '/technician/LiveData'} ? 'active' : ''">Live data</a>
             </li>
 
             <!-- Admin -->
 
             <li class="nav-item pb-4 pt-5" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
-                <a href="/admin/dashboard" class="nav-link text-white" aria-current="page">Home</a>
+                <a href="/admin/dashboard" class="nav-link text-white" th:classappend="${currentUri == '/admin/dashboard'} ? 'active' : ''" aria-current="page">Home</a>
             </li>
             <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
-                <a href="/admin/testbenchusers" class="nav-link text-white ">TestBench-Users</a>
+                <a href="/admin/testbenchusers" class="nav-link text-white" th:classappend="${currentUri == '/admin/testbenchusers'} ? 'active' : ''">TestBench-Users</a>
             </li>
-            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
-                <a href="/admin/testBench" class="nav-link text-white ">Test Benches</a>
+            <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
+                <a href="/admin/testBench" class="nav-link text-white" th:classappend="${currentUri == '/admin/testBench'} ? 'active' : ''">Test Benches</a>
             </li>
 
             <!-- SuperAdmin -->
 
             <li class="nav-item pt-0 mt-0" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/superAdmin/dashboard"   class="nav-link text-white ">Dashboard</a>
+                <a href="/superAdmin/dashboard" class="nav-link text-white" th:classappend="${currentUri == '/superAdmin/dashboard'} ? 'active' : ''">Dashboard</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Users</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/superAdmin/employees" class="nav-link text-white ">Employees</a>
+                <a href="/superAdmin/employees" class="nav-link text-white" th:classappend="${currentUri == '/superAdmin/employees'} ? 'active' : ''">Employees</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/superAdmin/customers" class="nav-link text-white ">Customers</a>
+                <a href="/superAdmin/customers" class="nav-link text-white" th:classappend="${currentUri == '/superAdmin/customers'} ? 'active' : ''">Customers</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Vehicles & Test Benches</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/superAdmin/vehicles" class="nav-link text-white ">Vehicles</a>
+                <a href="/superAdmin/vehicles" class="nav-link text-white" th:classappend="${currentUri == '/superAdmin/vehicles'} ? 'active' : ''">Vehicles</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/superAdmin/testBenches" class="nav-link text-white ">Test Benches</a>
+                <a href="/superAdmin/testBenches" class="nav-link text-white" th:classappend="${currentUri == '/superAdmin/testBenches'} ? 'active' : ''">Test Benches</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">Tests & Reports</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/superAdmin/tests" class="nav-link text-white ">Tests</a>
+                <a href="/superAdmin/tests" class="nav-link text-white" th:classappend="${currentUri == '/superAdmin/tests'} ? 'active' : ''">Tests</a>
             </li>
 
             <div class="border-bottom pt-1 mb-1 fw-light w-100 text-secondary border-secondary" sec:authorize="hasRole('ROLE_SUPERADMIN')">SuperAdmin</div>
 
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Notifications</a>
+                <a href="/" class="nav-link text-white" th:classappend="${currentUri == '/'} ? 'active' : ''">Notifications</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Logs</a>
+                <a href="/" class="nav-link text-white" th:classappend="${currentUri == '/'} ? 'active' : ''">Logs</a>
             </li>
             <li class="nav-item" sec:authorize="hasRole('ROLE_SUPERADMIN')">
-                <a href="/" class="nav-link text-white ">Actions</a>
+                <a href="/" class="nav-link text-white" th:classappend="${currentUri == '/'} ? 'active' : ''">Actions</a>
             </li>
 
         </ul>
+
         <hr>
         <div class="dropdown">
             <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
@@ -148,51 +149,78 @@
         </a>
         <ul class="nav nav-pills nav-flush flex-column mb-auto text-center">
             <li class="nav-item pt-5 pb-3 ">
-                <a href="/technician/home" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link link-light py-3 " aria-current="page" data-bs-toggle="tooltip" title="Home">
-                    <h2 class="bi bi-house "></h2>
+                <a href="/technician/home" sec:authorize="hasRole('ROLE_TECHNICIAN')"
+                   class="nav-link link-light py-3"
+                   th:classappend="${currentUri == '/technician/home'} ? 'active' : ''"
+                   aria-current="page" data-bs-toggle="tooltip" title="Home">
+                    <h2 class="bi bi-house"></h2>
                 </a>
-                <a href="/admin/dashboard" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link link-light py-3 " aria-current="page" data-bs-toggle="tooltip" title="Home">
-                    <h2 class="bi bi-house-up-fill "></h2>
+                <a href="/admin/dashboard" sec:authorize="hasRole('ROLE_ADMINISTRATOR')"
+                   class="nav-link link-light py-3"
+                   th:classappend="${currentUri == '/admin/dashboard'} ? 'active' : ''"
+                   aria-current="page" data-bs-toggle="tooltip" title="Home">
+                    <h2 class="bi bi-house-up-fill"></h2>
                 </a>
-                <a href="/superAdmin/home" sec:authorize="hasRole('ROLE_SUPERADMIN')" class="nav-link link-light py-3 " aria-current="page" data-bs-toggle="tooltip" title="Home">
-                    <h2 class="bi bi-house-up-fill "></h2>
+                <a href="/superAdmin/home" sec:authorize="hasRole('ROLE_SUPERADMIN')" class="nav-link link-light py-3" aria-current="page" data-bs-toggle="tooltip" title="Home">
+                    <h2 class="bi bi-house-up-fill"></h2>
                 </a>
             </li>
             <li class="nav-item pb-3">
-                <a href="/technician/registerCustomer" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Customers">
+                <a href="/technician/registerCustomer" sec:authorize="hasRole('ROLE_TECHNICIAN')"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/technician/registerCustomer'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Customers">
                     <h2 class="bi bi-person-fill-gear"></h2>
                 </a>
-                <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="TestBench-Users">
+                <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/admin/testbenchusers'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="TestBench-Users">
                     <h2 class="bi bi-person-lines-fill"></h2>
                 </a>
-
             </li>
             <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/registerBike" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Bikes">
+                <a href="/technician/registerBike"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/technician/registerBike'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Bikes">
                     <h2 class="bi bi-bicycle"></h2>
                 </a>
             </li>
             <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
-                <a href="/admin/testBench" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Bikes">
+                <a href="/admin/testBench"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/admin/testBench'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Bikes">
                     <h2 class="bi bi-database-add"></h2>
                 </a>
             </li>
-            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/assignBikeToCustomer"   class="nav-link text-white " data-bs-toggle="tooltip" title="AssignBikes">
+            <li class="nav-item pb-4" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/assignBikeToCustomer"
+                   class="nav-link text-white"
+                   th:classappend="${currentUri == '/technician/assignBikeToCustomer'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="AssignBikes">
                     <h2 class="bi bi-link"></h2>
                 </a>
             </li>
             <li class="nav-item pb-3">
-                <a href="/technician/testCheckPage" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="PreTest">
+                <a href="/technician/testCheckPage" sec:authorize="hasRole('ROLE_TECHNICIAN')"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/technician/testCheckPage'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="PreTest">
                     <h2 class="bi bi-activity"></h2>
                 </a>
             </li>
-            <li class="nav-item pb-3 " sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/LiveData" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3  text-white" data-bs-toggle="tooltip" title="LiveData">
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/LiveData" sec:authorize="hasRole('ROLE_TECHNICIAN')"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/technician/LiveData'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="LiveData">
                     <h2 class="bi bi-graph-up"></h2>
                 </a>
             </li>
         </ul>
+
         <div class="dropdown border-top">
             <a href="#" class="d-flex align-items-center justify-content-center p-3 link-dark text-decoration-none dropdown-toggle" id="dropdownUser3" data-bs-toggle="dropdown">
                 <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="userProfilePicture" width="24" height="24" class="rounded-circle">
