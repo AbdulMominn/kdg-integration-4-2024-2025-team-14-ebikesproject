@@ -13,7 +13,7 @@ public class UserViewModel {
     private String email;
     @Pattern(regexp = "^(\\+\\d{2})?\\d{10}$", message = "Invalid phone number! Must be between 10-15 digits.")
     private String  phoneNumber;
-    @NotBlank(message = "address should be manadatory")
+    @NotBlank(message = "address should be mandatory")
     private String address;
     @NotBlank(message = "Password is mandatory!")
     @Size(min = 8, message = "Password must be at least 8 characters long!")

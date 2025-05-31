@@ -68,9 +68,6 @@
             <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
                 <a href="/admin/testBench" class="nav-link text-white ">Test Benches</a>
             </li>
-            <li class="nav-item pb-4 " sec:authorize="hasRole('ROLE_ADMINISTRATOR')">
-                <a href="/admin/logsinfo" class="nav-link text-white">Error-Logs</a>
-            </li>
 
             <!-- SuperAdmin -->
 
@@ -132,10 +129,6 @@
                 </div>
             </a>
             <ul class="dropdown-menu dropdown-menu-dark " aria-labelledby="dropdownUser1">
-                <li><a class="dropdown-item" href="#">New project...</a></li>
-                <li><a class="dropdown-item" href="#">Settings</a></li>
-                <li><a class="dropdown-item" href="#">Profile</a></li>
-                <li><hr class="dropdown-divider"></li>
                 <li>
                     <form th:action="@{/logout}" method="post">
                         <button type="submit" class="dropdown-item">Sign out</button>
@@ -166,7 +159,7 @@
                 </a>
             </li>
             <li class="nav-item pb-3">
-                <a href="/technician/dashboard" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Customers">
+                <a href="/technician/registerCustomer" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Customers">
                     <h2 class="bi bi-person-fill-gear"></h2>
                 </a>
                 <a href="/admin/testbenchusers" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="TestBench-Users">
@@ -175,7 +168,7 @@
 
             </li>
             <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_TECHNICIAN')">
-                <a href="/technician/bike_details" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Bikes">
+                <a href="/technician/registerBike" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="Bikes">
                     <h2 class="bi bi-bicycle"></h2>
                 </a>
             </li>
@@ -184,12 +177,14 @@
                     <h2 class="bi bi-database-add"></h2>
                 </a>
             </li>
+            <li class="nav-item pb-4  " sec:authorize="hasRole('ROLE_TECHNICIAN')">
+                <a href="/technician/assignBikeToCustomer"   class="nav-link text-white " data-bs-toggle="tooltip" title="AssignBikes">
+                    <h2 class="bi bi-link"></h2>
+                </a>
+            </li>
             <li class="nav-item pb-3">
                 <a href="/technician/testCheckPage" sec:authorize="hasRole('ROLE_TECHNICIAN')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="PreTest">
                     <h2 class="bi bi-activity"></h2>
-                </a>
-                <a href="/admin/logsinfo" sec:authorize="hasRole('ROLE_ADMINISTRATOR')" class="nav-link py-3 text-white" data-bs-toggle="tooltip" title="ErrorLogs">
-                    <h2 class="bi bi-envelope-x"></h2>
                 </a>
             </li>
             <li class="nav-item pb-3 " sec:authorize="hasRole('ROLE_TECHNICIAN')">
@@ -203,11 +198,11 @@
                 <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="userProfilePicture" width="24" height="24" class="rounded-circle">
             </a>
             <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownUser3">
-                <li><a class="dropdown-item" href="#">New project...</a></li>
-                <li><a class="dropdown-item" href="#">Settings</a></li>
-                <li><a class="dropdown-item" href="#">Profile</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#">Sign out</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="dropdown-item">Sign out</button>
+                    </form>
+                </li>
             </ul>
         </div>
     </div>
