@@ -74,9 +74,6 @@ $(document).ready(function () {
     });
 });
 
-// =============================
-// 📊 CHART FUNCTION
-// =============================
 async function loadChart(testId) {
     try {
         const response = await fetch(`/api/testreports/${testId}/chart`);
@@ -89,10 +86,48 @@ async function loadChart(testId) {
 
         const labels = data.map(d => new Date(d.timestamp).toLocaleTimeString());
 
-        const enginePower = data.map(d => d.enginePowerWatt);
-        const wheelPower = data.map(d => d.wheelPowerWatt);
-        const voltage = data.map(d => d.batteryVoltage);
-        const speed = data.map(d => d.bikeWheelSpeedKmh);
+        const datasets = [];
+        const yAxes = {};
+        const attributes = [
+            "batteryCapacity",
+            "batteryCurrent",
+            "batteryTemperatureCelsius",
+            "batteryVoltage",
+            "bikeWheelSpeedKmh",
+            "cadanceRpm",
+            "enginePowerWatt",
+            "engineRpm",
+            "horizontalInclination",
+            "loadPower",
+            "loadcellN",
+            "rolHz",
+            "rollTorque",
+            "torqueCrankNm",
+            "verticalInclination",
+            "wheelPowerWatt"
+        ];
+
+        attributes.forEach((attr, index) => {
+            const yAxisId = `y${index + 1}`;
+            const axisPosition = index % 2 === 0 ? 'left' : 'right';
+
+            // Add dataset
+            datasets.push({
+                label: attr,
+                data: data.map(d => d[attr]),
+                yAxisID: yAxisId,
+                borderWidth: 2,
+                tension: 0.3
+            });
+
+            // Add axis config
+            yAxes[yAxisId] = {
+                type: 'linear',
+                position: axisPosition,
+                title: { display: true, text: attr },
+                grid: { drawOnChartArea: false }
+            };
+        });
 
         const ctx = document.getElementById("chartCanvas").getContext("2d");
 
@@ -104,32 +139,7 @@ async function loadChart(testId) {
             type: 'line',
             data: {
                 labels,
-                datasets: [
-                    {
-                        label: "Engine Power (W)",
-                        data: enginePower,
-                        borderWidth: 2,
-                        yAxisID: 'y1'
-                    },
-                    {
-                        label: "Wheel Power (W)",
-                        data: wheelPower,
-                        borderWidth: 2,
-                        yAxisID: 'y2'
-                    },
-                    {
-                        label: "Battery Voltage (V)",
-                        data: voltage,
-                        borderWidth: 2,
-                        yAxisID: 'y3'
-                    },
-                    {
-                        label: "Speed (km/h)",
-                        data: speed,
-                        borderWidth: 2,
-                        yAxisID: 'y4'
-                    }
-                ]
+                datasets
             },
             options: {
                 responsive: true,
@@ -138,34 +148,16 @@ async function loadChart(testId) {
                 plugins: {
                     title: {
                         display: true,
-                        text: 'Live Test Report Graph'
+                        text: 'Full Test Report Graph'
+                    },
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            filter: (legendItem) => legendItem.datasetIndex < 5 // show only first few labels by default
+                        }
                     }
                 },
-                scales: {
-                    y1: {
-                        type: 'linear',
-                        position: 'left',
-                        title: { display: true, text: 'Engine Power' }
-                    },
-                    y2: {
-                        type: 'linear',
-                        position: 'right',
-                        title: { display: true, text: 'Wheel Power' },
-                        grid: { drawOnChartArea: false }
-                    },
-                    y3: {
-                        type: 'linear',
-                        position: 'left',
-                        title: { display: true, text: 'Battery Voltage' },
-                        grid: { drawOnChartArea: false }
-                    },
-                    y4: {
-                        type: 'linear',
-                        position: 'right',
-                        title: { display: true, text: 'Speed (km/h)' },
-                        grid: { drawOnChartArea: false }
-                    }
-                }
+                scales: yAxes
             }
         });
     } catch (error) {
@@ -173,3 +165,5 @@ async function loadChart(testId) {
         alert("Failed to load chart.");
     }
 }
+
+
