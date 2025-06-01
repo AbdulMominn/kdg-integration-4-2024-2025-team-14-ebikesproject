@@ -72,8 +72,19 @@ $(document).ready(function () {
             loadChart(testId);
         }
     });
+
+    // Reload chart when checkboxes change
+    $('#attributeCheckboxes input[type="checkbox"]').on('change', function () {
+        const testId = $('#TestOptions').val();
+        if (testId) {
+            loadChart(testId);
+        }
+    });
 });
 
+// =============================
+// 📊 CHART FUNCTION
+// =============================
 async function loadChart(testId) {
     try {
         const response = await fetch(`/api/testreports/${testId}/chart`);
@@ -86,32 +97,19 @@ async function loadChart(testId) {
 
         const labels = data.map(d => new Date(d.timestamp).toLocaleTimeString());
 
+        // Get selected attributes from checkboxes
+        const selectedAttributes = [];
+        document.querySelectorAll('#attributeCheckboxes input[type="checkbox"]:checked').forEach(cb => {
+            selectedAttributes.push(cb.value);
+        });
+
         const datasets = [];
         const yAxes = {};
-        const attributes = [
-            "batteryCapacity",
-            "batteryCurrent",
-            "batteryTemperatureCelsius",
-            "batteryVoltage",
-            "bikeWheelSpeedKmh",
-            "cadanceRpm",
-            "enginePowerWatt",
-            "engineRpm",
-            "horizontalInclination",
-            "loadPower",
-            "loadcellN",
-            "rolHz",
-            "rollTorque",
-            "torqueCrankNm",
-            "verticalInclination",
-            "wheelPowerWatt"
-        ];
 
-        attributes.forEach((attr, index) => {
+        selectedAttributes.forEach((attr, index) => {
             const yAxisId = `y${index + 1}`;
             const axisPosition = index % 2 === 0 ? 'left' : 'right';
 
-            // Add dataset
             datasets.push({
                 label: attr,
                 data: data.map(d => d[attr]),
@@ -120,7 +118,6 @@ async function loadChart(testId) {
                 tension: 0.3
             });
 
-            // Add axis config
             yAxes[yAxisId] = {
                 type: 'linear',
                 position: axisPosition,
@@ -148,13 +145,7 @@ async function loadChart(testId) {
                 plugins: {
                     title: {
                         display: true,
-                        text: 'Full Test Report Graph'
-                    },
-                    legend: {
-                        position: 'top',
-                        labels: {
-                            filter: (legendItem) => legendItem.datasetIndex < 5 // show only first few labels by default
-                        }
+                        text: 'Live Test Report Graph (Filtered)'
                     }
                 },
                 scales: yAxes
@@ -165,5 +156,3 @@ async function loadChart(testId) {
         alert("Failed to load chart.");
     }
 }
-
-
