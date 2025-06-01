@@ -140,6 +140,7 @@ async function loadChart(testId) {
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
                 stacked: false,
                 plugins: {
