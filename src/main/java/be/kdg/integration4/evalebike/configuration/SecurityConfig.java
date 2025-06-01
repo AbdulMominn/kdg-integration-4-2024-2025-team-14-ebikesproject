@@ -62,6 +62,7 @@ public class SecurityConfig {
                         // ADD OTHER ROLES OVER HERE LIKE SUPER_ADMIN, FOLLOW THE PATTERN ABOVE SO THAT /superadmin/**. hasRole("SUPERADMIN")
                         .requestMatchers("/superAdmin/**").hasRole("SUPERADMIN")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers("/api/testreports/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .logout(logout -> logout.
