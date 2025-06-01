@@ -118,6 +118,12 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
     @Query("SELECT AVG(tr.batteryCurrent) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findAverageBatteryCurrent(@Param("testReportId") int testReportId);
 
+    @Query("SELECT tr FROM TestReport tr WHERE tr.test.id = :testId ORDER BY tr.timestamp ASC")
+    List<TestReport> findAllByTestIdOrderByTimestampAsc(@Param("testId") int testId);
+
+
+
+
 
 
 

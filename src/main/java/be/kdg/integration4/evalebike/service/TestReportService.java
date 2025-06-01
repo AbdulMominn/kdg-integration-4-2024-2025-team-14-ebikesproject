@@ -192,5 +192,11 @@ public class TestReportService {
         return Math.round(capacity * 100.0) / 100.0;
     }
 
+    public List<TestReport> getReportsByTestId(int testId) {
+        return testReportRepository.findAllByTestIdOrderByTimestampAsc(testId);
+    }
+
+
+
 
 }
