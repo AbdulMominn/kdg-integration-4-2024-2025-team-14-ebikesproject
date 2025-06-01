@@ -116,17 +116,17 @@ INSERT INTO testbenchs (
 
 -- 5) TESTS  ←── now include the non-null uservehicle_id
 INSERT INTO tests (
-     test_id, testbench_id, uservehicle_id,
+     testbench_id, uservehicle_id,
      end_timestamp, start_timestamp,
      external_test_id, status, test_type
  ) VALUES
-       (1, 1, 1,
+       ( 1, 1,
         '2025-04-29 18:34:23.340629',
         '2025-04-29 18:33:37.864718',
         'f77b259e-012e-49e9-af04-311d8737cb6e',
         'COMPLETED','STRESS'
        ),
-       (2, 1, 1,
+       ( 1, 1,
         '2025-04-29 18:35:11.661314',
         '2025-04-29 18:33:40.773090',
         '767341c1-86c1-4a73-b607-209eb6a753ef',

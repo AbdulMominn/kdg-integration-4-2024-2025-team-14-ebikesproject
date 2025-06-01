@@ -73,8 +73,16 @@ $(document).ready(function () {
         }
     });
 
-    // Reload chart when checkboxes change
+    // Attribute checkbox change → update chart
     $('#attributeCheckboxes input[type="checkbox"]').on('change', function () {
+        const testId = $('#TestOptions').val();
+        if (testId) {
+            loadChart(testId);
+        }
+    });
+
+    // Normalized checkbox change → update chart
+    $('input[value="normalized"]').on('change', function () {
         const testId = $('#TestOptions').val();
         if (testId) {
             loadChart(testId);
@@ -82,9 +90,6 @@ $(document).ready(function () {
     });
 });
 
-// =============================
-// 📊 CHART FUNCTION
-// =============================
 async function loadChart(testId) {
     try {
         const response = await fetch(`/api/testreports/${testId}/chart`);
@@ -103,6 +108,9 @@ async function loadChart(testId) {
             selectedAttributes.push(cb.value);
         });
 
+        // Normalization check
+        const normalize = document.querySelector('input[value="normalized"]').checked;
+
         const datasets = [];
         const yAxes = {};
 
@@ -110,9 +118,17 @@ async function loadChart(testId) {
             const yAxisId = `y${index + 1}`;
             const axisPosition = index % 2 === 0 ? 'left' : 'right';
 
+            let values = data.map(d => d[attr]);
+
+            if (normalize) {
+                const min = Math.min(...values);
+                const max = Math.max(...values);
+                values = values.map(val => (max - min === 0) ? 0 : (val - min) / (max - min));
+            }
+
             datasets.push({
-                label: attr,
-                data: data.map(d => d[attr]),
+                label: normalize ? `${attr} (normalized)` : attr,
+                data: values,
                 yAxisID: yAxisId,
                 borderWidth: 2,
                 tension: 0.3
@@ -146,7 +162,7 @@ async function loadChart(testId) {
                 plugins: {
                     title: {
                         display: true,
-                        text: 'Live Test Report Graph (Filtered)'
+                        text: normalize ? 'Live Test Report Graph (Normalized)' : 'Live Test Report Graph (Filtered)'
                     }
                 },
                 scales: yAxes
