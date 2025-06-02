@@ -58,7 +58,7 @@ deploy:
   image: mcr.microsoft.com/azure-cli
   stage: deploy
   script:
-    - tdnf install -y zip lftp jq
+    - tdnf install -y zip jq
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:
