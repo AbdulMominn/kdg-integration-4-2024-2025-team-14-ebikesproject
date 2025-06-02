@@ -57,9 +57,7 @@ az webapp deploy \
   --type jar
 
 # Start the app again if it was running before
-if [[ "$SHOULD_RESTART" == true ]]; then
-  echo "Starting web app..."
-  az webapp start --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
-fi
+echo "Starting web app..."
+az webapp start --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
 
 echo "Deployment complete."
