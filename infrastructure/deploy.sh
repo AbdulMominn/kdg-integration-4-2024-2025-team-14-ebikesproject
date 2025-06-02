@@ -40,7 +40,7 @@ if [[ "$APP_STATE" == "Running" ]]; then
   echo "App is currently running — it will be restarted after deployment."
   echo "Stopping web app..."
   az webapp stop --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
-  sleep 30
+  sleep 40
 else
   echo "App is already stopped — will not restart after deployment."
 fi
