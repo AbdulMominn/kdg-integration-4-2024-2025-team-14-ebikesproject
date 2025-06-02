@@ -65,13 +65,6 @@ az webapp deploy \
 
 rm -f deploy.zip
 
-# Set startup command to run the JAR
-echo "Setting startup command..."
-az webapp config set \
-  --resource-group "$RESOURCE_GROUP" \
-  --name "$APP_NAME" \
-  --startup-file "java -Dserver.port=$PORT -jar /home/site/wwwroot/app.jar"
-
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
   echo "Starting web app..."
