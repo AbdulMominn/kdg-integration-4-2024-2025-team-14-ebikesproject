@@ -23,25 +23,6 @@ async function loadBikeDetails() {
         document.getElementById("statusMessage").textContent = `Error: ${error.message}`;
     }
 }
-
-document.addEventListener('DOMContentLoaded', function () {
-    const checkboxes = document.querySelectorAll('.form-check-input');
-    const activateBtn = document.getElementById("activateTestBtn");
-    const modalElement = document.getElementById('activationModal');
-    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
-
-    function validateChecklist() {
-        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
-        activateBtn.style.display = allChecked ? 'inline-block' : 'none';
-    }
-
-    checkboxes.forEach(cb => cb.addEventListener('change', validateChecklist));
-    activateBtn.addEventListener('click', () => modal.show());
-
-    document.getElementById("BikeOptions").addEventListener("change", loadBikeDetails);
-    document.getElementById("startTestForm").addEventListener('submit', startTest);
-});
-
 // Start test
 async function startTest(event) {
     event.preventDefault();
@@ -50,7 +31,6 @@ async function startTest(event) {
     startButton.disabled = true;
     startButton.innerHTML = 'Starting Test <span class="spinner-border spinner-border-sm"></span>';
 
-    const customerId = document.getElementById("CustomerOptions").value;
     const bikeId = document.getElementById("BikeOptions").value;
     const testBenchId = document.getElementById("TestBench").value;
 
@@ -162,11 +142,29 @@ async function downloadReport(testId) {
     }
 }
 
-
-$(document).ready(function () {
+document.addEventListener('DOMContentLoaded', function () {
     console.log("DOM loaded");
 
-    // Delegated event binding
+    const checkboxes = document.querySelectorAll('.form-check-input');
+    const activateBtn = document.getElementById("activateTestBtn");
+    const modalElement = document.getElementById('activationModal');
+    const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+
+
+    function validateChecklist() {
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        activateBtn.style.display = allChecked ? 'inline-block' : 'none';
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', validateChecklist));
+    activateBtn.addEventListener('click', () => modal.show());
+
+    document.getElementById("BikeOptions").addEventListener("change", loadBikeDetails);
+    document.getElementById("startTestForm").addEventListener('submit', startTest);
+
+
+    // Delegated event binding jQuery for dropdowns
     $(document).on('change', '#CustomerOptions', function () {
         console.log("Dropdown changed!");
         const customerId = $(this).val();
@@ -197,7 +195,10 @@ $(document).ready(function () {
             }
         });
     });
+
 });
+
+
 
 
 
