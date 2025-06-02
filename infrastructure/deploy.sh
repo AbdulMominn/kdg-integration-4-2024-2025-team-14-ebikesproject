@@ -50,14 +50,24 @@ else
   echo "App is already stopped — will not restart after deployment."
 fi
 
+echo "Deploying the jar"
 az webapp deploy \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
   --src-path "$JAR_FILE" \
   --type jar
 
+# Set startup command to run the JAR
+echo "Setting startup command..."
+az webapp config set \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$APP_NAME" \
+  --startup-file "java -Dserver.port=8080 -jar /home/site/wwwroot/app.jar"
+
 # Start the app again if it was running before
-echo "Starting web app..."
-az webapp start --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
+if [[ "$SHOULD_RESTART" == true ]]; then
+  echo "Starting web app..."
+  az webapp start --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
+fi
 
 echo "Deployment complete."
