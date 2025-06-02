@@ -62,7 +62,9 @@ echo "Setting startup command..."
 az webapp config set \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --startup-file "java -Dserver.port=8080 -jar /home/site/wwwroot/app.jar"
+  --startup-file "java -Dserver.port=8080 -jar /home/site/wwwroot/eVALeBike_Project-0.0.1-SNAPSHOT.jar"
+
+sleep 10
 
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
