@@ -50,20 +50,11 @@ else
   echo "App is already stopped — will not restart after deployment."
 fi
 
-# Prepare ZIP for deployment
-echo "Preparing ZIP..."
-cp "$JAR_FILE" app.jar
-zip -q deploy.zip app.jar
-rm app.jar
-
-# Deploy ZIP
-echo "Deploying ZIP to Azure Web App..."
 az webapp deploy \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --src-path deploy.zip
-
-rm -f deploy.zip
+  --src-path "$JAR_FILE" \
+  --type jar
 
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
