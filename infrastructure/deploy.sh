@@ -70,7 +70,7 @@ echo "Setting startup command..."
 az webapp config set \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --startup-file "java -jar /home/site/wwwroot/app.jar"
+  --startup-file "java -Dserver.port=$PORT -jar /home/site/wwwroot/app.jar"
 
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
@@ -79,4 +79,3 @@ if [[ "$SHOULD_RESTART" == true ]]; then
 fi
 
 echo "Deployment complete."
-#smth
