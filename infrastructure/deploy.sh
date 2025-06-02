@@ -6,13 +6,13 @@ set -e
 echo "Starting deployment..."
 
 RESOURCE_GROUP="$AZURE_RESOURCE_GROUP"
-APP_NAME="wa-integration4"
+APP_NAME=$AZURE_APP_NAME
 JAR_FILE=$(ls -t build/libs/*.jar | grep -v 'plain' | head -n 1)
 
-AZURE_SUBSCRIPTION_ID="9371c62c-a2ba-4406-85e4-a7caa57a6df3"
-AZURE_CLIENT_ID="a0bb2a8c-ea5c-4fbd-b0a2-30de1ccdc419"
-AZURE_CLIENT_SECRET="igA8Q~p4fQEe8j1aKZtywgWEr8cG1pjGTx_pac4G"
-AZURE_TENANT_ID="ed1fc57f-8a97-47e7-9de1-9302dfd786ae"
+AZURE_SUBSCRIPTION_ID="$AZURE_SUBSCRIPTION_ID"
+AZURE_CLIENT_ID="$AZURE_CLIENT_ID"
+AZURE_CLIENT_SECRET="$AZURE_CLIENT_SECRET"
+AZURE_TENANT_ID="$AZURE_TENANT_ID"
 
 if [ ! -f "$JAR_FILE" ]; then
   echo "Error: JAR file not found!"

@@ -4,10 +4,11 @@ variables:
   AZURE_APP_NAME: $AZURE_APP_NAME
   AZURE_DB_CONNECTION: $AZURE_DB_CONNECTION
   AZURE_RESOURCE_GROUP: $AZURE_RESOURCE_GROUP
-  AZURE_WEBAPP_FTP_HOST: $AZURE_WEBAPP_FTP_HOST
-  AZURE_WEBAPP_FTP_PASSWORD: $AZURE_WEBAPP_FTP_PASSWORD
-  AZURE_WEBAPP_FTP_USERNAME: $AZURE_WEBAPP_FTP_USERNAME
-  AZURE_WEBAPP_FTP_HOSTNAME: $AZURE_WEBAPP_FTP_HOSTNAME
+  AZURE_SUBSCRIPTION_ID: $AZURE_SUBSCRIPTION_ID
+  AZURE_CLIENT_ID: $AZURE_CLIENT_ID
+  AZURE_CLIENT_SECRET: $AZURE_CLIENT_SECRET
+  AZURE_TENANT_ID: $AZURE_TENANT_ID
+
 
 stages:
   - build
@@ -57,7 +58,7 @@ deploy:
   image: mcr.microsoft.com/azure-cli
   stage: deploy
   script:
-    - apk update && apk add lftp zip
+    - tdnf install -y zip lftp jq
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:
