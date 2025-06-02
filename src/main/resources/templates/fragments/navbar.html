@@ -176,11 +176,11 @@
                    data-bs-toggle="tooltip" title="TestBench-Users">
                     <h2 class="bi bi-person-lines-fill"></h2>
                 </a>
-                <a href="/superadmin" sec:authorize="hasRole('ROLE_ADMINISTRATOR')"
+                <a href="/superAdmin/employees" sec:authorize="hasRole('ROLE_SUPERADMIN')"
                    class="nav-link py-3 text-white"
-                   th:classappend="${currentUri == '/admin/testbenchusers'} ? 'active' : ''"
+                   th:classappend="${currentUri == '/superAdmin/employees'} ? 'active' : ''"
                    data-bs-toggle="tooltip" title="TestBench-Users">
-                    <h2 class="bi bi-person-lines-fill"></h2>
+                    <h2 class="bi bi-person-badge"></h2>
                 </a>
             </li>
             <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_TECHNICIAN')">
@@ -207,7 +207,7 @@
                     <h2 class="bi bi-link"></h2>
                 </a>
             </li>
-            <li class="nav-item pb-3">
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/testCheckPage" sec:authorize="hasRole('ROLE_TECHNICIAN')"
                    class="nav-link py-3 text-white"
                    th:classappend="${currentUri == '/technician/testCheckPage'} ? 'active' : ''"
@@ -223,6 +223,48 @@
                     <h2 class="bi bi-graph-up"></h2>
                 </a>
             </li>
+
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/superAdmin/customers"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/superAdmin/customers'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Bikes">
+                    <h2 class="bi bi-person-heart"></h2>
+                </a>
+            </li>
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/superAdmin/vehicles"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/superAdmin/vehicles'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Bikes">
+                    <h2 class="bi bi-bicycle"></h2>
+                </a>
+            </li>
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/superAdmin/testBenches"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/superAdmin/testBenches'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Bikes">
+                    <h2 class="bi bi-cpu"></h2>
+                </a>
+            </li>
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/superAdmin/tests"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/superAdmin/tests'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Bikes">
+                    <h2 class="bi bi-journal-check"></h2>
+                </a>
+            </li>
+            <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_SUPERADMIN')">
+                <a href="/superAdmin/logs"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/superAdmin/logs'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="Bikes">
+                    <h2 class="bi bi-file-earmark-text"></h2>
+                </a>
+            </li>
+
         </ul>
 
         <div class="dropdown border-top">
