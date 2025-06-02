@@ -176,6 +176,12 @@
                    data-bs-toggle="tooltip" title="TestBench-Users">
                     <h2 class="bi bi-person-lines-fill"></h2>
                 </a>
+                <a href="/superadmin" sec:authorize="hasRole('ROLE_ADMINISTRATOR')"
+                   class="nav-link py-3 text-white"
+                   th:classappend="${currentUri == '/admin/testbenchusers'} ? 'active' : ''"
+                   data-bs-toggle="tooltip" title="TestBench-Users">
+                    <h2 class="bi bi-person-lines-fill"></h2>
+                </a>
             </li>
             <li class="nav-item pb-3" sec:authorize="hasRole('ROLE_TECHNICIAN')">
                 <a href="/technician/registerBike"

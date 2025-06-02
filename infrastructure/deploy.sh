@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# exit immediately if any command fails.
 set -e
 
 echo "Starting deployment..."
@@ -46,6 +45,7 @@ if [[ "$APP_STATE" == "Running" ]]; then
   echo "App is currently running — it will be restarted after deployment."
   echo "Stopping web app..."
   az webapp stop --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
+  wait 10
 else
   echo "App is already stopped — will not restart after deployment."
 fi
@@ -56,16 +56,12 @@ cp "$JAR_FILE" app.jar
 zip -q deploy.zip app.jar
 rm app.jar
 
-# Stop the web app
-echo "Stopping web app..."
-az webapp stop --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
-
 # Deploy ZIP
 echo "Deploying ZIP to Azure Web App..."
-az webapp deployment source config-zip \
+az webapp deploy \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --src deploy.zip
+  --src-path deploy.zip
 
 rm -f deploy.zip
 
@@ -74,7 +70,7 @@ echo "Setting startup command..."
 az webapp config set \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --startup-file "java -jar app.jar"
+  --startup-command "java -jar /home/site/wwwroot/app.jar"
 
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
