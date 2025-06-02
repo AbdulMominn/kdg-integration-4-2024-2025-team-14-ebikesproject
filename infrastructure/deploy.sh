@@ -50,28 +50,24 @@ else
   echo "App is already stopped — will not restart after deployment."
 fi
 
-# Prepare ZIP for deployment
-echo "Preparing ZIP..."
-cp "$JAR_FILE" app.jar
-zip -q deploy.zip app.jar
-rm app.jar
+###
 
-# Deploy ZIP
-echo "Deploying ZIP to Azure Web App..."
-az webapp deploy \
-  --resource-group "$RESOURCE_GROUP" \
-  --name "$APP_NAME" \
-  --src-path deploy.zip\
-  --no-wait
+echo "Setting up FTPS connection details..."
 
-rm -f deploy.zip
+FTP_USER='wa-integration4\$wa-integration4'
+###"$AZURE_WEBAPP_FTP_USERNAME\\\$$AZURE_WEBAPP_FTP_HOSTNAME"
+FTP_HOST="ftps://waws-prod-db3-141.ftp.azurewebsites.windows.net/site/wwwroot"
+FTP_PASS="rNnkw5GHCdvS8lBPRo86hD3ao97W4ucoxASJTSnvcYCwpYGkzDftSLr6bsB3"
 
-# Set startup command to run the JAR
-echo "Setting startup command..."
-az webapp config set \
-  --resource-group "$RESOURCE_GROUP" \
-  --name "$APP_NAME" \
-  --startup-file "java -jar /home/site/wwwroot/app.jar"
+echo "Checking FTPS"
+lftp -u $FTP_USER,$FTP_PASS -e "ls" $FTP_HOST || { echo "Error: FTPS connection failed!"; exit 1; }
+
+echo "Uploading application JAR to Azure Web App via FTP..."
+# Use lftp to upload the JAR file to Azure Web App
+lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $FTP_HOST || { echo "Error: File upload failed!"; exit 1; }
+
+echo "FTPS complete."
+###
 
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
