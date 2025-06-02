@@ -79,3 +79,4 @@ if [[ "$SHOULD_RESTART" == true ]]; then
 fi
 
 echo "Deployment complete."
+#smth
