@@ -47,6 +47,7 @@ VALUES
     ('Brand7', 'Model7', 'SCOOTER', 'Electric', 'SMALL', 'Shimano', 500, 4, 320, 270, 55, 2024, 320),
     ('Brand8', 'Model8', 'EBIKE', 'Electric', 'LARGE', 'Buniya', 500, 4, 320, 270, 55, 2024, 380);
 
+-- For Azure DB use SELECT TOP 1 ... instead of SELECT ... LIMIT 1
 INSERT INTO uservehicles (user_id, vehicle_id, chassis_number, mileage)
 VALUES
     (
@@ -97,6 +98,8 @@ VALUES
 -- add more mappings as needed, just keep IDs unique
 
 -- 4) TESTBENCHES  ←── define each PK exactly once
+-- For Azure DB:
+--SET IDENTITY_INSERT testbenchs ON;
 INSERT INTO testbenchs (
     testbench_id, user_id, location, status
 ) VALUES
@@ -111,6 +114,7 @@ INSERT INTO testbenchs (
       (8000, NULL,   'Dresden',   'PENDING'),
       (9000, NULL,   'Nuremberg', 'PENDING'),
       (10000,NULL,   'Bremen',    'PENDING');
+--SET IDENTITY_INSERT testbenchs OFF;
 
 -- 5) TESTS  ←── now include the non-null uservehicle_id
 INSERT INTO tests (
