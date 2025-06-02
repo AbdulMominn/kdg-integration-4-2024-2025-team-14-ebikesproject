@@ -40,7 +40,7 @@ if [[ "$APP_STATE" == "Running" ]]; then
   echo "App is currently running — it will be restarted after deployment."
   echo "Stopping web app..."
   az webapp stop --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
-  sleep 10
+  sleep 30
 else
   echo "App is already stopped — will not restart after deployment."
 fi
@@ -60,6 +60,7 @@ lftp -u "$FTP_USER","$FTP_PASS" -e "cd /site/wwwroot; put $JAR_FILE; quit" "$FTP
 
 echo "FTPS complete."
 
+sleep 10
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
   echo "Starting web app..."
