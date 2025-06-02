@@ -45,6 +45,9 @@ else
   echo "App is already stopped — will not restart after deployment."
 fi
 
+APP_STATE="$(az webapp show --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" --query "state" -o tsv)"
+echo "$APP_STATE"
+
 ### FTPS
 
 echo "Setting up FTPS connection details..."
