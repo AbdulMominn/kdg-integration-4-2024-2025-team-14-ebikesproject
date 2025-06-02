@@ -74,13 +74,12 @@ public class VehicleService {
     @Transactional
     public void delete(int id) {
         if (vehicleRepository.existsById(id)) {
-            vehicleRepository.deleteById(id);
-
             logService.save(new Log("VehicleService.class",
-                    "Saved the Vehicle with id " + id + " and model " + findById(id).getModel(),
+                    "Deleted the Vehicle with id " + id + " and model " + findById(id).getModel(),
                     LocalDateTime.now(), LogSeverity.INFO, LogType.INFO,
                     userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
 
+            vehicleRepository.deleteById(id);
         } else {
             throw new RuntimeException("Vehicle not found with id " + id);
         }
@@ -156,8 +155,6 @@ public class VehicleService {
 
         return bikeDTO;
     }
-
-
 
 
 

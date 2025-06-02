@@ -30,7 +30,7 @@
 <header th:fragment="navbar">
 
     <!-- Sidebar (Visible on LARGE Screens) -->
-    <div class="navbar d-none d-md-flex flex-column flex-shrink-0 p-3 text-white bg-black rounded-end-5" style="width: 280px ; height: 100vh">
+    <div class="navbar-lucy d-none d-md-flex flex-column flex-shrink-0 p-3 text-white bg-black rounded-end-5" style="width: 280px ; height: 100vh">
         <a class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_TECHNICIAN')" href="/technician/home"> <h4 class="logo_sidebar">EVALeBike</h4></a>
         <a class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_ADMINISTRATOR')"  href="/admin/dashboard"> <h4 class="logo_sidebar">EVALeBike</h4></a>
         <a class="link-underline-opacity-0 link-light" sec:authorize="hasRole('ROLE_SUPERADMIN')"  href="/superAdmin/dashboard"> <h4 class="logo_sidebar">EVALeBike</h4></a>
@@ -136,7 +136,7 @@
 
 
     <!-- Compact Sidebar (Visible on small screens) -->
-    <div class="navbar d-flex d-md-none flex-column flex-shrink-0 bg-black text-center" style="width: 4.5rem; height: 100vh;">
+    <div class="navbar-lucy d-flex d-md-none flex-column flex-shrink-0 bg-black text-center" style="width: 4.5rem; height: 100vh;">
         <a href="/technician/home" class="d-block p-3 link-dark text-decoration-none" data-bs-toggle="tooltip" data-bs-placement="right" title="Icon-only">
            <strong style="color: #74b116; font-size: x-large" sec:authorize="hasRole('ROLE_TECHNICIAN')">EB</strong>
             <strong style="color: #1c2c59;  font-size: x-large" sec:authorize="hasRole('ROLE_ADMINISTRATOR')">EB</strong>

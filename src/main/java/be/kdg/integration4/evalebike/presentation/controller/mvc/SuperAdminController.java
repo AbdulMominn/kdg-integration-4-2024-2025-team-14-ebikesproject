@@ -210,21 +210,17 @@ public class SuperAdminController {
         return "superAdmin/logs";
     }
 
-    @GetMapping("/notifications")
-    public String viewNotifications(Model model) {
-        List<Log> criticalOrErrorLogs = logService.getBySeverity(List.of(LogSeverity.CRITICAL));
-        criticalOrErrorLogs.addAll(logService.getByType(List.of(LogType.REQUEST)));
-        model.addAttribute("logs", criticalOrErrorLogs);
-        return "superAdmin/notifications";
-    }
-
     @GetMapping("/users/{id}")
     public String showUser(@PathVariable int id,
                            @RequestParam(required = false) String origin,
                            Model model){
         User user = userService.findById(id);
+        List<TestBench> testBenches = testBenchService.findAllByUserEmpty();
+        List<Vehicle> vehicles = vehicleService.findAllVehicles();
         model.addAttribute("user", user);
         model.addAttribute("origin", origin);
+        model.addAttribute("availableVehicles", vehicles);
+        model.addAttribute("availableTestBenches", testBenches);
         return "superAdmin/userDetails";
     }
 
@@ -284,6 +280,8 @@ public class SuperAdminController {
         existingUser.setPhoneNumber(user.getPhoneNumber());
         existingUser.setAddress(user.getAddress());
         existingUser.setRole(user.getRole());
+        existingUser.setTestBenches(user.getTestBenches());
+        existingUser.setUserVehicles(user.getUserVehicles());
 
         // Only update password if a new one is provided
         if (!newPassword.isEmpty()) {

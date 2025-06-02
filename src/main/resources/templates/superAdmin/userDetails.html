@@ -62,7 +62,14 @@
         <div class="mb-3">
             <strong>Role:</strong>
             <span class="view-mode" th:text="*{role}"></span>
-            <select class="form-control edit-mode d-none" th:field="*{role}">
+
+            <!-- If user is SUPERADMIN: show readonly single option -->
+            <select class="form-control edit-mode d-none" th:field="*{role}" th:if="*{role.name()} == 'SUPERADMIN'">
+                <option th:value="'SUPERADMIN'" th:text="'SUPERADMIN'"></option>
+            </select>
+
+            <!-- Else show editable options -->
+            <select class="form-control edit-mode d-none" th:field="*{role}" th:unless="*{role.name()} == 'SUPERADMIN'">
                 <option th:value="'ADMINISTRATOR'" th:text="'ADMINISTRATOR'"></option>
                 <option th:value="'TECHNICIAN'" th:text="'TECHNICIAN'"></option>
             </select>
@@ -99,29 +106,28 @@
 
         <!-- Test Bench -->
         <div class="mb-3">
-            <strong>Test Bench:</strong>
-            <span th:if="${!(#lists.isEmpty(user.testBenches))}" class="view-mode">
+            <strong>Test Benches:</strong>
+
+            <!-- View Mode -->
+            <ul th:if="${!(#lists.isEmpty(user.testBenches))}" class="view-mode">
                 <li th:each="testBench : ${user.testBenches}">
                     <a th:href="@{'/superAdmin/testBenches/' + ${testBench.id}}" th:text="${testBench.location}"></a>
                 </li>
-            </span>
+            </ul>
             <span th:if="${#lists.isEmpty(user.testBenches)}" class="view-mode">No Test Bench Assigned</span>
         </div>
 
         <!-- User Vehicles -->
         <div class="mb-3">
             <strong>Vehicles:</strong>
+
+            <!-- View Mode -->
             <ul th:if="${!(#lists.isEmpty(user.userVehicles))}" class="view-mode">
                 <li th:each="userVeh : ${user.userVehicles}">
                     <a th:href="@{'/superAdmin/vehicles/' + ${userVeh.vehicle.id}}" th:text="${userVeh.vehicle.model}"></a>
                 </li>
             </ul>
             <span th:if="${#lists.isEmpty(user.userVehicles)}" class="view-mode">No Vehicles Assigned</span>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="mt-4 text-center edit-mode d-none">
-            <button type="submit" class="btn btn-success">Save Changes</button>
         </div>
     </form>
 

@@ -72,7 +72,6 @@ public class TestBenchService {
                 LogSeverity.INFO, LogType.INFO,
                 userService.getCurrentUser() != null ? userService.getCurrentUser().getEmail() : null));
 
-
         testBenchRepository.deleteTestBenchById(id);
     }
 
@@ -124,5 +123,29 @@ public class TestBenchService {
     public List<TestBench> getTestBenchesByUserId(int id ) {
         return testBenchRepository.findTestBenchByUser_Id(id);
     }
+
+    @Transactional
+    public List<TestBench> findAllByUserEmpty(){
+        List<TestBench> testBenches = testBenchRepository.findAllByUserIsNull();
+
+        testBenches.forEach( t -> {
+            t.getTest().size();
+            if (t.getUser() != null) {
+                t.getUser().getName();
+            }
+            if (t.getTest() != null) {
+                t.getTest().forEach(te -> {
+                    te.getId();
+                    if (te.getUserVehicle() != null) {
+                        te.getUserVehicle().getId();
+                        te.getUserVehicle().getVehicle().getModel();
+                    }
+                });
+            }
+        });
+
+        return testBenches;
+    }
+
 }
 

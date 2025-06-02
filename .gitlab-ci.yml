@@ -54,9 +54,10 @@ test:
     when: always
 
 deploy:
+  image: mcr.microsoft.com/azure-cli
   stage: deploy
   script:
-    - apt-get update && apt-get install -y lftp curl jq
+    - apt-get update && apt-get install -y lftp zip
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:

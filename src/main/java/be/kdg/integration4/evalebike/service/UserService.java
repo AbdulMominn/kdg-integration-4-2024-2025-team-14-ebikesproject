@@ -90,13 +90,12 @@ public class UserService {
     @Transactional
     public void deleteUser(int id) {
         if (userRepository.existsById(id)) {
-            userRepository.deleteById(id);
-
             logService.save(new Log("UserService.class",
                     "Deleted the user: " + findById(id).getName(), LocalDateTime.now(),
                     LogSeverity.INFO, LogType.INFO,
                     getCurrentUser() != null ? getCurrentUser().getEmail() : null));
 
+            userRepository.deleteById(id);
         } else {
             throw new RuntimeException("User not found with id " + id);
         }

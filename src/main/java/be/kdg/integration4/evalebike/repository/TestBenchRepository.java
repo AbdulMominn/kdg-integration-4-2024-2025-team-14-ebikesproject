@@ -42,4 +42,6 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Integer> {
             Integer userId,
             Integer testId
     );
+
+    List<TestBench> findAllByUserIsNull();
 }

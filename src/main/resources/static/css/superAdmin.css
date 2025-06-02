@@ -13,13 +13,13 @@ body {
     color: lightgray !important;
 }
 
-.navbar{
+.navbar-lucy{
     position: fixed;
     z-index: 1040;
 }
 
 @media (max-width: 768px) {
-    .navbar {
+    .navbar-lucy {
         position: fixed;
         z-index: 1040;
     }

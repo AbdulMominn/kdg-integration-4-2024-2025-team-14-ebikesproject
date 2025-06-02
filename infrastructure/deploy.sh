@@ -5,67 +5,81 @@ set -e
 
 echo "Starting deployment..."
 
-APP_NAME="eVALeBike_Project"
+RESOURCE_GROUP="$AZURE_RESOURCE_GROUP"
+APP_NAME="wa-integration4"
 JAR_FILE=$(ls -t build/libs/*.jar | grep -v 'plain' | head -n 1)
+
+AZURE_SUBSCRIPTION_ID="9371c62c-a2ba-4406-85e4-a7caa57a6df3"
+AZURE_CLIENT_ID="a0bb2a8c-ea5c-4fbd-b0a2-30de1ccdc419"
+AZURE_CLIENT_SECRET="igA8Q~p4fQEe8j1aKZtywgWEr8cG1pjGTx_pac4G"
+AZURE_TENANT_ID="ed1fc57f-8a97-47e7-9de1-9302dfd786ae"
 
 if [ ! -f "$JAR_FILE" ]; then
   echo "Error: JAR file not found!"
   exit 1
 fi
 
+# Login to Azure using service principal
+echo "Logging into Azure..."
+az login --service-principal \
+  --username "$AZURE_CLIENT_ID" \
+  --password "$AZURE_CLIENT_SECRET" \
+  --tenant "$AZURE_TENANT_ID" \
+  > /dev/null
 
-FTP_USER="$AZURE_WEBAPP_FTP_USERNAME"
-FTP_PASS="$AZURE_WEBAPP_FTP_PASSWORD"
-KUDU_HOST="wa-integration4-gsf5geeha4fkgag6.scm.northeurope-01.azurewebsites.net"
+az account set --subscription "$AZURE_SUBSCRIPTION_ID"
 
-echo "Using Kudu host: $KUDU_HOST"
-echo "Using FTP host: $AZURE_WEBAPP_FTP_HOST"
+# Confirm Azure CLI is logged in
+if ! az account show &> /dev/null; then
+  echo "Error: Not logged in to Azure CLI."
+  exit 1
+fi
 
-STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status" || true)
-if echo "$STATUS_JSON" | jq empty > /dev/null 2>&1; then
-  echo "DEBUG: Raw JSON from Kudu:"
-  echo "$STATUS_JSON" | jq .
-  STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
-  RUN=true
-  echo "JSON is valid: $STATUS , starting deployment."
+# Check current state of the app
+echo "Checking current app state..."
+APP_STATE=$(az webapp show --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" --query "state" -o tsv)
+echo "Current app state: $APP_STATE"
+
+SHOULD_RESTART=false
+if [[ "$APP_STATE" == "Running" ]]; then
+  SHOULD_RESTART=true
+  echo "App is currently running — it will be restarted after deployment."
+  echo "Stopping web app..."
+  az webapp stop --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
 else
-  echo "Error: Received non-JSON from Kudu API, which means the Web App is probably stopped."
-  echo "$STATUS_JSON"
-  RUN=false
+  echo "App is already stopped — will not restart after deployment."
 fi
 
-if [[ "$RUN" == true && "$STATUS" != "Stopped" ]]; then
-  # Stop the app via Kudu API
-  echo "Stopping the app..."
-  curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/off"
+# Prepare ZIP for deployment
+echo "Preparing ZIP..."
+cp "$JAR_FILE" app.jar
+zip -q deploy.zip app.jar
+rm app.jar
 
-  # Wait a few seconds for app to stop
-  for i in {1..10}; do
-    STATUS_JSON=$(curl -s -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/status")
-    if echo "$STATUS_JSON" | jq empty > /dev/null 2>&1; then
-      STATUS=$(echo "$STATUS_JSON" | jq -r '.processState')
-    else
-      echo "Error: Received non-JSON from Kudu API:"
-      echo "$STATUS_JSON"
-      exit 1
-    fi
+# Stop the web app
+echo "Stopping web app..."
+az webapp stop --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
 
-    echo "App status: $STATUS"
-    if [[ "$STATUS" == "Stopped" ]]; then
-      break
-    fi
-    sleep 3
-  done
-fi
+# Deploy ZIP
+echo "Deploying ZIP to Azure Web App..."
+az webapp deployment source config-zip \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$APP_NAME" \
+  --src deploy.zip
 
-# Upload the JAR via lftp
-echo "Uploading application JAR to Azure Web App via FTP..."
-lftp -u $FTP_USER,$FTP_PASS -e "cd /site/wwwroot; put $JAR_FILE; quit" $AZURE_WEBAPP_FTP_HOST || { echo "Error: Upload failed!"; exit 1; }
+rm -f deploy.zip
 
-if [[ "$RUN" == true ]]; then
-  # Start the app via Kudu API
-  echo "Starting the app..."
-  curl -X POST -u "$FTP_USER:$FTP_PASS" "https://$KUDU_HOST/api/app/on"
+# Set startup command to run the JAR
+echo "Setting startup command..."
+az webapp config set \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$APP_NAME" \
+  --startup-file "java -jar app.jar"
+
+# Start the app again if it was running before
+if [[ "$SHOULD_RESTART" == true ]]; then
+  echo "Starting web app..."
+  az webapp start --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
 fi
 
 echo "Deployment complete."
