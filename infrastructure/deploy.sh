@@ -61,7 +61,8 @@ echo "Deploying ZIP to Azure Web App..."
 az webapp deploy \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --src-path deploy.zip
+  --src-path deploy.zip\
+  --no-wait
 
 rm -f deploy.zip
 
