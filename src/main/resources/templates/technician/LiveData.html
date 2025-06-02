@@ -12,8 +12,6 @@
     <script th:src="@{'https://cdn.jsdelivr.net/npm/chart.js'}"></script>
     <script th:src="@{'https://cdn.jsdelivr.net/npm/chartjs-chart-boxplot@0.1.0/dist/chartjs-chart-boxplot.min.js'}"></script>
     <script type="module" src="/js/techGraphs.js"></script>
-
-
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <!-- Bootstrap CSS -->
     <!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
@@ -74,13 +72,13 @@
                 <canvas id="chartCanvas" style="width: 100%; height: 100%;" ></canvas>
             </div>
             <div class="d-flex flex-wrap gap-3 my-3" id="attributeCheckboxes">
-                <label><input type="checkbox" value="enginePowerWatt" checked> Engine Power (W)</label>
-                <label><input type="checkbox" value="wheelPowerWatt" checked> Wheel Power (W)</label>
+                <label><input type="checkbox" value="enginePowerWatt" > Engine Power (W)</label>
+                <label><input type="checkbox" value="wheelPowerWatt" > Wheel Power (W)</label>
                 <label><input type="checkbox" value="batteryCapacity"> Battery Capacity</label>
                 <label><input type="checkbox" value="batteryCurrent"> Battery Current</label>
-                <label><input type="checkbox" value="batteryVoltage"> Battery Voltage</label>
+                <label><input type="checkbox" value="batteryVoltage" checked> Battery Voltage</label>
                 <label><input type="checkbox" value="batteryTemperatureCelsius"> Battery Temp (°C)</label>
-                <label><input type="checkbox" value="bikeWheelSpeedKmh"> Wheel Speed (km/h)</label>
+                <label><input type="checkbox" value="bikeWheelSpeedKmh" checked> Wheel Speed (km/h)</label>
                 <label><input type="checkbox" value="cadanceRpm"> Cadence (RPM)</label>
                 <label><input type="checkbox" value="engineRpm"> Engine RPM</label>
                 <label><input type="checkbox" value="horizontalInclination"> Horizontal Inclination</label>

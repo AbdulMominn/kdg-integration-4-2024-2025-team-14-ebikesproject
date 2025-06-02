@@ -140,7 +140,7 @@ label{
     border-radius: 40px;
     background-color: rgba(0, 0, 0, 0.8); /* Black with 50% opacity */
     padding: 20px;
-    border: #5f8c12 3px dashed;
+    border: #5f8c12 1px solid;
     transition: transform 1s ease;
 }
 .GraphItem:hover{
