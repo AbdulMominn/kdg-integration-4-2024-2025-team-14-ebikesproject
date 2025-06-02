@@ -50,21 +50,27 @@ else
   echo "App is already stopped — will not restart after deployment."
 fi
 
-echo "Deploying the jar"
+# Prepare ZIP for deployment
+echo "Preparing ZIP..."
+cp "$JAR_FILE" app.jar
+zip -q deploy.zip app.jar
+rm app.jar
+
+# Deploy ZIP
+echo "Deploying ZIP to Azure Web App..."
 az webapp deploy \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --src-path "$JAR_FILE" \
-  --type jar
+  --src-path deploy.zip
+
+rm -f deploy.zip
 
 # Set startup command to run the JAR
 echo "Setting startup command..."
 az webapp config set \
   --resource-group "$RESOURCE_GROUP" \
   --name "$APP_NAME" \
-  --startup-file "java -Dserver.port=8080 -jar /home/site/wwwroot/eVALeBike_Project-0.0.1-SNAPSHOT.jar"
-
-sleep 10
+  --startup-file "java -jar /home/site/wwwroot/app.jar"
 
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
