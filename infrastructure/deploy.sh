@@ -56,7 +56,7 @@ echo "Setting up FTPS connection details..."
 
 FTP_USER='wa-integration4\$wa-integration4'
 ###"$AZURE_WEBAPP_FTP_USERNAME\\\$$AZURE_WEBAPP_FTP_HOSTNAME"
-FTP_HOST="ftps://waws-prod-db3-141.ftp.azurewebsites.windows.net/site/wwwroot"
+FTP_HOST="waws-prod-db3-141.ftp.azurewebsites.windows.net"
 FTP_PASS="rNnkw5GHCdvS8lBPRo86hD3ao97W4ucoxASJTSnvcYCwpYGkzDftSLr6bsB3"
 
 echo "Checking FTPS"

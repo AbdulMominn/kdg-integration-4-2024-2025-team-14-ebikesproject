@@ -55,10 +55,13 @@ test:
     when: always
 
 deploy:
-  image: mcr.microsoft.com/azure-cli
+  image: debian:bullseye
   stage: deploy
+  before_script:
+    - apt-get update && apt-get install -y curl lftp jq unzip
+    # Install Azure CLI
+    - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
   script:
-    - tdnf install -y zip jq
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:
