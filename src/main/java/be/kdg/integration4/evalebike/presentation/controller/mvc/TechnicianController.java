@@ -257,7 +257,7 @@ public class TechnicianController {
         model.addAttribute("bikes", userVehicles);
         model.addAttribute("testTypes", TestType.values());
         model.addAttribute("activationData", new TestActivationViewModel());
-        model.addAttribute("TestBenches", testBench );
+        model.addAttribute("TestBenches", testBench);
         model.addAttribute("currentUri", request.getRequestURI());
         logger.debug("Attributes loaded: {}", model);
         return "technician/testCheckPage";

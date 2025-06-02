@@ -106,11 +106,10 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
                 SELECT t FROM Test t
                 JOIN t.testReports tr
                 JOIN t.userVehicle uv
-                JOIN uv.vehicle v
-                WHERE v.id = :vehicleId
+                WHERE uv.id = :userVehicleId
             
             """)
-    List<Test> findTestsAndReportsByVehicleId(@Param("vehicleId") int vehicleId);
+    List<Test> findTestsAndReportsByUserVehicleId(@Param("userVehicleId") int userVehicleId);
 
     @Query("SELECT AVG(tr.batteryVoltage) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findAverageBatteryVoltage(@Param("testReportId") int testReportId);

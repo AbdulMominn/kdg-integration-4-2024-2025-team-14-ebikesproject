@@ -48,7 +48,7 @@ public class TestService {
     }
 
     @Transactional
-    public TestDto startTest(int userVehicleId, StartTestDto startTestDto) {
+    public TestDto startTest(int userVehicleId, StartTestDto startTestDto, int testBenchId) {
         // Fetch UserVehicle based on the provided userVehicleId
         UserVehicle userVehicle = userVehicleRepository.findById(userVehicleId);
         if (userVehicle == null) {
@@ -74,7 +74,7 @@ public class TestService {
         }
 
         // Fetch the test bench for the technician
-         TestBench testBench = testBenchRepository.findByUser_Id(technician.getId());
+         TestBench testBench = testBenchRepository.findTestBenchById(testBenchId);
         if (testBench == null) {
             throw new RuntimeException("Test bench not found for technician with ID: " + technician.getId());
         }

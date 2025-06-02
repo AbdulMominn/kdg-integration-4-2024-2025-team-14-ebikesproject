@@ -100,10 +100,8 @@ VALUES
 INSERT INTO testbenchs (
     testbench_id, user_id, location, status
 ) VALUES
-      -- Huzaifa’s
-      (1,    2,      'Berlin',    'PENDING'),
       -- your large city list
-      (1000, 3,      'Berlin',    'PENDING'),
+      (1000, Null,      'Berlin',    'PENDING'),
       (2000, NULL,   'Munich',    'PENDING'),
       (3000, NULL,   'Hamburg',   'PENDING'),
       (4000, NULL,   'Cologne',   'PENDING'),

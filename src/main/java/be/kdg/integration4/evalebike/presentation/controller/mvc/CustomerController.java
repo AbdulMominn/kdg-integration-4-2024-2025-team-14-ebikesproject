@@ -50,12 +50,12 @@ public class CustomerController {
     @GetMapping("report/{id}")
     public String report(@PathVariable int id, Model model) {
         System.out.println("id: " + id);
-        UserVehicle userVehicle = userVehicleService.findByVehicleId(id);
+        UserVehicle userVehicle = userVehicleService.findById(id);
         Vehicle vehicle = userVehicle.getVehicle();
         System.out.println("id: " + id);
         model.addAttribute("vehicle", userVehicle.getVehicle());
         model.addAttribute("userVehicle", userVehicle);
-        List<Test> tests = testReportRepository.findTestsAndReportsByVehicleId(id);
+        List<Test> tests = testReportRepository.findTestsAndReportsByUserVehicleId(id);
         System.out.println( "total tests "+tests.size());
 
         List<TestMetricsDTO> testMetricsList = new ArrayList<>();
@@ -121,9 +121,9 @@ public class CustomerController {
 
     @GetMapping("report/comparison/{id}")
     public String comparisonReport(@PathVariable int id, Model model) {
-        UserVehicle userVehicle = userVehicleService.findByVehicleId(id);
+        UserVehicle userVehicle = userVehicleService.findById(id);
         Vehicle vehicle = userVehicle.getVehicle();
-        List<Test> tests = testReportRepository.findTestsAndReportsByVehicleId(id);
+        List<Test> tests = testReportRepository.findTestsAndReportsByUserVehicleId(id);
 
         List<TestMetricsDTO> testMetricsList = new ArrayList<>();
 

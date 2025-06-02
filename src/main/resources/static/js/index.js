@@ -52,6 +52,7 @@ async function startTest(event) {
 
     const customerId = document.getElementById("CustomerOptions").value;
     const bikeId = document.getElementById("BikeOptions").value;
+    const testBenchId = document.getElementById("TestBench").value;
 
     const formData = {
         type: document.getElementById("TestType").value,
@@ -63,7 +64,7 @@ async function startTest(event) {
     };
 
     try {
-        const response = await fetch(`/api/test?userVehicleId=${bikeId}`, {
+        const response = await fetch(`/api/test?userVehicleId=${bikeId}&testBenchId=${testBenchId}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

@@ -54,8 +54,9 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
+
                         .requestMatchers("/Login", "/Signup", "/webjars/**", "/css/**", "/js/**", "/set-password", "/set-password/**" ).permitAll()
-                        .requestMatchers("/public/**", "/webjars/**", "/css/**", "/js/**").permitAll() /// Public Access page anyone can access this page
+                        .requestMatchers("/public/**", "/webjars/**", "/css/**", "/js/**", "/qr/**").permitAll() /// Public Access page anyone can access this page
 //                        .requestMatchers("/qr/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMINISTRATOR")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
@@ -64,6 +65,7 @@ public class SecurityConfig {
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
                         .requestMatchers("/api/testreports/**").permitAll()
                         .anyRequest().authenticated()
+
                 )
                 .logout(logout -> logout.
                         logoutUrl("/logout")
