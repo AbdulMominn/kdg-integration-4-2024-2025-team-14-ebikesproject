@@ -62,7 +62,8 @@ public class SecurityConfig {
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
                         // ADD OTHER ROLES OVER HERE LIKE SUPER_ADMIN, FOLLOW THE PATTERN ABOVE SO THAT /superadmin/**. hasRole("SUPERADMIN")
                         .requestMatchers("/superAdmin/**").hasRole("SUPERADMIN")
-                        .requestMatchers("/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers("/customer/customerDashboard").hasRole("CUSTOMER")
+                                .requestMatchers("/customer/report/**" , "/customer/report/comparison/**").permitAll()
                         .requestMatchers("/api/testreports/**").permitAll()
                         .anyRequest().authenticated()
 

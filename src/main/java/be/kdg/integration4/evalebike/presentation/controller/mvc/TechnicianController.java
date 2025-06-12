@@ -142,7 +142,7 @@ public class TechnicianController {
             logger.info("Customer registration successful for email: {}", email);
 
             // Send confirmation email with plain password
-            String link = "http://localhost:8080/set-password?token=" + token;
+            String link = "http://bikes-team14.duckdns.org/set-password?token=" + token;
 
             String emailBody = """
 <html>

@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
 
     <meta charset="UTF-8">
@@ -89,7 +89,7 @@
     </table>
 
     <!-- Report ID -->
-    <section class="pt-3" th:each="test, iterStat : ${tests}" style="page-break-after: always;">
+    <section sec:authorize="hasRole('ROLE_CUSTOMER')" class="pt-3" th:each="test, iterStat : ${tests}" style="page-break-after: always;">
         <div class="report-container">
             <!-- Report Header with Colored Bar -->
             <div class="report-header">
