@@ -23,10 +23,12 @@ public class UserService {
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
     private final LogService logService;
+    private final UserVehicleService userVehicleService;
 
-    public UserService(UserRepository userRepository, LogService logService) {
+    public UserService(UserRepository userRepository, LogService logService, UserVehicleService userVehicleService) {
         this.userRepository = userRepository;
         this.logService = logService;
+        this.userVehicleService = userVehicleService;
     }
 
     @Transactional

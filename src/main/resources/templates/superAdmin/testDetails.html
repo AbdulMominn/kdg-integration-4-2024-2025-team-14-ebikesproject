@@ -76,15 +76,8 @@
 
         <!-- Test Reports -->
         <div class="mb-3">
-            <strong>Test Reports:</strong>
-            <ul th:if="${!#lists.isEmpty(test.testReports)}">
-                <li th:each="report : ${test.testReports}">
-                    Report ID: <span th:text="${report.id}"></span>
-                    &nbsp;|&nbsp;
-                    <a th:href="@{'/superAdmin/tests/testReport/' + ${report.id}}">View</a>
-                </li>
-            </ul>
-            <span th:if="${#lists.isEmpty(test.testReports)}">No reports generated</span>
+            <strong>View Test Report:</strong>
+            <a th:href="@{'/superAdmin/tests/testReport/' + ${test.getUserVehicle().getId()}}">View Test Report</a>
         </div>
     </div>
 
