@@ -8,6 +8,10 @@ variables:
   AZURE_CLIENT_ID: $AZURE_CLIENT_ID
   AZURE_CLIENT_SECRET: $AZURE_CLIENT_SECRET
   AZURE_TENANT_ID: $AZURE_TENANT_ID
+  AZURE_WEBAPP_FTP_USERNAME: $AZURE_WEBAPP_FTP_USERNAME
+  AZURE_WEBAPP_FTP_HOSTNAME: $AZURE_WEBAPP_FTP_HOSTNAME
+  FTP_HOST: $FTP_HOST
+  FTP_PASS: $FTP_PASS
 
 
 stages:
@@ -55,10 +59,13 @@ test:
     when: always
 
 deploy:
-  image: mcr.microsoft.com/azure-cli
+  image: debian:bullseye
   stage: deploy
+  before_script:
+    - apt-get update && apt-get install -y curl lftp jq unzip
+    # Install Azure CLI
+    - curl -sL https://aka.ms/InstallAzureCLIDeb | bash
   script:
-    - tdnf install -y zip jq
     - chmod +x infrastructure/deploy.sh
     - ./infrastructure/deploy.sh
   only:

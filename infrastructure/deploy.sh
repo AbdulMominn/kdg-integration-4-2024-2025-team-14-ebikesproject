@@ -8,11 +8,6 @@ RESOURCE_GROUP="$AZURE_RESOURCE_GROUP"
 APP_NAME=$AZURE_APP_NAME
 JAR_FILE=$(ls -t build/libs/*.jar | grep -v 'plain' | head -n 1)
 
-AZURE_SUBSCRIPTION_ID="$AZURE_SUBSCRIPTION_ID"
-AZURE_CLIENT_ID="$AZURE_CLIENT_ID"
-AZURE_CLIENT_SECRET="$AZURE_CLIENT_SECRET"
-AZURE_TENANT_ID="$AZURE_TENANT_ID"
-
 if [ ! -f "$JAR_FILE" ]; then
   echo "Error: JAR file not found!"
   exit 1
@@ -45,33 +40,30 @@ if [[ "$APP_STATE" == "Running" ]]; then
   echo "App is currently running — it will be restarted after deployment."
   echo "Stopping web app..."
   az webapp stop --resource-group "$RESOURCE_GROUP" --name "$APP_NAME"
-  sleep 10
+  sleep 40
 else
   echo "App is already stopped — will not restart after deployment."
 fi
 
-# Prepare ZIP for deployment
-echo "Preparing ZIP..."
-cp "$JAR_FILE" app.jar
-zip -q deploy.zip app.jar
-rm app.jar
+APP_STATE="$(az webapp show --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" --query "state" -o tsv)"
+echo "$APP_STATE"
 
-# Deploy ZIP
-echo "Deploying ZIP to Azure Web App..."
-az webapp deploy \
-  --resource-group "$RESOURCE_GROUP" \
-  --name "$APP_NAME" \
-  --src-path deploy.zip
+### FTPS
 
-rm -f deploy.zip
+echo "Setting up FTPS connection details..."
 
-# Set startup command to run the JAR
-echo "Setting startup command..."
-az webapp config set \
-  --resource-group "$RESOURCE_GROUP" \
-  --name "$APP_NAME" \
-  --startup-file "java -jar /home/site/wwwroot/app.jar"
+FTP_USER="$AZURE_WEBAPP_FTP_USERNAME\\\$$AZURE_WEBAPP_FTP_HOSTNAME"
 
+echo "Checking FTPS"
+lftp -u "$FTP_USER","$FTP_PASS" -e "ls" "$FTP_HOST" || { echo "Error: FTPS connection failed!"; exit 1; }
+
+echo "Uploading application JAR to Azure Web App via FTP..."
+# Use lftp to upload the JAR file to Azure Web App
+lftp -u "$FTP_USER","$FTP_PASS" -e "cd /site/wwwroot; put $JAR_FILE; quit" "$FTP_HOST" || { echo "Error: File upload failed!"; exit 1; }
+
+echo "FTPS complete."
+
+sleep 10
 # Start the app again if it was running before
 if [[ "$SHOULD_RESTART" == true ]]; then
   echo "Starting web app..."
