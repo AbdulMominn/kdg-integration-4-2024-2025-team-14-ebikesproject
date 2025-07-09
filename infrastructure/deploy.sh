@@ -39,32 +39,13 @@ echo "Current app state: $APP_STATE"
 if [[ "$APP_STATE" == "Running" ]]; then
   echo "App is running — using 'az webapp deploy' for deployment."
 
-  echo "Ensuring deployment slot '$DEPLOYMENT_SLOT' exists..."
-  if ! az webapp deployment slot list --resource-group "$RESOURCE_GROUP" --name "$APP_NAME" --query "[?name=='$DEPLOYMENT_SLOT']" | grep -q "$DEPLOYMENT_SLOT"; then
-    echo "Creating deployment slot '$DEPLOYMENT_SLOT'..."
-    az webapp deployment slot create \
-      --name "$APP_NAME" \
-      --resource-group "$RESOURCE_GROUP" \
-      --slot "$DEPLOYMENT_SLOT"
-  else
-    echo "Slot '$DEPLOYMENT_SLOT' already exists."
-  fi
-
-  echo "Deploying to slot '$DEPLOYMENT_SLOT'..."
   az webapp deploy \
-    --resource-group "$RESOURCE_GROUP" \
-    --name "$APP_NAME" \
-    --slot "$DEPLOYMENT_SLOT" \
-    --src-path "$JAR_FILE" \
-    --type jar
+      --resource-group "$RESOURCE_GROUP" \
+      --name "$APP_NAME" \
+      --src-path "$JAR_FILE" \
+      --type jar
 
-  echo "Swapping slots..."
-  az webapp deployment slot swap \
-    --resource-group "$RESOURCE_GROUP" \
-    --name "$APP_NAME" \
-    --slot "$DEPLOYMENT_SLOT"
-
-  echo "Deployment via slot completed."
+  echo "Deployment completed."
 
 else
   echo "App is not running — using FTPS for deployment."
