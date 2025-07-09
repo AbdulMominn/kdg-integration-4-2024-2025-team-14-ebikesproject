@@ -20,6 +20,7 @@ repositories {
 }
 
 dependencies {
+    implementation("org.hibernate.common:hibernate-commons-annotations:7.0.3.Final")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
