@@ -1,6 +1,8 @@
 package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDateTime;
 
@@ -16,6 +18,7 @@ public class PasswordSetupToken {
     private LocalDateTime expiry;
 
     @OneToOne
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private User user;
 
     public PasswordSetupToken() {

@@ -1,10 +1,7 @@
 package be.kdg.integration4.evalebike.service;
 
-import be.kdg.integration4.evalebike.domain.UserVehicle;
-import be.kdg.integration4.evalebike.domain.Vehicle;
-import be.kdg.integration4.evalebike.domain.VehicleType;
+import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.repository.UserVehicleRepository;
-import be.kdg.integration4.evalebike.repository.VehicleRepository;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,11 +15,9 @@ public class UserVehicleService {
     private static final Logger logger = LoggerFactory.getLogger(UserVehicleService.class);
 
     private final UserVehicleRepository userVehicleRepository;
-    private final VehicleRepository vehicleRepository;
 
-    public UserVehicleService(UserVehicleRepository userVehicleRepository, VehicleRepository vehicleRepository) {
+    public UserVehicleService(UserVehicleRepository userVehicleRepository) {
         this.userVehicleRepository = userVehicleRepository;
-        this.vehicleRepository = vehicleRepository;
     }
 
     @Transactional
@@ -62,7 +57,7 @@ public class UserVehicleService {
         if (userVehicleRepository.existsById(id)) {
             userVehicleRepository.deleteById(id);
         } else {
-            throw new RuntimeException("User not found with id " + id);
+            throw new RuntimeException("UserVehicle not found with id " + id);
         }
     }
 

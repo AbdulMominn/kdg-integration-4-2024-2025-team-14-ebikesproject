@@ -2,8 +2,8 @@ package be.kdg.integration4.evalebike.service;
 
 import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
 import be.kdg.integration4.evalebike.domain.*;
+import be.kdg.integration4.evalebike.repository.PasswordSetupTokenRepository;
 import be.kdg.integration4.evalebike.repository.UserRepository;
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,7 +12,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -23,12 +22,12 @@ public class UserService {
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
     private final LogService logService;
-    private final UserVehicleService userVehicleService;
+    private final PasswordSetupTokenRepository passwordSetupTokenRepository;
 
-    public UserService(UserRepository userRepository, LogService logService, UserVehicleService userVehicleService) {
+    public UserService(UserRepository userRepository, LogService logService, PasswordSetupTokenRepository passwordSetupTokenRepository) {
         this.userRepository = userRepository;
         this.logService = logService;
-        this.userVehicleService = userVehicleService;
+        this.passwordSetupTokenRepository = passwordSetupTokenRepository;
     }
 
     @Transactional
@@ -92,8 +91,18 @@ public class UserService {
     @Transactional
     public void deleteUser(int id) {
         if (userRepository.existsById(id)) {
+            User user = findById(id);
+            user.getTestBenches().clear();
+            save(user);
+
+            PasswordSetupToken pass = passwordSetupTokenRepository.findByUserId(id);
+            pass.setUser(null);
+            passwordSetupTokenRepository.save(pass);
+            passwordSetupTokenRepository.delete(pass);
+
             logService.save(new Log("UserService.class",
-                    "Deleted the user: " + findById(id).getName(), LocalDateTime.now(),
+                    "Deleted the user: " + findById(id).getName() + " along with its associated UserVehicles, tests, and password setup tokens",
+                    LocalDateTime.now(),
                     LogSeverity.INFO, LogType.INFO,
                     getCurrentUser() != null ? getCurrentUser().getEmail() : null));
 
