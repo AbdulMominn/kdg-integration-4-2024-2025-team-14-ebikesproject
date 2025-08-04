@@ -32,61 +32,80 @@
     <div class="subheader">
         <div>Inspected at: Sustainable Industry Research Center</div>
     </div>
+    <div style="display: flex; gap: 10px; margin-top: 10px;">
+        <table>
+            <tr>
+                <th colspan="2">Identification</th>
+            </tr>
+            <tr>
+                <td>Brand</td>
+                <td id="brand" th:text="${vehicle.brand}"></td>
+            </tr>
+            <tr>
+                <td>Vehicle Type</td>
+                <td id="vehicleType" th:text="${vehicle.vehicleType}"></td>
+            </tr>
+            <tr>
+                <td>Chassis number</td>
+                <td id="chassisNumber" th:text="${userVehicle.chassisNumber}"></td>
+            </tr>
+            <tr>
+                <td>Production Year</td>
+                <td id="productionYear" th:text="${vehicle.productionYear}"></td>
+            </tr>
+            <tr>
+                <td>Size</td>
+                <td id="bikeSize" th:text="${vehicle.bikeSize}"></td>
+            </tr>
+            <tr>
+                <td>Mileage</td>
+                <td id="mileage" th:text="${userVehicle.mileage}"></td>
+            </tr>
+            <tr>
+                <td>Transmission type</td>
+                <td id="transmissionType">Enviolo</td>
+            </tr>
+        </table>
 
-    <!-- Identification Table -->
-    <table>
-        <tr>
-            <th colspan="2">Identification</th>
-            <th colspan="3">Motor Information</th>
-        </tr>
-        <tr>
-            <td width="25%" id >Brand</td>
-            <td id="brand" th:text="${vehicle.brand}"  ></td>
-            <td width="25%">Motor type</td>
-            <td colspan="2" id="motorType" th:text="${vehicle.motorType}"></td>
-        </tr>
-        <tr>
-            <td>Vehicle Type</td>
-            <td id="vehicleType" th:text="${vehicle.vehicleType}"> </td>
-            <td>Gear type</td>
-            <td colspan="2" id="gearType" th:text="${vehicle.gearType}"></td>
-        </tr>
-        <tr>
-            <td>Chassis number</td>
-            <td id="chassisNumber" th:text="${userVehicle.chassisNumber}"></td>
-            <td>Battery capacity</td>
-            <td id="batteryCapacity" th:text="${vehicle.batteryCapacity}" ></td>
-            <td>Wh</td>
-        </tr>
-        <tr>
-            <td>Production Year</td>
-            <td id="productionYear" th:text="${vehicle.productionYear}"></td>
-            <td>Max support</td>
-            <td id="maxSupport" th:text="${vehicle.maxSupport}"></td>
-            <td>%</td>
-        </tr>
-        <tr>
-            <td>Size</td>
-            <td id="bikeSize"th:text="${vehicle.bikeSize}" ></td>
-            <td>Motor power (max)</td>
-            <td id="enginePowerMax" th:text="${vehicle.enginePowerMax}" ></td>
-            <td>W</td>
-        </tr>
-        <tr>
-            <td>Mileage</td>
-            <td id="mileage" th:text="${userVehicle.mileage}" ></td>
-            <td>Motor power (nominal)</td>
-            <td id="motorPowerNominal" th:text="${vehicle.enginePowerNominal}"></td>
-            <td>W</td>
-        </tr>
-        <tr>
-            <td>Transmission type</td>
-            <td id="transmissionType" >Enviolo</td>
-            <td>Motor torque</td>
-            <td id="motorTorque" th:text="${vehicle.engineTorque}"></td>
-            <td>Nm</td>
-        </tr>
-    </table>
+        <table>
+            <tr>
+                <th colspan="3">Motor Information</th>
+            </tr>
+            <tr>
+                <td>Motor type</td>
+                <td colspan="2" id="motorType" th:text="${vehicle.motorType}"></td>
+            </tr>
+            <tr>
+                <td>Gear type</td>
+                <td colspan="2" id="gearType" th:text="${vehicle.gearType}"></td>
+            </tr>
+            <tr>
+                <td>Battery capacity</td>
+                <td id="batteryCapacity" th:text="${vehicle.batteryCapacity}"></td>
+                <td>Wh</td>
+            </tr>
+            <tr>
+                <td>Max support</td>
+                <td id="maxSupport" th:text="${vehicle.maxSupport}"></td>
+                <td>%</td>
+            </tr>
+            <tr>
+                <td>Motor power (max)</td>
+                <td id="enginePowerMax" th:text="${vehicle.enginePowerMax}"></td>
+                <td>W</td>
+            </tr>
+            <tr>
+                <td>Motor power (nominal)</td>
+                <td id="motorPowerNominal" th:text="${vehicle.enginePowerNominal}"></td>
+                <td>W</td>
+            </tr>
+            <tr>
+                <td>Motor torque</td>
+                <td id="motorTorque" th:text="${vehicle.engineTorque}"></td>
+                <td>Nm</td>
+            </tr>
+        </table>
+    </div>
 
     <!-- Report ID -->
     <section sec:authorize="hasRole('ROLE_CUSTOMER')" class="pt-3" th:each="test, iterStat : ${tests}" style="page-break-after: always;">
