@@ -26,7 +26,6 @@
         <div class="header-right"><img src="/images/certification.png" style="height: 60px; width: 60px"></div>
     </div>
 
-    <!-- Download Button -->
     <button id="downloadBtn" onclick="downloadPDF()">Download Report as PDF</button>
 
     <div class="subheader">
@@ -107,16 +106,13 @@
         </table>
     </div>
 
-    <!-- Report ID -->
-    <section sec:authorize="hasRole('ROLE_CUSTOMER')" class="pt-3" th:each="test, iterStat : ${tests}" style="page-break-after: always;">
+    <section sec:authorize="hasAnyRole('ROLE_CUSTOMER', 'ROLE_ADMINISTRATOR', 'ROLE_SUPERADMIN')" class="pt-3" th:each="test, iterStat : ${tests}" style="page-break-after: always;">
         <div class="report-container">
-            <!-- Report Header with Colored Bar -->
             <div class="report-header">
                 <h5>Report No: <span th:text="${iterStat.index + 1}"></span></h5>
 
                 <div class="text-center">
                 Test Type: <span  th:text="${test.testType}"></span></div>
-                <!-- Date -->
                 <div id="date">
                     Date: <span th:text="${#dates.format(test.startTimestamp, 'yyyy-MM-dd')}"></span>
                 </div>
@@ -126,12 +122,10 @@
 
         <div class="two-columns">
             <div class="column">
-                <!-- Visual Inspection Table -->
                 <table>
                     <tr>
                         <th colspan="2">Visual Inspection</th>
                     </tr>
-                    <!-- Individual visual inspection items with IDs -->
                     <tr>
                         <td>Name</td>
                         <td>Result</td>
@@ -158,7 +152,6 @@
                     </tr>
 
                 </table>
-                <!-- Bearing Health Table -->
                 <table>
                     <tr>
                         <th colspan="3">Bearing Health</th>
@@ -184,7 +177,6 @@
                         <td>0-100</td>
                     </tr>
                 </table>
-                <!-- Battery Test Table -->
                 <table>
                     <tr><th colspan="3">Battery Test (max power)</th></tr>
                     <tr><td>Available capacity</td>
@@ -201,7 +193,6 @@
 
             </div>
             <div class="column">
-                <!-- Test Procedures Overview Table -->
                 <table>
                     <tr><th colspan="4">Test Procedures Overview</th></tr>
                     <tr><td></td> <td>Result</td> <td>Deviation</td><td>Unit</td></tr>
@@ -222,7 +213,6 @@
                         <td class="score-value" th:text="${testMetrics[iterStat.index].testProcedureOverviewScore}"></td><td>0-100</td>
                     </tr>
                 </table>
-                <!-- Nominal Load Test Table -->
                 <table>
                     <tr><th colspan="3">Nominal Load Test</th></tr>
                     <tr><td></td> <td>Result</td><td>Unit</td></tr>
@@ -233,7 +223,6 @@
                         <td th:text="${testMetrics[iterStat.index].temperatureRange}"></td><td>°C/Wh</td>
                     </tr>
                 </table>
-                <!-- Legend Table -->
                 <table>
                     <tr>
                         <th colspan="2">Legend</th>
@@ -259,8 +248,6 @@
                         <td id="legendExcellent">As good as new</td>
                     </tr>
                 </table>
-
-                <!-- Visible Break between Reports -->
                 <hr class="report-break">
 
         </div>

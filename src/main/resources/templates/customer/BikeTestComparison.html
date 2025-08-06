@@ -71,40 +71,40 @@
             <h3 class="fw-bold">Test Report Comparison</h3>
         </div>
 
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="test : ${testMetrics}">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="tests : ${testMetrics}">
             <div class="test-card">
-                <h5>Test #<span th:text="${test.testId}"></span></h5>
-                <small class="text-muted" th:text="${#temporals.format(test.startTimestamp, 'yyyy-MM-dd')}"></small>
+                <h5>Test #<span th:text="${tests.testId}"></span></h5>
+                <small class="text-muted" th:text="${#temporals.format(tests.startTimestamp, 'yyyy-MM-dd')}"></small>
                 <hr>
 
-                <div class="test-metric"><strong>Motor Power (max):</strong><br><span th:text="${test.maxEnginePower != null ? test.maxEnginePower + ' W' : 'N/A'}"></span></div>
-                <div class="test-metric"><strong>Motor Power Deviation:</strong><br><span th:text="${test.enginePowerDeviation != null ? test.enginePowerDeviation + '%' : 'N/A'}"></span></div>
-                <div class="test-metric"><strong>Motor Torque (max):</strong><br><span th:text="${test.maxEngineTorque != null ? test.maxEngineTorque + ' Nm' : 'N/A'}"></span></div>
-                <div class="test-metric"><strong>Torque Deviation:</strong><br><span th:text="${test.engineTorqueDeviation != null ? test.engineTorqueDeviation + '%' : 'N/A'}"></span></div>
-                <div class="test-metric"><strong>Wheel Power (max):</strong><br><span th:text="${test.maxWheelPower != null ? test.maxWheelPower + ' W' : 'N/A'}"></span></div>
-                <div class="test-metric"><strong>Wheel Power Deviation:</strong><br><span th:text="${test.maxWheelPowerDeviation != null ? test.maxWheelPowerDeviation + '%' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Motor Power (max):</strong><br><span th:text="${tests.maxEnginePower != null ? tests.maxEnginePower + ' W' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Motor Power Deviation:</strong><br><span th:text="${tests.enginePowerDeviation != null ? tests.enginePowerDeviation + '%' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Motor Torque (max):</strong><br><span th:text="${tests.maxEngineTorque != null ? tests.maxEngineTorque + ' Nm' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Torque Deviation:</strong><br><span th:text="${tests.engineTorqueDeviation != null ? tests.engineTorqueDeviation + '%' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Wheel Power (max):</strong><br><span th:text="${tests.maxWheelPower != null ? tests.maxWheelPower + ' W' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Wheel Power Deviation:</strong><br><span th:text="${tests.maxWheelPowerDeviation != null ? tests.maxWheelPowerDeviation + '%' : 'N/A'}"></span></div>
 
                 <div class="test-metric"><strong>Procedure Score:</strong><br>
-                    <span th:if="${test.testProcedureOverviewScore == null}">N/A</span>
-                    <span th:if="${test.testProcedureOverviewScore != null}"
-                          th:classappend="${test.testProcedureOverviewScore >= 80} ? 'score-green' :
-                                          (${test.testProcedureOverviewScore >= 40} ? 'score-orange' : 'score-red')"
-                          th:text="${test.testProcedureOverviewScore}"></span>
+                    <span th:if="${tests.testProcedureOverviewScore == null}">N/A</span>
+                    <span th:if="${tests.testProcedureOverviewScore != null}"
+                          th:classappend="${tests.testProcedureOverviewScore >= 80} ? 'score-green' :
+                                          (${tests.testProcedureOverviewScore >= 40} ? 'score-orange' : 'score-red')"
+                          th:text="${tests.testProcedureOverviewScore}"></span>
                 </div>
 
-                <div class="test-metric"><strong>Battery Capacity:</strong><br><span th:text="${test.availableCapacity != null ? test.availableCapacity + ' Wh' : 'N/A'}"></span></div>
-                <div class="test-metric"><strong>Battery Health:</strong><br><span th:text="${test.batteryHealth != null ? test.batteryHealth + ' %' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Battery Capacity:</strong><br><span th:text="${tests.availableCapacity != null ? tests.availableCapacity + ' Wh' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Battery Health:</strong><br><span th:text="${tests.batteryHealth != null ? tests.batteryHealth + ' %' : 'N/A'}"></span></div>
 
                 <div class="test-metric"><strong>Battery Score:</strong><br>
-                    <span th:if="${test.batteryHealthScore == null}">N/A</span>
-                    <span th:if="${test.batteryHealthScore != null}"
-                          th:classappend="${test.batteryHealthScore >= 80} ? 'score-green' :
-                                          (${test.batteryHealthScore >= 40} ? 'score-orange' : 'score-red')"
-                          th:text="${test.batteryHealthScore}"></span>
+                    <span th:if="${tests.batteryHealth == null}">N/A</span>
+                    <span th:if="${tests.batteryHealthScore != null}"
+                          th:classappend="${tests.batteryHealthScore >= 80} ? 'score-green' :
+                                          (${tests.batteryHealthScore >= 40} ? 'score-orange' : 'score-red')"
+                          th:text="${tests.batteryHealthScore}"></span>
                 </div>
 
-                <div class="test-metric"><strong>Avg. Motor Power:</strong><br><span th:text="${test.averageEnginePower != null ? test.averageEnginePower + ' W' : 'N/A'}"></span></div>
-                <div class="test-metric"><strong>Temperature Rise:</strong><br><span th:text="${test.temperatureRange != null ? test.temperatureRange + ' °C/Wh' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Avg. Motor Power:</strong><br><span th:text="${tests.averageEnginePower != null ? tests.averageEnginePower + ' W' : 'N/A'}"></span></div>
+                <div class="test-metric"><strong>Temperature Rise:</strong><br><span th:text="${tests.temperatureRange != null ? tests.temperatureRange + ' °C/Wh' : 'N/A'}"></span></div>
             </div>
         </div>
     </div>
