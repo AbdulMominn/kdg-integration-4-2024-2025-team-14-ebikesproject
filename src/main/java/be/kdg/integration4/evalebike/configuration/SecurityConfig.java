@@ -57,10 +57,8 @@ public class SecurityConfig {
 
                         .requestMatchers("/Login", "/Signup", "/webjars/**", "/css/**", "/js/**", "/set-password", "/set-password/**" ).permitAll()
                         .requestMatchers("/public/**", "/webjars/**", "/css/**", "/js/**", "/qr/**").permitAll() /// Public Access page anyone can access this page
-//                        .requestMatchers("/qr/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMINISTRATOR")
-                        .requestMatchers("/technician/**").hasRole("TECHNICIAN") // Only TECHNICIAN role can access
-                        // ADD OTHER ROLES OVER HERE LIKE SUPER_ADMIN, FOLLOW THE PATTERN ABOVE SO THAT /superadmin/**. hasRole("SUPERADMIN")
+                        .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/superAdmin/**").hasRole("SUPERADMIN")
                         .requestMatchers("/customer/customerDashboard").hasRole("CUSTOMER")
                                 .requestMatchers("/customer/report/**" , "/customer/report/comparison/**").permitAll()

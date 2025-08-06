@@ -17,18 +17,16 @@ import java.util.Optional;
 public class PublicBikeController {
 
     private final VehicleService vehicleService;
-    private final TestReportService testReportService;
 
-    public PublicBikeController(VehicleService vehicleService, TestReportService testReportService) {
+    public PublicBikeController(VehicleService vehicleService) {
         this.vehicleService = vehicleService;
-        this.testReportService = testReportService;
     }
 
     @GetMapping
     public String showBikes(Model model) {
-        List<Vehicle> vehicles = vehicleService.findAllVehicles(); // Fetch all vehicles
-        model.addAttribute("vehicles", vehicles); // Add vehicles to the model
-        return "public/bikes"; // Return the correct view (public/bikes.html)
+        List<Vehicle> vehicles = vehicleService.findAllVehicles();
+        model.addAttribute("vehicles", vehicles); 
+        return "public/bikes";
     }
 
 }

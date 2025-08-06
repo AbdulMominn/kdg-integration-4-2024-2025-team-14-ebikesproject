@@ -30,11 +30,9 @@ public class QRCodeController {
         Vehicle vehicle = vehicleService.findById(id);
         if (vehicle == null) return ResponseEntity.notFound().build();
         int vehicleId = vehicle.getId();
-
-        String url = "https://bikes-team14.duckdns.org/customer/report/" + vehicleId;//for secure management of reports
+        String url = "https://bikes-team14.duckdns.org/customer/report/" + vehicleId;
         System.out.println("URL: " + url);
         byte[] qrCodeBytes = qrCodeService.generateQRCodeBytes(url);
-
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_TYPE, "image/png")
                 .body(qrCodeBytes);
