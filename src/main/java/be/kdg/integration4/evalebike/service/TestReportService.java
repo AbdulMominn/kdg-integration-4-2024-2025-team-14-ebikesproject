@@ -1,9 +1,11 @@
 package be.kdg.integration4.evalebike.service;
 
 import be.kdg.integration4.evalebike.domain.*;
+import be.kdg.integration4.evalebike.presentation.controller.api.dto.TestMetricsDTO;
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
 import be.kdg.integration4.evalebike.repository.TestRepository;
 import jakarta.transaction.Transactional;
+import org.bouncycastle.util.test.TestRandomEntropySourceProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
@@ -28,12 +30,17 @@ public class TestReportService {
     private final TestRepository testRepository;
     private final LogService logService;
     private final UserService userService;
+    private final UserVehicleService userVehicleService;
+    private final TestReportCalculationService testReportCalculationService;
+            ;
 
-    public TestReportService(TestReportRepository testReportRepository, TestRepository testRepository, LogService logService, UserService userService) {
+    public TestReportService(TestReportRepository testReportRepository, TestRepository testRepository, LogService logService, UserService userService, UserVehicleService userVehicleService, TestReportCalculationService testReportCalculationService) {
         this.testReportRepository = testReportRepository;
         this.testRepository = testRepository;
         this.logService = logService;
         this.userService = userService;
+        this.userVehicleService = userVehicleService;
+        this.testReportCalculationService = testReportCalculationService;
     }
 
     public void processCSV(MultipartFile file) throws IOException {
@@ -115,9 +122,7 @@ public class TestReportService {
         }
     }
 
-    public List<TestReport> findReportsByVehicleId(int vehicleId) {
-        return testReportRepository.findReportsByVehicleId(vehicleId);
-    }
+
 
     @Transactional
     public Optional<TestReport> findReportById(int reportId) {
@@ -130,67 +135,66 @@ public class TestReportService {
         return Optional.of(testReport);
     }
 
-    public Optional<TestReport> findByBikeIdAndReportId(int bikeId, int reportId) {
-        return testReportRepository.findByBikeIdAndReportId(bikeId, reportId);
-    }
+    public List<TestMetricsDTO> generateTestMetricsForUserVehicle(int userVehicleId) {
+        UserVehicle userVehicle = userVehicleService.findById(userVehicleId);
+        Vehicle vehicle = userVehicle.getVehicle();
+        List<Test> tests = testReportRepository.findTestsAndReportsByUserVehicleId(userVehicleId);
 
 
-    @Transactional
-    public Double getMaxEnginePower(int testReportId) {
-        return testReportRepository.findMaxEnginePower(testReportId);
-    }
+        List<TestMetricsDTO> dtos = new ArrayList<>();
 
-    @Transactional
-    public Double getMaxEngineTorque(int testReportId) {
-        return testReportRepository.findMaxEngineTorque(testReportId);
-    }
+        for (Test test : tests) {
+            int testId = test.getId();
 
-    @Transactional
-    public Double getMaxWheelPower(int testReportId) {
-        return testReportRepository.findMaxWheelPower(testReportId);
-    }
+            double maxEnginePower = testReportCalculationService.getMaxEnginePower(testId);
+            double enginePowerDeviation = calculateDeviation(vehicle.getEnginePowerMax(), maxEnginePower);
 
-    @Transactional
-    public Double getAverageEnginePower(int testReportId) {
-        return testReportRepository.findAverageEnginePower(testReportId);
-    }
+            double maxEngineTorque = testReportCalculationService.getMaxEngineTorque(testId);
+            double engineTorqueDeviation = calculateDeviation(vehicle.getEngineTorque(), maxEngineTorque);
 
-    @Transactional
-    public Double calculateTemperatureRange(int testReportId) {
-        Double maxTemperature = testReportRepository.findMaxTemperature(testReportId);
-        Double minTemperature = testReportRepository.findMinTemperature(testReportId);
-        System.out.println("maxTemperature: " + maxTemperature + "id" + testReportId);
-        System.out.println("minTemperature: " + minTemperature + "id" + testReportId);
-        if (maxTemperature != null && minTemperature != null) {
-            return maxTemperature - minTemperature;
-        } else {
-            return null;
+            double maxWheelPower = testReportCalculationService.getMaxWheelPower(testId);
+            double wheelPowerDeviation = calculateDeviation(vehicle.getWheelPowerWatt(), maxWheelPower);
+
+            double avgDeviation = (enginePowerDeviation + engineTorqueDeviation + wheelPowerDeviation) / 3;
+            int testProcedureOverviewScore = (int) Math.round(100 - avgDeviation);
+
+            double averageEnginePower = testReportCalculationService.getAverageEnginePower(testId);
+            Double temperatureRange = testReportCalculationService.calculateTemperatureRange(testId);
+            double availableCapacity = testReportCalculationService.findAvailableCapacity(testId);
+
+            double batteryHealth = 0.0;
+            int batteryHealthScore = 0;
+            if (vehicle.getBatteryCapacity() > 0) {
+                batteryHealth = (availableCapacity / vehicle.getBatteryCapacity()) * 100;
+                batteryHealth = Math.round(batteryHealth * 100.0) / 100.0;
+                batteryHealthScore = (int) Math.round(batteryHealth);
+            }
+            TestMetricsDTO dto = new TestMetricsDTO();
+            dto.setTestId(testId);
+            dto.setStartTimestamp(test.getStartTimestamp().toLocalDateTime());
+            dto.setMaxEnginePower(maxEnginePower);
+            dto.setEnginePowerDeviation(enginePowerDeviation);
+            dto.setMaxEngineTorque(maxEngineTorque);
+            dto.setEngineTorqueDeviation(engineTorqueDeviation);
+            dto.setMaxWheelPower(maxWheelPower);
+            dto.setMaxWheelPowerDeviation(wheelPowerDeviation);
+            dto.setAverageEnginePower(averageEnginePower);
+            dto.setTemperatureRange(temperatureRange != null ? temperatureRange : 0);
+            dto.setTestProcedureOverviewScore(testProcedureOverviewScore);
+            dto.setAvailableCapacity(availableCapacity);
+            dto.setBatteryHealth(batteryHealth);
+            dto.setBatteryHealthScore(batteryHealthScore);
+            dtos.add(dto);
         }
+
+        return dtos;
     }
 
-    @Transactional
-    public Double findAvailableCapacity(int testReportId) {
-        Double avgVoltage = testReportRepository.findAverageBatteryVoltage(testReportId);
-        Double avgCurrent = testReportRepository.findAverageBatteryCurrent(testReportId);
-
-        if (avgVoltage == null || avgCurrent == null) {
-            return 0.0;
-        }
-        Optional<Test> testOpt = testRepository.findById(testReportId);
-        if (testOpt.isEmpty()) {
-            return 0.0;
-        }
-
-        Test test = testOpt.get();
-        LocalDateTime start = test.getStartTimestamp().toLocalDateTime();
-        LocalDateTime end = test.getEndTimestamp().toLocalDateTime();
-
-        double durationHours = Duration.between(start, end).getSeconds() / 3600.0;
-
-        double capacity = avgVoltage * avgCurrent * durationHours;
-
-        return Math.round(capacity * 100.0) / 100.0;
+    private double calculateDeviation(double original, double measured) {
+        if (original == 0) return 0.0;
+        return Math.round(((original - measured) / original) * 10000.0) / 100.0;
     }
+
 
     public List<TestReport> getReportsByTestId(int testId) {
         return testReportRepository.findAllByTestIdOrderByTimestampAsc(testId);

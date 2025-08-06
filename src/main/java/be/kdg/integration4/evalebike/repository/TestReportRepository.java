@@ -63,24 +63,6 @@ public interface TestReportRepository extends JpaRepository<TestReport, Integer>
             Integer testId
     );
 
-    @Query(value = """
-    SELECT tr.*
-    FROM testreports tr
-    JOIN  tests t ON tr.test_id = t.test_id
-    JOIN uservehicles uv ON t.uservehicle_id = uv.uservehicle_id
-    WHERE uv.vehicle_id = :vehicleId
-    ORDER BY tr.timestamp DESC
-""", nativeQuery = true)
-    List<TestReport> findReportsByVehicleId(@Param("vehicleId") int vehicleId);
-
-    @Query("SELECT tr FROM TestReport tr " +
-            "JOIN FETCH tr.test t " +
-            "JOIN FETCH t.userVehicle uv " +
-            "JOIN FETCH uv.vehicle v " +
-            "WHERE v.id = :bikeId AND tr.id = :reportId")
-    Optional<TestReport> findByBikeIdAndReportId(@Param("bikeId") int bikeId, @Param("reportId") int reportId);
-
-
     @Query("SELECT MAX(tr.enginePowerWatt) FROM TestReport tr WHERE tr.test.id = :testReportId")
     Double findMaxEnginePower(@Param("testReportId") int testReportId);
 
