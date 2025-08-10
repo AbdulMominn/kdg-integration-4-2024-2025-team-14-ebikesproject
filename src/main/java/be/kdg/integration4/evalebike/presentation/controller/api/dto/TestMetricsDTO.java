@@ -1,5 +1,6 @@
     package be.kdg.integration4.evalebike.presentation.controller.api.dto;
 
+
     import java.time.LocalDateTime;
 
     public class TestMetricsDTO {
@@ -129,4 +130,5 @@
         public void setBatteryHealthScore(int batteryHealthScore) {
             this.batteryHealthScore = batteryHealthScore;
         }
+
     }

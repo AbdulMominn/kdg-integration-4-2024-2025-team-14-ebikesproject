@@ -38,6 +38,8 @@ dependencies {
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.google.zxing:javase:3.5.3")
     implementation("org.springframework.boot:spring-boot-starter-mail")
+    implementation("org.hibernate.common:hibernate-commons-annotations:6.0.6.Final")
+
     // Thymeleaf
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
 

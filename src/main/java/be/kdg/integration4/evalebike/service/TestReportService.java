@@ -5,7 +5,6 @@ import be.kdg.integration4.evalebike.presentation.controller.api.dto.TestMetrics
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
 import be.kdg.integration4.evalebike.repository.TestRepository;
 import jakarta.transaction.Transactional;
-import org.bouncycastle.util.test.TestRandomEntropySourceProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
@@ -18,7 +17,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
-import java.time.Duration;
+
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -32,7 +31,7 @@ public class TestReportService {
     private final UserService userService;
     private final UserVehicleService userVehicleService;
     private final TestReportCalculationService testReportCalculationService;
-            ;
+
 
     public TestReportService(TestReportRepository testReportRepository, TestRepository testRepository, LogService logService, UserService userService, UserVehicleService userVehicleService, TestReportCalculationService testReportCalculationService) {
         this.testReportRepository = testReportRepository;
@@ -195,12 +194,58 @@ public class TestReportService {
         return Math.round(((original - measured) / original) * 10000.0) / 100.0;
     }
 
-
     public List<TestReport> getReportsByTestId(int testId) {
         return testReportRepository.findAllByTestIdOrderByTimestampAsc(testId);
     }
 
+    @Transactional
+    public TestMetricsDTO generateTestMetricsForSingleTest(int testId) {
+        Test test = testRepository.findById(testId)
+                .orElseThrow(() -> new RuntimeException("Test not found with ID: " + testId));
+        UserVehicle uv  = test.getUserVehicle();
+        Vehicle vehicle = uv.getVehicle();
 
+        double maxEnginePower = testReportCalculationService.getMaxEnginePower(testId);
+        double enginePowerDeviation = calculateDeviation(vehicle.getEnginePowerMax(), maxEnginePower);
 
+        double maxEngineTorque = testReportCalculationService.getMaxEngineTorque(testId);
+        double engineTorqueDeviation = calculateDeviation(vehicle.getEngineTorque(), maxEngineTorque);
+
+        double maxWheelPower = testReportCalculationService.getMaxWheelPower(testId);
+        double wheelPowerDeviation = calculateDeviation(vehicle.getWheelPowerWatt(), maxWheelPower);
+
+        double avgDeviation = (enginePowerDeviation + engineTorqueDeviation + wheelPowerDeviation) / 3;
+        int testProcedureOverviewScore = (int) Math.round(100 - avgDeviation);
+
+        double averageEnginePower = testReportCalculationService.getAverageEnginePower(testId);
+        Double temperatureRange = testReportCalculationService.calculateTemperatureRange(testId);
+        double availableCapacity = testReportCalculationService.findAvailableCapacity(testId);
+
+        double batteryHealth = 0.0;
+        int batteryHealthScore = 0;
+        if (vehicle.getBatteryCapacity() > 0) {
+            batteryHealth = (availableCapacity / vehicle.getBatteryCapacity()) * 100;
+            batteryHealth = Math.round(batteryHealth * 100.0) / 100.0;
+            batteryHealthScore = (int) Math.round(batteryHealth);
+        }
+
+        TestMetricsDTO dto = new TestMetricsDTO();
+        dto.setTestId(testId);
+        dto.setStartTimestamp(test.getStartTimestamp().toLocalDateTime());
+        dto.setMaxEnginePower(maxEnginePower);
+        dto.setEnginePowerDeviation(enginePowerDeviation);
+        dto.setMaxEngineTorque(maxEngineTorque);
+        dto.setEngineTorqueDeviation(engineTorqueDeviation);
+        dto.setMaxWheelPower(maxWheelPower);
+        dto.setMaxWheelPowerDeviation(wheelPowerDeviation);
+        dto.setAverageEnginePower(averageEnginePower);
+        dto.setTemperatureRange(temperatureRange != null ? temperatureRange : 0);
+        dto.setTestProcedureOverviewScore(testProcedureOverviewScore);
+        dto.setAvailableCapacity(availableCapacity);
+        dto.setBatteryHealth(batteryHealth);
+        dto.setBatteryHealthScore(batteryHealthScore);
+
+        return dto;
+    }
 
 }

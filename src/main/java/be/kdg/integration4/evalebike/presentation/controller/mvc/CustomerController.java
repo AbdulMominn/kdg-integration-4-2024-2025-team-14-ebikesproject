@@ -2,26 +2,20 @@ package be.kdg.integration4.evalebike.presentation.controller.mvc;
 
 import be.kdg.integration4.evalebike.configuration.security.CustomUserDetails;
 import be.kdg.integration4.evalebike.domain.Test;
-import be.kdg.integration4.evalebike.domain.TestReport;
 import be.kdg.integration4.evalebike.domain.UserVehicle;
 import be.kdg.integration4.evalebike.domain.Vehicle;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.TestMetricsDTO;
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
-import be.kdg.integration4.evalebike.repository.TestRepository;
-import be.kdg.integration4.evalebike.repository.UserRepository;
 import be.kdg.integration4.evalebike.service.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
 
 @Controller
 @RequestMapping("/customer")
@@ -31,11 +25,13 @@ public class CustomerController {
     private static final Logger logger = LoggerFactory.getLogger(CustomerController.class);
     private final TestReportService testReportService;
     private final TestReportRepository testReportRepository;
+    private final TestService testService;
 
-    public CustomerController(UserVehicleService userVehicleService, TestReportService testReportService, TestReportRepository testReportRepository) {
+    public CustomerController(UserVehicleService userVehicleService, TestReportService testReportService, TestReportRepository testReportRepository, TestService testService) {
         this.userVehicleService = userVehicleService;
         this.testReportService = testReportService;
         this.testReportRepository = testReportRepository;
+        this.testService = testService;
     }
 
     @GetMapping("customerDashboard")
@@ -75,7 +71,14 @@ public class CustomerController {
         model.addAttribute("vehicle", vehicle);
         model.addAttribute("userVehicle", userVehicle);
         model.addAttribute("testMetrics", testMetricsList);
+        model.addAttribute("tests", testReportRepository.findTestsAndReportsByUserVehicleId(id));
         return "customer/BikeTestComparison";
+    }
+
+    @GetMapping("/tests")
+    @ResponseBody
+    public TestMetricsDTO getTestsReports(@RequestParam int testId) {
+        return testReportService.generateTestMetricsForSingleTest(testId);
     }
 
 

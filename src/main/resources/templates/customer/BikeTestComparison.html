@@ -5,11 +5,14 @@
     <title>Bike Test Comparison</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.2/css/bootstrap.min.css}">
+    <script defer th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.1/font/bootstrap-icons.css}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/js/CompareReports.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
 
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: "Unbounded", sans-serif;
@@ -69,9 +72,39 @@
     <div class="row justify-content-center">
         <div class="col-12 mb-4 text-center">
             <h3 class="fw-bold">Test Report Comparison</h3>
+            <div class="d-flex flex-row justify-content-center">
+                <div class="dropdown me-3" id="firstTestDropdown">
+                    <button class="btn btn-outline-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Select First Test
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li th:each="test : ${tests}" >
+                            <a class="dropdown-item" th:text="${test.id}"></a>
+                        </li>
+                    </ul>
+                </div>
+                <p class="mt-1"> vs </p>
+                <div class="dropdown mx-3" id="secondTestDropdown">
+                    <button class="btn btn-outline-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Select Second Test
+                    </button>
+                    <ul class="dropdown-menu" >
+                        <li th:each="test : ${tests}" >
+                            <a class="dropdown-item" th:text="${test.id}" ></a>
+                        </li>
+                    </ul>
+                </div>
+                <button class="btn btn-dark h-25 " id="ClearCompareButton">Clear</button>
+            </div>
+
         </div>
 
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="tests : ${testMetrics}">
+        <div class="row" id="test-reports">
+            <div id="test1-report" class="col-12 col-md-6"></div>
+            <div id="test2-report" class="col-12 col-md-6" ></div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 allTests" th:each="tests : ${testMetrics}">
             <div class="test-card">
                 <h5>Test #<span th:text="${tests.testId}"></span></h5>
                 <small class="text-muted" th:text="${#temporals.format(tests.startTimestamp, 'yyyy-MM-dd')}"></small>
@@ -107,6 +140,7 @@
                 <div class="test-metric"><strong>Temperature Rise:</strong><br><span th:text="${tests.temperatureRange != null ? tests.temperatureRange + ' °C/Wh' : 'N/A'}"></span></div>
             </div>
         </div>
+
     </div>
 </div>
 

@@ -30,8 +30,9 @@ Accept: application/json
 GET http://localhost:8080/api/testreports/5/chart
 Accept: application/json
 
-
-
+###
+GET http://localhost:8080/customer/tests?testId=8
+Accept: application/json
 
 
 
