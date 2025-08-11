@@ -30,25 +30,8 @@ public class UserVehicleService {
     }
 
     @Transactional
-    public void createUserVehicle(UserVehicle userVehicle){
-        userVehicleRepository.save(userVehicle);
-    }
-
-    @Transactional
     public void save(UserVehicle userVehicle){
         userVehicleRepository.save(userVehicle);
-    }
-
-    @Transactional
-    public List<UserVehicle> findAllUserVehicles(){
-        List<UserVehicle> userVehicles = userVehicleRepository.findAll();
-
-        userVehicles.forEach( uv -> {
-            uv.getUser();
-            uv.getVehicle();
-        });
-
-        return userVehicles;
     }
 
     @Transactional

@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class VehicleService {
@@ -36,15 +35,9 @@ public class VehicleService {
         Vehicle vehicle = vehicleRepository.findById(id);
 
         vehicle.getUserVehicles().size();
-        vehicle.getUserVehicles().forEach(uv ->{
-            uv.getUser().getName();});
+        vehicle.getUserVehicles().forEach(uv -> uv.getUser().getName());
 
         return vehicle;
-    }
-
-    @Transactional
-    public void createVehicle(Vehicle vehicle) {
-        vehicleRepository.save(vehicle);
     }
 
     @Transactional
@@ -62,11 +55,10 @@ public class VehicleService {
     public List<Vehicle> findAllVehicles() {
         List<Vehicle> vehicles = vehicleRepository.findAll();
 
-        vehicles.forEach(v ->{
+        for (Vehicle v : vehicles) {
             v.getUserVehicles().size();
-            v.getUserVehicles().forEach(uv ->{
-                uv.getUser().getName();
-            });});
+            v.getUserVehicles().forEach(uv -> uv.getUser().getName());
+        }
 
         return vehicles;
     }
@@ -103,9 +95,7 @@ public class VehicleService {
 
         vehicles.forEach(v ->{
             v.getUserVehicles().size();
-            v.getUserVehicles().forEach(uv ->{
-                uv.getUser().getName();
-            });});
+            v.getUserVehicles().forEach(uv -> uv.getUser().getName());});
 
         if (vehicles.isEmpty()){
             logger.error("No vehicles found");
@@ -113,20 +103,6 @@ public class VehicleService {
 
         return vehicles;
     }
-
-//    @Transactional
-//    public BikeDTO getVehicleById(int id) {
-//        Vehicle vehicle = vehicleRepository.findById(id);
-//        BikeDTO bikeDTO = new BikeDTO();
-//        bikeDTO.setId(vehicle.getId());
-//        bikeDTO.setBrand(vehicle.getBrand());
-//        bikeDTO.setBatteryCapacity(vehicle.getBatteryCapacity());
-//        bikeDTO.setMaxSupport(vehicle.getMaxSupport());
-//        bikeDTO.setEnginePowerMax(vehicle.getEnginePowerMax());
-//        bikeDTO.setEnginePowerNominal(vehicle.getEnginePowerNominal());
-//        bikeDTO.setEngineTorque(vehicle.getEngineTorque());
-//        return bikeDTO;
-//    }
 
     @Transactional
     public BikeDTO getVehicleByUserVehicleId(int userVehicleId) {

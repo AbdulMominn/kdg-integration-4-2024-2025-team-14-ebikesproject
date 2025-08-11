@@ -35,9 +35,7 @@ public class TestBenchService {
         TestBench t = testBenchRepository.findTestBenchById(id);
 
         if (t.getTest() != null){
-            t.getTest().forEach(test -> {
-                test.getTestType();
-            });
+            t.getTest().forEach(test -> test.getTestType());
         }
         if (t.getUser() != null) {
             t.getUser().getName();
@@ -45,7 +43,7 @@ public class TestBenchService {
         if (t.getTest() != null) {
             t.getTest().forEach(te -> {
                 te.getId();
-                if (te.getUserVehicle() != null) { //changed by momin cuz was a mistake in a repo by  hasham
+                if (te.getUserVehicle() != null) { //changed by momin cuz was a mistake in a repo by hasham
                     te.getUserVehicle().getId();
                     te.getUserVehicle().getVehicle().getModel();
                 }

@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebike.domain;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.LazyToOne;
 
 import java.time.LocalDateTime;
 

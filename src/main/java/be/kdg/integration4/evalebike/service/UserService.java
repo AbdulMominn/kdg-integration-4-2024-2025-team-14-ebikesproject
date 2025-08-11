@@ -5,8 +5,6 @@ import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.repository.PasswordSetupTokenRepository;
 import be.kdg.integration4.evalebike.repository.UserRepository;
 import jakarta.transaction.Transactional;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -19,7 +17,6 @@ import java.util.List;
 
 @Service
 public class UserService {
-    private static final Logger logger = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
     private final LogService logService;
     private final PasswordSetupTokenRepository passwordSetupTokenRepository;
@@ -37,9 +34,7 @@ public class UserService {
 
         assert user != null;
         user.getUserVehicles()
-                .forEach( v -> {
-                    v.getVehicle().getModel();
-                });
+                .forEach( v -> v.getVehicle().getModel());
         user.getTestBenches().size();
 
         return user;
@@ -69,22 +64,14 @@ public class UserService {
         userRepository.save(user);
     }
 
-
-    public void saveAll(List<User> userList) {
-        userRepository.saveAll(userList);
-    }
-
-
     @Transactional
     public List<User> getAllUsers() {
         List<User> users = userRepository.findAll();
-        users.forEach(u -> {
+        for (User u : users) {
             u.getUserVehicles()
-                    .forEach( v -> {
-                        v.getVehicle().getModel();
-                    });
+                    .forEach(v -> v.getVehicle().getModel());
             u.getTestBenches().size();
-        });
+        }
         return users;
     }
 
@@ -117,40 +104,12 @@ public class UserService {
     }
 
     @Transactional
-    public List<User> findUsersByNameContaining(String name){
-        List<User> users = userRepository.findUsersByNameContaining(name);
-        users.forEach( u -> {
-            u.getUserVehicles()
-                    .forEach( v -> {
-                        v.getVehicle().getModel();
-                    });
-            u.getTestBenches().size();
-        });
-        return users;
-    }
-
-    @Transactional
-    public List<User> findUsersByRole(Roles role){
-        List<User> users = userRepository.findUsersByRole(role);
-        users.forEach( u -> {
-            u.getUserVehicles()
-                    .forEach( v -> {
-                        v.getVehicle().getModel();
-                    });
-            u.getTestBenches().size();
-        });
-        return users;
-    }
-
-    @Transactional
     public List<User> findUserByEverything(Integer id, String name, String email, String phoneNumber, String address, List<Roles> roles){
         roles = roles.isEmpty() ? null : roles;
         List<User> users = userRepository.findUsersByIdAndNameAndEmailAndPhoneNumberAndAddressAndRole(id, name, email, phoneNumber, address, roles);
         users.forEach( u -> {
             u.getUserVehicles()
-                    .forEach( v -> {
-                        v.getVehicle().getModel();
-                    });
+                    .forEach( v -> v.getVehicle().getModel());
             u.getTestBenches().size();
         });
         return users;
