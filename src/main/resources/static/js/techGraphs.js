@@ -93,36 +93,46 @@ $(document).ready(function () {
 async function loadChart(testId) {
     try {
         const response = await fetch(`/api/testreports/${testId}/chart`);
-        const data = await response.json();
+        let data = await response.json();
 
         if (!data.length) {
             alert("No data available for this test.");
             return;
         }
 
-        const labels = data.map(d => new Date(d.timestamp).toLocaleTimeString());
-
-        // Get selected attributes
+        // Get the selected attributes
         const selectedAttributes = [];
         document.querySelectorAll('#attributeCheckboxes input[type="checkbox"]:checked')
             .forEach(cb => selectedAttributes.push(cb.value));
-
-        // Normalization check
         const normalize = document.querySelector('input[value="normalized"]').checked;
+
+        // 1. Reduce to one record per second
+        const filteredData = [];
+        let lastSecond = null;
+        data.forEach(record => {
+            const ts = new Date(record.timestamp).getTime();
+            const currentSecond = Math.floor(ts / 1000);
+            if (currentSecond !== lastSecond) {
+                filteredData.push(record);
+                lastSecond = currentSecond;
+            }
+        });
+        data = filteredData;
+
+        // 2. Build labels and datasets
+        const labels = data.map(d => new Date(d.timestamp).toLocaleTimeString());
 
         const datasets = [];
         const yAxes = {};
 
         selectedAttributes.forEach((attr, index) => {
             let values = data.map(d => d[attr]);
-
             if (normalize) {
                 const min = Math.min(...values);
                 const max = Math.max(...values);
                 values = values.map(val => (max - min === 0) ? 0 : (val - min) / (max - min));
             }
 
-            // Single axis if normalized, multiple axes otherwise
             const yAxisId = normalize ? 'y' : `y${index + 1}`;
             const axisPosition = index % 2 === 0 ? 'left' : 'right';
 
@@ -134,7 +144,6 @@ async function loadChart(testId) {
                 tension: 0.3
             });
 
-            // Create axis only if not already added
             if (!yAxes[yAxisId]) {
                 yAxes[yAxisId] = {
                     type: 'linear',
@@ -142,17 +151,18 @@ async function loadChart(testId) {
                     title: { display: true, text: normalize ? 'Normalized Value (0–1)' : attr },
                     min: normalize ? 0 : undefined,
                     max: normalize ? 1 : undefined,
-                    grid: { drawOnChartArea: normalize ? true : false }
+                    grid: { drawOnChartArea: normalize }
                 };
             }
         });
 
+        // 3. Create the chart
         const ctx = document.getElementById("chartCanvas").getContext("2d");
-
         if (window.testChartInstance) {
             window.testChartInstance.destroy();
         }
 
+        // Chart.js will auto‑skip ticks on the x axis by default
         window.testChartInstance = new Chart(ctx, {
             type: 'line',
             data: { labels, datasets },
@@ -166,7 +176,7 @@ async function loadChart(testId) {
                         display: true,
                         text: normalize
                             ? 'Live Test Report Graph (Normalized)'
-                            : 'Live Test Report Graph (Filtered)'
+                            : 'Live Test Report Graph'
                     }
                 },
                 scales: yAxes
