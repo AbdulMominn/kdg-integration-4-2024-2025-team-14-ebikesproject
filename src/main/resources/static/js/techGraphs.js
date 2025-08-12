@@ -106,22 +106,21 @@ async function loadChart(testId) {
             .forEach(cb => selectedAttributes.push(cb.value));
         const normalize = document.querySelector('input[value="normalized"]').checked;
 
-        // 1. Reduce to one record per second
+        // 1. Reduce to one record every 5 seconds
         const filteredData = [];
-        let lastSecond = null;
+        let lastTimestamp = null;
         data.forEach(record => {
             const ts = new Date(record.timestamp).getTime();
-            const currentSecond = Math.floor(ts / 1000);
-            if (currentSecond !== lastSecond) {
+            // Keep the first record, then only those at least 5s apart
+            if (lastTimestamp === null || ts - lastTimestamp >= 5000) {
                 filteredData.push(record);
-                lastSecond = currentSecond;
+                lastTimestamp = ts;
             }
         });
         data = filteredData;
 
-        // 2. Build labels and datasets
+        // 2. Build labels and datasets as in your original code…
         const labels = data.map(d => new Date(d.timestamp).toLocaleTimeString());
-
         const datasets = [];
         const yAxes = {};
 
@@ -156,13 +155,11 @@ async function loadChart(testId) {
             }
         });
 
-        // 3. Create the chart
+        // 3. Create the chart (unchanged)
         const ctx = document.getElementById("chartCanvas").getContext("2d");
         if (window.testChartInstance) {
             window.testChartInstance.destroy();
         }
-
-        // Chart.js will auto‑skip ticks on the x axis by default
         window.testChartInstance = new Chart(ctx, {
             type: 'line',
             data: { labels, datasets },
