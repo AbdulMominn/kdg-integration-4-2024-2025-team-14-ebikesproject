@@ -102,11 +102,10 @@ async function loadChart(testId) {
 
         const labels = data.map(d => new Date(d.timestamp).toLocaleTimeString());
 
-        // Get selected attributes from checkboxes
+        // Get selected attributes
         const selectedAttributes = [];
-        document.querySelectorAll('#attributeCheckboxes input[type="checkbox"]:checked').forEach(cb => {
-            selectedAttributes.push(cb.value);
-        });
+        document.querySelectorAll('#attributeCheckboxes input[type="checkbox"]:checked')
+            .forEach(cb => selectedAttributes.push(cb.value));
 
         // Normalization check
         const normalize = document.querySelector('input[value="normalized"]').checked;
@@ -115,9 +114,6 @@ async function loadChart(testId) {
         const yAxes = {};
 
         selectedAttributes.forEach((attr, index) => {
-            const yAxisId = `y${index + 1}`;
-            const axisPosition = index % 2 === 0 ? 'left' : 'right';
-
             let values = data.map(d => d[attr]);
 
             if (normalize) {
@@ -125,6 +121,10 @@ async function loadChart(testId) {
                 const max = Math.max(...values);
                 values = values.map(val => (max - min === 0) ? 0 : (val - min) / (max - min));
             }
+
+            // Single axis if normalized, multiple axes otherwise
+            const yAxisId = normalize ? 'y' : `y${index + 1}`;
+            const axisPosition = index % 2 === 0 ? 'left' : 'right';
 
             datasets.push({
                 label: normalize ? `${attr} (normalized)` : attr,
@@ -134,12 +134,17 @@ async function loadChart(testId) {
                 tension: 0.3
             });
 
-            yAxes[yAxisId] = {
-                type: 'linear',
-                position: axisPosition,
-                title: { display: true, text: attr },
-                grid: { drawOnChartArea: false }
-            };
+            // Create axis only if not already added
+            if (!yAxes[yAxisId]) {
+                yAxes[yAxisId] = {
+                    type: 'linear',
+                    position: normalize ? 'left' : axisPosition,
+                    title: { display: true, text: normalize ? 'Normalized Value (0–1)' : attr },
+                    min: normalize ? 0 : undefined,
+                    max: normalize ? 1 : undefined,
+                    grid: { drawOnChartArea: normalize ? true : false }
+                };
+            }
         });
 
         const ctx = document.getElementById("chartCanvas").getContext("2d");
@@ -150,10 +155,7 @@ async function loadChart(testId) {
 
         window.testChartInstance = new Chart(ctx, {
             type: 'line',
-            data: {
-                labels,
-                datasets
-            },
+            data: { labels, datasets },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
@@ -162,7 +164,9 @@ async function loadChart(testId) {
                 plugins: {
                     title: {
                         display: true,
-                        text: normalize ? 'Live Test Report Graph (Normalized)' : 'Live Test Report Graph (Filtered)'
+                        text: normalize
+                            ? 'Live Test Report Graph (Normalized)'
+                            : 'Live Test Report Graph (Filtered)'
                     }
                 },
                 scales: yAxes
