@@ -4,8 +4,6 @@ import be.kdg.integration4.evalebike.domain.*;
 import be.kdg.integration4.evalebike.presentation.controller.api.dto.TestMetricsDTO;
 import be.kdg.integration4.evalebike.repository.TestReportRepository;
 import be.kdg.integration4.evalebike.service.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -18,16 +16,12 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Controller
 @RequestMapping("/superAdmin")
 @PreAuthorize("hasRole('SUPERADMIN')")
 public class SuperAdminController {
-    private static final Logger logger = LoggerFactory.getLogger(SuperAdminController.class);
-
     private final UserService userService;
     private final VehicleService vehicleService;
     private final TestBenchService testBenchService;

@@ -2,13 +2,11 @@ package be.kdg.integration4.evalebike.repository;
 
 import be.kdg.integration4.evalebike.domain.Status;
 import be.kdg.integration4.evalebike.domain.TestBench;
-import be.kdg.integration4.evalebike.domain.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public interface TestBenchRepository extends JpaRepository<TestBench, Integer> {
@@ -16,16 +14,10 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Integer> {
     TestBench findTestBenchById(int id);
 
     List<TestBench> findTestBenchByUser_Id(int id);
-    TestBench findByUser_Id(int id);
 
     void deleteTestBenchById(int id);
 
-
     TestBench findTestBenchByLocation(String location);
-
-    TestBench findTestBenchesByUser(User user);
-
-    List<TestBench> findAllByUser(User user);
 
     @Query("SELECT tb FROM TestBench tb " +
             "LEFT JOIN tb.user u " +

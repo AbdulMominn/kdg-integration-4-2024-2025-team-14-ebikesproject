@@ -30,7 +30,7 @@ public class Vehicle {
     private double wheelPowerWatt;
 
     @OneToMany(mappedBy = "vehicle",orphanRemoval = true, fetch = FetchType.LAZY)
-    private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
+    private List<UserVehicle> userVehicles= new ArrayList<>();
 
     public Vehicle() {
     }

@@ -4,18 +4,13 @@ import be.kdg.integration4.evalebike.domain.Roles;
 import be.kdg.integration4.evalebike.domain.User;
 import be.kdg.integration4.evalebike.presentation.controller.mvc.viewmodel.UserViewModel;
 import be.kdg.integration4.evalebike.service.UserService;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class SignUpController {

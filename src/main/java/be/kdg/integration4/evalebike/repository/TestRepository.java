@@ -23,7 +23,7 @@ public interface TestRepository extends JpaRepository<Test, Integer> {
             "(:testType IS NULL OR t.testType = :testType) AND " +
             "(:status IS NULL OR t.status = :status) AND " +
             "(:testBenchId IS NULL OR t.testbench.id = :testBenchId)")
-    List<Test> findTestsByFilters(
+    List<Test> findTestsByIdAndExternalIdAndTimestampsAndTestTypeAndStatusAndTestBenchId(
             Integer testId,
             String externalTestId,
             Timestamp startTimestamp,

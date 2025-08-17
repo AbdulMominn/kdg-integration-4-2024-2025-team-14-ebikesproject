@@ -86,7 +86,7 @@ public class VehicleService {
                                            Integer enginePowerMax, Integer enginePowerNominal, Integer engineTorque,
                                            String gearType) {
 
-        List<Vehicle> vehicles = vehicleRepository.findVehiclesByFilters(
+        List<Vehicle> vehicles = vehicleRepository.findVehiclesByEverything(
                 vehId, vehBrand, vehModel,
                 vehType, motorType, ownerId,
                 productionYear, bikeSize, batteryCapacity, maxSupport,

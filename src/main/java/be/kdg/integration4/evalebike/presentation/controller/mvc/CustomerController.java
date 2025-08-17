@@ -25,13 +25,11 @@ public class CustomerController {
     private static final Logger logger = LoggerFactory.getLogger(CustomerController.class);
     private final TestReportService testReportService;
     private final TestReportRepository testReportRepository;
-    private final TestService testService;
 
-    public CustomerController(UserVehicleService userVehicleService, TestReportService testReportService, TestReportRepository testReportRepository, TestService testService) {
+    public CustomerController(UserVehicleService userVehicleService, TestReportService testReportService, TestReportRepository testReportRepository) {
         this.userVehicleService = userVehicleService;
         this.testReportService = testReportService;
         this.testReportRepository = testReportRepository;
-        this.testService = testService;
     }
 
     @GetMapping("customerDashboard")

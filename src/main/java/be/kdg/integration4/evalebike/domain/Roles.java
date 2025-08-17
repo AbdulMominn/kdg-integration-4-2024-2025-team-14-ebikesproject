@@ -4,5 +4,5 @@ public enum Roles {
     SUPERADMIN,
     CUSTOMER,
     ADMINISTRATOR,
-    TECHNICIAN;
+    TECHNICIAN
 }

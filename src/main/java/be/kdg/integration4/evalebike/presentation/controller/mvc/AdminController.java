@@ -119,13 +119,6 @@ public class AdminController {
         return ResponseEntity.ok().build();
     }
 
-
-    @GetMapping("/testbenchdetails")
-    public String showTestBenchDetailsPage(Model model) {
-
-        return "administrator/TestBenchDetails";
-    }
-
     @GetMapping("/logsinfo")
     public String showLogsPage(Model model) {
 

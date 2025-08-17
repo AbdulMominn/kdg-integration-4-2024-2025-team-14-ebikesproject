@@ -26,7 +26,7 @@ public class User {
     private List<TestBench> testBenches = new ArrayList<>();
 
     @OneToMany(mappedBy = "user",orphanRemoval = true, fetch = FetchType.LAZY)
-    private List<UserVehicle> userVehicles= new ArrayList<UserVehicle>();
+    private List<UserVehicle> userVehicles= new ArrayList<>();
 
     public User() {
     }

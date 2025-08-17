@@ -212,7 +212,8 @@ public class TestService {
                                      TestType testType,
                                      Status status,
                                      Integer testBenchId){
-        List<Test> tests = testRepository.findTestsByFilters(testId, externalTestId, startTimestamp, endTimestamp, testType, status, testBenchId);
+        List<Test> tests = testRepository.findTestsByIdAndExternalIdAndTimestampsAndTestTypeAndStatusAndTestBenchId(
+                testId, externalTestId, startTimestamp, endTimestamp, testType, status, testBenchId);
 
         tests.forEach(t -> {
             t.getTestbench().getId();

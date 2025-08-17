@@ -11,8 +11,11 @@ import java.util.List;
 
 @Repository
 public interface LogRepository extends JpaRepository<Log, Long> {
-    public List<Log> findByTimestamp(LocalDateTime timestamp);
-    public List<Log> findBySeverityInOrderByTimestampDesc(List<LogSeverity> severities);
-    public List<Log> findAllByOrderByTimestampDesc();
-    public List<Log> findByTypeInOrderByTimestampDesc(List<LogType> logTypes);
+    List<Log> findByTimestamp(LocalDateTime timestamp);
+
+    List<Log> findBySeverityInOrderByTimestampDesc(List<LogSeverity> severities);
+
+    List<Log> findAllByOrderByTimestampDesc();
+
+    List<Log> findByTypeInOrderByTimestampDesc(List<LogType> logTypes);
 }

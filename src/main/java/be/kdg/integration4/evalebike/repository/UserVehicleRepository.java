@@ -1,8 +1,6 @@
 package be.kdg.integration4.evalebike.repository;
 
 import be.kdg.integration4.evalebike.domain.UserVehicle;
-import be.kdg.integration4.evalebike.domain.Vehicle;
-import be.kdg.integration4.evalebike.domain.VehicleType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -16,6 +14,7 @@ public interface UserVehicleRepository extends JpaRepository<UserVehicle, Long> 
     UserVehicle findById(int id);
 
     List<UserVehicle> findByUser_id(int userId);
+
     boolean existsById(int id);
 
     void deleteById(int id);

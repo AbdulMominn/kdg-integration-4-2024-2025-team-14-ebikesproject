@@ -4,7 +4,7 @@ public enum BikeSize {
     SMALL("Small"),
     MEDIUM("Medium"),
     LARGE("Large");
-    private String name;
+    private final String name;
     BikeSize(String name) {
         this.name = name;
     }
